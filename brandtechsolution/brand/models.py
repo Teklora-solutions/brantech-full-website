@@ -431,7 +431,7 @@ class SiteContent(models.Model):
         max_length=500, default="#flagship-edushare"
     )
     hero_image_url = models.CharField(
-        max_length=500, default="/static/brand/images/HEROO.png"
+        max_length=500, default="/static/brand/images/HEROO.webp"
     )
     hero_scroll_label = models.CharField(max_length=100, default="Discover Our Vision")
 

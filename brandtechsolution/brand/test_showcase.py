@@ -345,7 +345,7 @@ class ShowcaseApiWriteTests(TestCase):
 class ProjectImageResolutionTests(TestCase):
     def test_a_static_path_resolves_through_the_static_url(self):
         image = ProjectImage.objects.get(project__slug="edushare", order=0)
-        self.assertEqual(image.src, "/static/brand/images/edushare.png")
+        self.assertEqual(image.src, "/static/brand/images/edushare.webp")
 
     def test_the_lightbox_falls_back_to_the_tile_when_no_full_url_is_set(self):
         image = ProjectImage.objects.get(project__slug="edushare", order=0)
