@@ -310,7 +310,7 @@ class SiteContentForm(forms.ModelForm):
         for field in self.fields.values():
             field.widget.attrs.setdefault(
                 "class",
-                "w-full rounded-xl border border-white/10 bg-[#080D16] px-4 py-3 text-sm text-white placeholder:text-gray-600 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20",
+                "w-full rounded-xl border border-white/10 bg-[#080D16] px-4 py-3 text-base sm:text-sm text-white placeholder:text-gray-600 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20",
             )
 
     @staticmethod
@@ -657,7 +657,7 @@ class SiteContentForm(forms.ModelForm):
 # themes. An opacity suffix on these (bg-surface/50) draws nothing: Tailwind
 # cannot add alpha to a colour defined as a CSS variable.
 PANEL_INPUT_CLASS = (
-    "w-full rounded-xl border border-borderLight bg-background px-4 py-3 text-sm text-primaryText "
+    "w-full rounded-xl border border-borderLight bg-background px-4 py-3 text-base sm:text-sm text-primaryText "
     "placeholder:text-secondaryText focus:border-brandBlue focus:outline-none focus:ring-2 "
     "focus:ring-sky-500/20"
 )

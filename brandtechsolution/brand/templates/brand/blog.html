@@ -69,7 +69,7 @@
             <article class="clean-card p-0 overflow-hidden flex flex-col hover:border-brandBlue/40 transition-all duration-300">
               {% if post.image %}
                 <div class="aspect-[16/9] w-full overflow-hidden bg-surface/50 border-b border-borderLight">
-                  <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                  <img loading="lazy" decoding="async" src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
                 </div>
               {% endif %}
               

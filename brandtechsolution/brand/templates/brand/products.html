@@ -143,7 +143,7 @@
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
             <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gray-100 border border-borderLight backdrop-blur-md max-w-full">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#00FF94] animate-pulse shrink-0"></span>
-                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#00FF94] break-words text-center">Teklora Product Ecosystem & Roadmap</span>
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#00FF94] break-words text-center">Teklora Product Ecosystem & Roadmap</span>
             </div>
 
             <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight product-hero-title max-w-4xl mx-auto break-words">
@@ -157,10 +157,10 @@
 
             <!-- Quick Filter Bar -->
             <div class="flex flex-wrap justify-center gap-2 pt-2">
-                <button type="button" onclick="filterPhase('all')" id="btn-all" class="phase-tab active px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-borderLight bg-gray-100 text-[11px] sm:text-xs font-bold text-primaryText text-center break-words">
+                <button type="button" onclick="filterPhase('all')" id="btn-all" class="phase-tab active px-3 sm:px-4 py-2.5 sm:py-2 min-h-[44px] rounded-xl border border-borderLight bg-gray-100 text-xs sm:text-xs font-bold text-primaryText text-center break-words">
                     <i class="fas fa-layer-group text-brandBlue mr-1.5"></i> All Products ({{ total }})
                 </button>
-{% for group in groups %}                <button type="button" onclick="filterPhase('{{ group.key }}')" id="btn-{{ group.key }}" class="phase-tab px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-borderLight bg-gray-100 text-[11px] sm:text-xs font-bold text-secondaryText text-center break-words">
+{% for group in groups %}                <button type="button" onclick="filterPhase('{{ group.key }}')" id="btn-{{ group.key }}" class="phase-tab px-3 sm:px-4 py-2.5 sm:py-2 min-h-[44px] rounded-xl border border-borderLight bg-gray-100 text-xs sm:text-xs font-bold text-secondaryText text-center break-words">
                     {% if group.icon %}<i class="{{ group.icon }} mr-1.5"></i>{% endif %}{{ group.tab_label }} ({{ group.count }})
                 </button>
 {% endfor %}
@@ -188,7 +188,7 @@
 {% endif %}
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/{% if product.is_spotlight %}10{% else %}5{% endif %}">
                         <div class="space-y-2 min-w-0 flex-1">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-bg-10 accent-text border accent-border-20 text-[11px] sm:text-xs font-bold uppercase tracking-wider max-w-full">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-bg-10 accent-text border accent-border-20 text-xs sm:text-xs font-bold uppercase tracking-wider max-w-full">
                                 <i class="{{ product.badge_icon }} shrink-0"></i> <span class="break-words">{{ product.badge_label }}</span>
                             </div>
                             <h3 class="text-xl sm:text-3xl lg:text-4xl font-bold text-primaryText font-heading break-words leading-tight">
@@ -203,7 +203,7 @@
 {% if product.style_overrides.cta_icon_first %}                            <i class="{{ product.cta_icon }} shrink-0"></i>
                             <span class="break-words">{{ product.cta_label }}</span>
 {% else %}                            <span class="break-words">{{ product.cta_label }}</span>
-                            <i class="{{ product.cta_icon }} text-[10px] shrink-0"></i>
+                            <i class="{{ product.cta_icon }} text-[11px] shrink-0"></i>
 {% endif %}                        </a>
 {% endif %}
                     </div>
@@ -226,12 +226,12 @@
                     <!-- Dual Image Preview Lightbox Row -->
                     <div class="space-y-3">
                         <div class="text-xs font-bold text-primaryText uppercase tracking-wider flex flex-wrap items-center gap-2 break-words">
-                            <i class="fas fa-images accent-text shrink-0"></i> <span>{{ product.gallery_heading }}</span> <span class="text-[10px] text-secondaryText font-normal">(Click image to expand)</span>
+                            <i class="fas fa-images accent-text shrink-0"></i> <span>{{ product.gallery_heading }}</span> <span class="text-[11px] text-secondaryText font-normal">(Click image to expand)</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 {% for image in product.gallery.all %}
                             <div class="relative group rounded-2xl overflow-hidden border {% if product.is_spotlight %}accent-border-30{% else %}border-white/10{% endif %} bg-surface {% if product.is_spotlight %}h-56 sm:h-72{% else %}h-48 sm:h-64{% endif %}" onclick="openLightbox('{{ image.expanded_src|escapejs }}', '{{ image.lightbox_title|escapejs }}')">
-                                <img src="{{ image.src }}" alt="{{ image.alt }}" class="w-full h-full object-cover mockup-img" />
+                                <img loading="lazy" decoding="async" src="{{ image.src }}" alt="{{ image.alt }}" class="w-full h-full object-cover mockup-img" />
                                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-primaryText text-xs font-bold gap-2 p-2 text-center break-words">
                                     <i class="fas fa-search-plus shrink-0"></i> <span>{{ image.caption }}</span>
                                 </div>
@@ -247,7 +247,7 @@
 {% if product.chip_features %}
                             <div class="flex flex-wrap gap-2">
 {% for feature in product.chip_features %}
-                                <span class="px-2.5 py-1 rounded-lg accent-bg-10 accent-chip-text border accent-border-20 text-[11px] font-bold break-words max-w-full inline-block">{{ feature.text }}</span>
+                                <span class="px-2.5 py-1 rounded-lg accent-bg-10 accent-chip-text border accent-border-20 text-xs font-bold break-words max-w-full inline-block">{{ feature.text }}</span>
 {% endfor %}
                             </div>
 {% endif %}

@@ -244,7 +244,7 @@
                             <div class="w-14 h-14 rounded-2xl bg-{{ track.accent }}-500/10 border border-{{ track.accent }}-500/20 text-{{ track.accent }}-500 flex items-center justify-center text-2xl group-hover:scale-110 group-hover:bg-{{ track.accent }}-500/20 transition-all">
                                 <i class="{{ track.icon }}" aria-hidden="true"></i>
                             </div>
-                            <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                                 Open Track
                             </span>
                         </div>
@@ -335,7 +335,7 @@
                                     <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
                                 </svg>
                             </div>
-                            <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                                 Open Track
                             </span>
                         </div>
@@ -375,7 +375,7 @@
                                     <path d="M6 10h10"/>
                                 </svg>
                             </div>
-                            <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                                 Open Track
                             </span>
                         </div>
@@ -414,7 +414,7 @@
                                     <circle cx="12" cy="7" r="2.5"/>
                                 </svg>
                             </div>
-                            <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                                 Open Track
                             </span>
                         </div>
@@ -468,7 +468,7 @@
                         <div class="p-5 rounded-xl bg-surface/30 border border-borderLight/30 opacity-70">
                             <div class="flex items-center justify-between mb-2">
                                 <h4 class="font-bold text-primaryText">{{ ctrack.title }}</h4>
-                                <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-white/5 text-gray-400">Closed</span>
+                                <span class="text-[11px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-white/5 text-gray-400">Closed</span>
                             </div>
                             <p class="text-xs text-secondaryText">{{ ctrack.tagline }}</p>
                         </div>
@@ -644,7 +644,7 @@
                     {% endif %}
                     <span class="text-xs font-bold text-primaryText truncate max-w-full">{{ partner.name }}</span>
                     {% if partner.sector %}
-                    <span class="text-[10px] text-secondaryText mt-0.5 truncate">{{ partner.sector }}</span>
+                    <span class="text-[11px] text-secondaryText mt-0.5 truncate">{{ partner.sector }}</span>
                     {% endif %}
                 </a>
                 {% endfor %}
@@ -662,7 +662,7 @@
                         </svg>
                     </div>
                     <div class="text-sm font-bold text-primaryText">Academic Institutions</div>
-                    <div class="text-[11px] text-secondaryText mt-1">University Innovation Labs</div>
+                    <div class="text-xs text-secondaryText mt-1">University Innovation Labs</div>
                 </div>
 
                 <div class="clean-card p-6 rounded-2xl text-center border border-borderLight/40 bg-surface/40 flex flex-col items-center">
@@ -675,7 +675,7 @@
                         </svg>
                     </div>
                     <div class="text-sm font-bold text-primaryText">Cloud &amp; Infrastructure</div>
-                    <div class="text-[11px] text-secondaryText mt-1">CDN &amp; Data Centers</div>
+                    <div class="text-xs text-secondaryText mt-1">CDN &amp; Data Centers</div>
                 </div>
 
                 <div class="clean-card p-6 rounded-2xl text-center border border-borderLight/40 bg-surface/40 flex flex-col items-center">
@@ -687,7 +687,7 @@
                         </svg>
                     </div>
                     <div class="text-sm font-bold text-primaryText">Non-Profit Foundations</div>
-                    <div class="text-[11px] text-secondaryText mt-1">Community Digital Inclusion</div>
+                    <div class="text-xs text-secondaryText mt-1">Community Digital Inclusion</div>
                 </div>
 
                 <div class="clean-card p-6 rounded-2xl text-center border border-borderLight/40 bg-surface/40 flex flex-col items-center">
@@ -701,7 +701,7 @@
                         </svg>
                     </div>
                     <div class="text-sm font-bold text-primaryText">Enterprise SaaS Providers</div>
-                    <div class="text-[11px] text-secondaryText mt-1">FinTech &amp; Logistics APIs</div>
+                    <div class="text-xs text-secondaryText mt-1">FinTech &amp; Logistics APIs</div>
                 </div>
             </div>
             {% endif %}
@@ -732,7 +732,7 @@
 
             <!-- Compact Modal Header -->
             <div class="mb-4 pr-7">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-400 text-[11px] font-semibold mb-1">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-400 text-xs font-semibold mb-1">
                     <svg class="w-3 h-3 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
                         <circle cx="9" cy="7" r="4"/>
@@ -745,7 +745,7 @@
                     Apply for Partnership
                 </h3>
                 <div class="mt-1.5 flex items-center gap-1.5 text-xs">
-                    <span class="text-secondaryText text-[11px]">Selected Track:</span>
+                    <span class="text-secondaryText text-xs">Selected Track:</span>
                     <span id="displayTrackBadge" class="px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-300 font-semibold text-xs truncate max-w-[260px]">General Partnership</span>
                 </div>
             </div>
@@ -755,28 +755,28 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[11px] font-semibold text-secondaryText uppercase tracking-wider mb-1">Your Name / Rep *</label>
+                        <label class="block text-xs font-semibold text-secondaryText uppercase tracking-wider mb-1">Your Name / Rep *</label>
                         <input type="text" required placeholder="e.g. Dr. Jane Kamau" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-borderLight text-primaryText text-xs sm:text-sm focus:border-sky-500 focus:outline-none transition-colors">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold text-secondaryText uppercase tracking-wider mb-1">Organisation Name *</label>
+                        <label class="block text-xs font-semibold text-secondaryText uppercase tracking-wider mb-1">Organisation Name *</label>
                         <input type="text" required placeholder="e.g. Acme Corp / Ministry" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-borderLight text-primaryText text-xs sm:text-sm focus:border-sky-500 focus:outline-none transition-colors">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[11px] font-semibold text-secondaryText uppercase tracking-wider mb-1">Work Email *</label>
+                        <label class="block text-xs font-semibold text-secondaryText uppercase tracking-wider mb-1">Work Email *</label>
                         <input type="email" required placeholder="partner@org.ac.ke" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-borderLight text-primaryText text-xs sm:text-sm focus:border-sky-500 focus:outline-none transition-colors">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-semibold text-secondaryText uppercase tracking-wider mb-1">Phone Number (E.164) *</label>
+                        <label class="block text-xs font-semibold text-secondaryText uppercase tracking-wider mb-1">Phone Number (E.164) *</label>
                         <input type="tel" required placeholder="+254 700 000000" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-borderLight text-primaryText text-xs sm:text-sm focus:border-sky-500 focus:outline-none transition-colors">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-semibold text-secondaryText uppercase tracking-wider mb-1">Collaboration Scope / Goals *</label>
+                    <label class="block text-xs font-semibold text-secondaryText uppercase tracking-wider mb-1">Collaboration Scope / Goals *</label>
                     <textarea rows="2.5" required placeholder="Briefly outline collaboration goals, expected beneficiaries, or target regions..." class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-borderLight text-primaryText text-xs sm:text-sm focus:border-sky-500 focus:outline-none transition-colors resize-none"></textarea>
                 </div>
 

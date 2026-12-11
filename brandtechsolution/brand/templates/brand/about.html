@@ -110,7 +110,7 @@
             <div class="text-center space-y-6">
                 <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gray-100 border border-borderLight backdrop-blur-md max-w-[90vw]">
                     <span class="w-2.5 h-2.5 rounded-full bg-brandWarm animate-pulse shrink-0"></span>
-                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-brandWarm truncate">Teklora Company & Engineering Culture</span>
+                    <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brandWarm truncate">Teklora Company & Engineering Culture</span>
                 </div>
 
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight about-hero-title max-w-4xl mx-auto">
@@ -126,33 +126,33 @@
             <!-- Hero Image Showcase Grid (4-Photo Gallery) -->
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
                 <div class="img-zoom-container border border-borderLight h-64 relative group shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&auto=format&fit=crop&q=80" alt="Teklora Engineering Team" class="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&auto=format&fit=crop&q=80" alt="Teklora Engineering Team" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
-                        <span class="text-[10px] font-bold text-brandWarm uppercase tracking-wider">ENGINEERING CULTURE</span>
+                        <span class="text-[11px] font-bold text-brandWarm uppercase tracking-wider">ENGINEERING CULTURE</span>
                         <h3 class="text-base font-bold text-white font-heading">Collaborative Team</h3>
                     </div>
                 </div>
 
                 <div class="img-zoom-container border border-borderLight h-64 relative group shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900&auto=format&fit=crop&q=80" alt="Tech Innovation Lab" class="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900&auto=format&fit=crop&q=80" alt="Tech Innovation Lab" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
-                        <span class="text-[10px] font-bold text-[#007AFF] uppercase tracking-wider">VOLUNTEER & LEARN</span>
+                        <span class="text-[11px] font-bold text-[#007AFF] uppercase tracking-wider">VOLUNTEER & LEARN</span>
                         <h3 class="text-base font-bold text-white font-heading">Hands-on Mentorship</h3>
                     </div>
                 </div>
 
                 <div class="img-zoom-container border border-borderLight h-64 relative group shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=900&auto=format&fit=crop&q=80" alt="Global Digital Systems" class="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=900&auto=format&fit=crop&q=80" alt="Global Digital Systems" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
-                        <span class="text-[10px] font-bold text-purple-400 uppercase tracking-wider">PARTNERSHIPS</span>
+                        <span class="text-[11px] font-bold text-purple-400 uppercase tracking-wider">PARTNERSHIPS</span>
                         <h3 class="text-base font-bold text-white font-heading">Institutional Alliances</h3>
                     </div>
                 </div>
 
                 <div class="img-zoom-container border border-borderLight h-64 relative group shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=900&auto=format&fit=crop&q=80" alt="Software Architecture Workshop" class="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=900&auto=format&fit=crop&q=80" alt="Software Architecture Workshop" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
-                        <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">SYSTEM RIGOR</span>
+                        <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">SYSTEM RIGOR</span>
                         <h3 class="text-base font-bold text-primaryText font-heading">Architecture Design</h3>
                     </div>
                 </div>
@@ -189,9 +189,9 @@
                     <div id="media-audio" class="p-4 rounded-2xl bg-surface border border-gray-200 space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-semibold text-primaryText">Audio Briefing: Strategy & Tech Alignment</span>
-                            <span class="text-[11px] font-mono text-brandWarm">MP4 AUDIO</span>
+                            <span class="text-xs font-mono text-brandWarm">MP4 AUDIO</span>
                         </div>
-                        <audio id="storyAudio" controls class="w-full h-10 rounded-xl accent-brandWarm">
+                        <audio id="storyAudio" controls preload="none" class="w-full h-10 rounded-xl accent-brandWarm">
                             <source src="{% static 'brand/images/TekLora_Strategy_Tech_and_Branding_Alignment.m4a' %}" type="audio/mp4">
                             Your browser does not support the audio player.
                         </audio>
@@ -199,7 +199,7 @@
 
                     <!-- Video Player Box -->
                     <div id="media-video" class="hidden rounded-2xl overflow-hidden border border-borderLight bg-black aspect-video">
-                        <video controls class="w-full h-full object-cover">
+                        <video controls preload="none" class="w-full h-full object-cover">
                             <source src="{% static 'brand/images/TekLora__From_Idea_to_Impact.mp4' %}" type="video/mp4">
                             Your browser does not support video playback.
                         </video>
@@ -211,25 +211,25 @@
                     <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-1 shadow-lg">
                         <div class="text-2xl sm:text-3xl font-bold text-primaryText font-heading">8+</div>
                         <div class="text-xs text-brandWarm font-semibold">Enterprise Systems Deployed</div>
-                        <p class="text-[11px] text-gray-500">SaaS, SMS & WhatsApp Commerce</p>
+                        <p class="text-xs text-gray-500">SaaS, SMS & WhatsApp Commerce</p>
                     </div>
 
                     <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-1 shadow-lg">
                         <div class="text-2xl sm:text-3xl font-bold text-primaryText font-heading">99.999%</div>
                         <div class="text-xs text-[#007AFF] font-semibold">Uptime SLA Target</div>
-                        <p class="text-[11px] text-gray-500">High-concurrency infrastructure</p>
+                        <p class="text-xs text-gray-500">High-concurrency infrastructure</p>
                     </div>
 
                     <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-1 shadow-lg">
                         <div class="text-2xl sm:text-3xl font-bold text-primaryText font-heading">100%</div>
                         <div class="text-xs text-purple-400 font-semibold">Hands-on Mentorship</div>
-                        <p class="text-[11px] text-gray-500">Volunteer learning program</p>
+                        <p class="text-xs text-gray-500">Volunteer learning program</p>
                     </div>
 
                     <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-1 shadow-lg">
                         <div class="text-2xl sm:text-3xl font-bold text-primaryText font-heading">Open</div>
                         <div class="text-xs text-emerald-400 font-semibold">Strategic Partnerships</div>
-                        <p class="text-[11px] text-gray-500">Enterprise & institutional co-dev</p>
+                        <p class="text-xs text-gray-500">Enterprise & institutional co-dev</p>
                     </div>
                 </div>
 
@@ -256,17 +256,17 @@
                 <!-- Story Photo Gallery Row -->
                 <div class="grid sm:grid-cols-2 gap-6">
                     <div class="img-zoom-container border border-borderLight h-64 relative group shadow-xl">
-                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=900&auto=format&fit=crop&q=80" alt="Early Inception Coding Session" class="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=900&auto=format&fit=crop&q=80" alt="Early Inception Coding Session" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
-                            <span class="text-[10px] font-bold text-brandWarm uppercase tracking-wider">HERITAGE PHOTO</span>
+                            <span class="text-[11px] font-bold text-brandWarm uppercase tracking-wider">HERITAGE PHOTO</span>
                             <h4 class="text-sm font-bold text-primaryText font-heading">Origin Coding & Brainstorming Sessions</h4>
                         </div>
                     </div>
 
                     <div class="img-zoom-container border border-borderLight h-64 relative group shadow-xl">
-                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&auto=format&fit=crop&q=80" alt="Scaling Deployed Systems" class="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&auto=format&fit=crop&q=80" alt="Scaling Deployed Systems" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
-                            <span class="text-[10px] font-bold text-[#007AFF] uppercase tracking-wider">PLATFORM SCALING</span>
+                            <span class="text-[11px] font-bold text-[#007AFF] uppercase tracking-wider">PLATFORM SCALING</span>
                             <h4 class="text-sm font-bold text-primaryText font-heading">Deploying Real-World Systems</h4>
                         </div>
                     </div>
@@ -317,17 +317,17 @@
                 <!-- Mission Photo Accent Gallery -->
                 <div class="grid sm:grid-cols-2 gap-6">
                     <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
-                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&auto=format&fit=crop&q=80" alt="High-Security Server Infrastructure" class="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&auto=format&fit=crop&q=80" alt="High-Security Server Infrastructure" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
-                            <span class="text-[10px] font-bold text-[#007AFF] uppercase tracking-wider">INFRASTRUCTURE RIGOR</span>
+                            <span class="text-[11px] font-bold text-[#007AFF] uppercase tracking-wider">INFRASTRUCTURE RIGOR</span>
                             <h4 class="text-sm font-bold text-primaryText font-heading">High-Availability Cloud Infrastructure</h4>
                         </div>
                     </div>
 
                     <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
-                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=900&auto=format&fit=crop&q=80" alt="Human-Centric UX Design" class="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=900&auto=format&fit=crop&q=80" alt="Human-Centric UX Design" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
-                            <span class="text-[10px] font-bold text-brandWarm uppercase tracking-wider">HUMAN-CENTRIC UX</span>
+                            <span class="text-[11px] font-bold text-brandWarm uppercase tracking-wider">HUMAN-CENTRIC UX</span>
                             <h4 class="text-sm font-bold text-primaryText font-heading">Intuitive Product Interface Design</h4>
                         </div>
                     </div>
@@ -398,24 +398,24 @@
                     <!-- Direct Redirect to Contact Page -->
                     <a href="{% url 'contacts' %}#book" class="btn-premium btn-premium-primary py-3 px-6 text-xs font-bold shrink-0 self-start lg:self-auto flex items-center gap-2">
                         <span>Partner With Us</span>
-                        <i class="fas fa-arrow-right text-[10px]"></i>
+                        <i class="fas fa-arrow-right text-[11px]"></i>
                     </a>
                 </div>
 
                 <!-- Partnership Visual Photo Row -->
                 <div class="grid sm:grid-cols-2 gap-6">
                     <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
-                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&auto=format&fit=crop&q=80" alt="Enterprise Partnership Strategy" class="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&auto=format&fit=crop&q=80" alt="Enterprise Partnership Strategy" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
-                            <span class="text-[10px] font-bold text-brandWarm uppercase tracking-wider">ENTERPRISE ALLIANCES</span>
+                            <span class="text-[11px] font-bold text-brandWarm uppercase tracking-wider">ENTERPRISE ALLIANCES</span>
                             <h4 class="text-sm font-bold text-primaryText font-heading">Co-Developing Custom Enterprise Software</h4>
                         </div>
                     </div>
 
                     <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
-                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&auto=format&fit=crop&q=80" alt="Academic & University Collaboration" class="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&auto=format&fit=crop&q=80" alt="Academic & University Collaboration" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
-                            <span class="text-[10px] font-bold text-[#007AFF] uppercase tracking-wider">ACADEMIC & ODEL ALLIANCES</span>
+                            <span class="text-[11px] font-bold text-[#007AFF] uppercase tracking-wider">ACADEMIC & ODEL ALLIANCES</span>
                             <h4 class="text-sm font-bold text-primaryText font-heading">University Spatial Learning Deployments</h4>
                         </div>
                     </div>
@@ -567,17 +567,17 @@
                 <!-- Volunteer Photo Gallery Row -->
                 <div class="grid sm:grid-cols-2 gap-6">
                     <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
-                        <img src="https://images.unsplash.com/photo-1531498860502-7c67cf02f657?w=900&auto=format&fit=crop&q=80" alt="Mentorship Coding Session" class="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531498860502-7c67cf02f657?w=900&auto=format&fit=crop&q=80" alt="Mentorship Coding Session" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
-                            <span class="text-[10px] font-bold text-sky-400 uppercase tracking-wider">HANDS-ON MENTORSHIP</span>
+                            <span class="text-[11px] font-bold text-sky-400 uppercase tracking-wider">HANDS-ON MENTORSHIP</span>
                             <h4 class="text-sm font-bold text-white font-heading">Pair Programming & Code Reviews</h4>
                         </div>
                     </div>
 
                     <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
-                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&auto=format&fit=crop&q=80" alt="Real-World Product Learning" class="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&auto=format&fit=crop&q=80" alt="Real-World Product Learning" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
-                            <span class="text-[10px] font-bold text-brandWarm uppercase tracking-wider">REAL-WORLD IMPACT</span>
+                            <span class="text-[11px] font-bold text-brandWarm uppercase tracking-wider">REAL-WORLD IMPACT</span>
                             <h4 class="text-sm font-bold text-white font-heading">Building Production Software Solutions</h4>
                         </div>
                     </div>

@@ -514,7 +514,7 @@
         }
         return `
           <div class="project-card relative">
-            ${project.is_github_synced ? `<div class="absolute top-3 right-3 bg-[#02060c]/80 backdrop-blur text-xs px-2.5 py-1 rounded-full border border-[rgba(22,255,122,0.3)] text-[#16ff7a] flex items-center gap-1 z-10 shadow-[0_0_10px_rgba(22,255,122,0.15)] max-w-[50%]"><i class="fab fa-github shrink-0"></i> <span class="uppercase font-semibold text-[10px] tracking-wider truncate">${escapeHtml(project.github_role || 'synced')}</span></div>` : ''}
+            ${project.is_github_synced ? `<div class="absolute top-3 right-3 bg-[#02060c]/80 backdrop-blur text-xs px-2.5 py-1 rounded-full border border-[rgba(22,255,122,0.3)] text-[#16ff7a] flex items-center gap-1 z-10 shadow-[0_0_10px_rgba(22,255,122,0.15)] max-w-[50%]"><i class="fab fa-github shrink-0"></i> <span class="uppercase font-semibold text-[11px] tracking-wider truncate">${escapeHtml(project.github_role || 'synced')}</span></div>` : ''}
             <div class="project-image">
               <img src="${escapeHtml(safeUrl(imageUrl))}" alt="${escapeHtml(project.title)}">
             </div>
@@ -636,8 +636,18 @@
       const points = new THREE.Points(geometry, material);
       scene.add(points);
       camera.position.z = 1e3;
+      // Don't burn battery/CPU rendering a hero nobody can see: pause
+      // when it scrolls off-screen, the tab is hidden, or the visitor
+      // prefers reduced motion. rAF keeps ticking but skips the render.
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let heroVisible = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; }, { threshold: 0 }).observe(canvas);
+      }
+      document.addEventListener('visibilitychange', () => { heroVisible = !document.hidden; });
       function animate() {
         requestAnimationFrame(animate);
+        if (reducedMotion || document.hidden || !heroVisible) return;
         points.rotation.x += 5e-4;
         points.rotation.y += .001;
         renderer.render(scene, camera);
