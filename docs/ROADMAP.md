@@ -174,7 +174,7 @@ Spec: [Mobile friendliness](specs/2026-12-11-mobile-friendliness-spec.md). Plan:
 - [x] Media weight: hero/screenshots to WebP (`brand.0027` path rewrite), logo recompressed, ~28MB unreferenced JPGs removed after prod-DB reference check, lazy/below-fold images, `preload="none"` media.
 - [x] 44px sector/filter tabs; microtype 10px→11px / 11px→12px on public templates; Three.js hero pauses off-screen/hidden/reduced-motion.
 - [x] Admin inputs at `text-base sm:text-sm`; `brand.test_mobile` guards added (55 tests green across mobile/showcase/site-content suites).
-- [ ] Deploy `brand.0027` and spot-check `/`, `/about/`, `/products/` on a real phone viewport.
+- [x] Deploy `brand.0027` and spot-check `/`, `/about/`, `/products/` in production (2026-12-11: pg_dump backup taken, 0027 applied by entrypoint, DB paths verified as `.webp`, all pages 200 with lazy/preload markers). Real-device viewport pass still recommended at next site visit.
 
 ---
 
