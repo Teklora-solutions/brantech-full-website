@@ -75,6 +75,19 @@
             overflow-wrap: break-word;
             word-break: break-word;
         }
+        /* Per-product theming comes from CSS variables set inline on each
+           card (--accent/--fill/--glow/--chip-text), NOT from Tailwind
+           arbitrary classes like bg-[<hex>]/10. Database-driven
+           classes only render while the CDN JIT scans the live DOM; a
+           compiled build would purge them. color-mix() gives the same
+           10%/20%/30% tints the arbitrary opacity modifiers produced. */
+        .accent-text { color: var(--accent); }
+        .accent-bg-10 { background-color: color-mix(in srgb, var(--fill) 10%, transparent); }
+        .accent-border-20 { border-color: color-mix(in srgb, var(--fill) 20%, transparent); }
+        .accent-border-30 { border-color: color-mix(in srgb, var(--fill) 30%, transparent); }
+        .accent-chip-text { color: var(--chip-text, var(--accent)); }
+        .spotlight-glow { box-shadow: 0 0 50px rgba(var(--glow, 56, 189, 248), 0.1); }
+
         .product-card:hover {
             border-color: rgba(0, 255, 148, 0.35) !important;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
@@ -163,19 +176,19 @@
             <!-- ============================================================ -->
             <div class="space-y-8 sm:space-y-12 phase-group" data-phase="{{ group.key }}">
                 <div class="flex items-center gap-3 border-b border-borderLight pb-4">
-                    <span class="w-3 h-3 rounded-full bg-[{{ group.dot }}]{% if group.dot_animation %} {{ group.dot_animation }}{% endif %} shrink-0"></span>
+                    <span class="w-3 h-3 rounded-full{% if group.dot_animation %} {{ group.dot_animation }}{% endif %} shrink-0" style="background-color:{{ group.dot }}"></span>
                     <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-primaryText font-heading uppercase tracking-wider break-words min-w-0">
                         {{ group.heading }}
                     </h2>
                 </div>
 {% for product in group.items %}{% if product.is_spotlight %}
-                <article id="{{ product.slug }}" class="product-card clean-card p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl border border-[{{ product.fill }}]/30 bg-gradient-to-br from-[#050811] via-[#0A1224] to-[#050811] space-y-6 sm:space-y-8 shadow-[0_0_50px_rgba({{ product.glow }},0.1)]">
+                <article id="{{ product.slug }}" style="--accent:{{ product.accent }};--fill:{{ product.fill }};--glow:{{ product.glow }};--chip-text:{{ product.style_overrides.chip_text|default:product.accent }}" class="product-card spotlight-glow clean-card p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl border accent-border-30 bg-gradient-to-br from-[#050811] via-[#0A1224] to-[#050811] space-y-6 sm:space-y-8">
 {% else %}
-                <article id="{{ product.slug }}" class="product-card clean-card p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl border border-borderLight space-y-6 sm:space-y-8">
+                <article id="{{ product.slug }}" style="--accent:{{ product.accent }};--fill:{{ product.fill }};--glow:{{ product.glow }};--chip-text:{{ product.style_overrides.chip_text|default:product.accent }}" class="product-card clean-card p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl border border-borderLight space-y-6 sm:space-y-8">
 {% endif %}
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/{% if product.is_spotlight %}10{% else %}5{% endif %}">
                         <div class="space-y-2 min-w-0 flex-1">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[{{ product.fill }}]/10 text-[{{ product.accent }}] border border-[{{ product.fill }}]/20 text-[11px] sm:text-xs font-bold uppercase tracking-wider max-w-full">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-bg-10 accent-text border accent-border-20 text-[11px] sm:text-xs font-bold uppercase tracking-wider max-w-full">
                                 <i class="{{ product.badge_icon }} shrink-0"></i> <span class="break-words">{{ product.badge_label }}</span>
                             </div>
                             <h3 class="text-xl sm:text-3xl lg:text-4xl font-bold text-primaryText font-heading break-words leading-tight">
@@ -199,7 +212,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
 {% for note in product.notes.all %}
                         <div class="p-4 sm:p-5 rounded-2xl bg-gray-50 border border-borderLight space-y-2 min-w-0">
-                            <h4 class="text-xs font-bold text-[{{ note.color|default:product.accent }}] uppercase tracking-wider flex items-start gap-2 break-words">
+                            <h4 style="color:{{ note.color|default:product.accent }}" class="text-xs font-bold uppercase tracking-wider flex items-start gap-2 break-words">
                                 <i class="{{ note.icon }} shrink-0 mt-0.5"></i> <span class="break-words">{{ note.heading }}</span>
                             </h4>
                             <p class="text-xs text-secondaryText leading-relaxed break-words">
@@ -213,11 +226,11 @@
                     <!-- Dual Image Preview Lightbox Row -->
                     <div class="space-y-3">
                         <div class="text-xs font-bold text-primaryText uppercase tracking-wider flex flex-wrap items-center gap-2 break-words">
-                            <i class="fas fa-images text-[{{ product.accent }}] shrink-0"></i> <span>{{ product.gallery_heading }}</span> <span class="text-[10px] text-secondaryText font-normal">(Click image to expand)</span>
+                            <i class="fas fa-images accent-text shrink-0"></i> <span>{{ product.gallery_heading }}</span> <span class="text-[10px] text-secondaryText font-normal">(Click image to expand)</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 {% for image in product.gallery.all %}
-                            <div class="relative group rounded-2xl overflow-hidden border border-{% if product.is_spotlight %}[{{ product.fill }}]/30{% else %}white/10{% endif %} bg-surface {% if product.is_spotlight %}h-56 sm:h-72{% else %}h-48 sm:h-64{% endif %}" onclick="openLightbox('{{ image.expanded_src|escapejs }}', '{{ image.lightbox_title|escapejs }}')">
+                            <div class="relative group rounded-2xl overflow-hidden border {% if product.is_spotlight %}accent-border-30{% else %}border-white/10{% endif %} bg-surface {% if product.is_spotlight %}h-56 sm:h-72{% else %}h-48 sm:h-64{% endif %}" onclick="openLightbox('{{ image.expanded_src|escapejs }}', '{{ image.lightbox_title|escapejs }}')">
                                 <img src="{{ image.src }}" alt="{{ image.alt }}" class="w-full h-full object-cover mockup-img" />
                                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-primaryText text-xs font-bold gap-2 p-2 text-center break-words">
                                     <i class="fas fa-search-plus shrink-0"></i> <span>{{ image.caption }}</span>
@@ -234,7 +247,7 @@
 {% if product.chip_features %}
                             <div class="flex flex-wrap gap-2">
 {% for feature in product.chip_features %}
-                                <span class="px-2.5 py-1 rounded-lg bg-[{{ product.fill }}]/10 text-[{{ product.style_overrides.chip_text|default:product.accent }}] border border-[{{ product.fill }}]/20 text-[11px] font-bold break-words max-w-full inline-block">{{ feature.text }}</span>
+                                <span class="px-2.5 py-1 rounded-lg accent-bg-10 accent-chip-text border accent-border-20 text-[11px] font-bold break-words max-w-full inline-block">{{ feature.text }}</span>
 {% endfor %}
                             </div>
 {% endif %}
@@ -242,7 +255,7 @@
                             <ul class="space-y-2.5 text-xs text-secondaryText">
 {% for feature in product.card_features %}
                                 <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.02] border border-gray-200 min-w-0">
-                                    <i class="{{ feature.icon }} text-[{{ product.accent }}] mt-0.5 shrink-0"></i>
+                                    <i class="{{ feature.icon }} accent-text mt-0.5 shrink-0"></i>
                                     <span class="min-w-0 flex-1 break-words leading-relaxed"><strong>{{ feature.label }}:</strong> {{ feature.text }}</span>
                                 </li>
 {% endfor %}
@@ -251,15 +264,15 @@
 {% if product.check_features %}
                             <ul class="space-y-2 text-xs text-secondaryText">
 {% for feature in product.check_features %}
-                                <li class="flex items-start gap-2 min-w-0"><i class="{{ feature.icon }} text-[{{ product.accent }}] mt-0.5 shrink-0"></i> <span class="min-w-0 flex-1 break-words leading-relaxed">{{ feature.text }}</span></li>
+                                <li class="flex items-start gap-2 min-w-0"><i class="{{ feature.icon }} accent-text mt-0.5 shrink-0"></i> <span class="min-w-0 flex-1 break-words leading-relaxed">{{ feature.text }}</span></li>
 {% endfor %}
                             </ul>
 {% endif %}
                         </div>
 {% if product.chart_spec %}
                         <div class="lg:col-span-6 space-y-3 min-w-0 w-full">
-                            <h4 class="text-xs font-bold {% if product.style_overrides.chart_heading_accent %}text-[{{ product.accent }}]{% else %}text-primaryText{% endif %} uppercase tracking-wider flex items-center gap-2 break-words">
-                                <i class="{{ product.chart_icon }}{% if not product.style_overrides.chart_heading_accent %} text-[{{ product.accent }}]{% endif %} shrink-0"></i> <span class="break-words">{{ product.chart_heading }}</span>
+                            <h4 class="text-xs font-bold {% if product.style_overrides.chart_heading_accent %}accent-text{% else %}text-primaryText{% endif %} uppercase tracking-wider flex items-center gap-2 break-words">
+                                <i class="{{ product.chart_icon }}{% if not product.style_overrides.chart_heading_accent %} accent-text{% endif %} shrink-0"></i> <span class="break-words">{{ product.chart_heading }}</span>
                             </h4>
                             <div class="p-3 sm:p-4 rounded-2xl bg-surface border border-gray-200 flex items-center justify-center overflow-hidden">
                                 <canvas id="chart-{{ product.slug }}" class="max-h-[200px] w-full"></canvas>

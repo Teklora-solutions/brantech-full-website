@@ -81,17 +81,25 @@ class ProductsPageTests(TestCase):
 
     def test_theming_reaches_the_markup(self):
         html = self.client.get("/products/").content.decode()
-        # accent and the deeper badge fill, as arbitrary Tailwind values
-        self.assertIn("bg-[#A855F7]/10", html)      # poise badge fill
-        self.assertIn("text-[#C084FC]", html)        # poise badge text
+        # accent and the deeper badge fill travel as CSS variables on the
+        # card; badge/chip classes resolve them via color-mix(). (They used
+        # to be Tailwind arbitrary values, which only render while the CDN
+        # JIT scans the live DOM.)
+        self.assertIn("--fill:#A855F7", html)        # poise badge fill
+        self.assertIn("--accent:#C084FC", html)      # poise badge text
+        self.assertIn("accent-bg-10", html)
         self.assertIn("In Active Build &bull; Conversational Commerce".replace("&bull;", "•"), html)
         self.assertIn("fab fa-whatsapp", html)       # brand icon, not fas
 
     def test_phase_dots_keep_their_animations(self):
         html = self.client.get("/products/").content.decode()
-        self.assertIn("bg-[#25D366] animate-ping", html)   # active
-        self.assertIn("bg-[#38BDF8] animate-pulse", html)  # future
-        self.assertIn('rounded-full bg-[#00FF94]"', html)  # completed, no animation
+        # Dot colours are inline styles now (phase colours are data, like
+        # accents); the animation classes stay Tailwind.
+        self.assertIn("background-color:#25D366", html)   # active
+        self.assertIn("animate-ping", html)
+        self.assertIn("background-color:#38BDF8", html)   # future
+        self.assertIn("animate-pulse", html)
+        self.assertIn("background-color:#00FF94", html)   # completed, no animation
 
     def test_filter_tab_counts_come_from_the_data(self):
         html = self.client.get("/products/").content.decode()
@@ -132,8 +140,10 @@ class ProductsPageTests(TestCase):
         self.assertNotIn("Internal tool", html)
 
     def test_the_page_does_not_scale_its_queries_with_the_product_count(self):
-        """prefetch_related covers all three child collections."""
-        with self.assertNumQueries(4):
+        """prefetch_related covers all three child collections. The fifth
+        query is the SiteContent context-processor lookup (header/footer),
+        constant regardless of product count."""
+        with self.assertNumQueries(5):
             self.client.get("/products/")
 
 
