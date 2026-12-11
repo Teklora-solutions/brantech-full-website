@@ -53,6 +53,8 @@
                         <div class="mt-3 flex items-center gap-2 text-xs text-gray-400">
                             <span id="statOwnedCount" class="text-gray-300 font-medium">0 owned</span>
                             <span>&middot;</span>
+                            <span id="statOrgCount" class="text-emerald-300 font-medium">0 org</span>
+                            <span>&middot;</span>
                             <span id="statCollabCount" class="text-gray-300 font-medium">0 collab</span>
                             <span>&middot;</span>
                             <span id="statStaffCount" class="text-purple-400 font-medium">0 staff</span>
@@ -138,6 +140,9 @@
                             </button>
                             <button onclick="setGithubFilter('owner', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-gray-400 hover:text-white transition-colors">
                                 Owned <span id="filterCountOwned" class="opacity-70">(0)</span>
+                            </button>
+                            <button onclick="setGithubFilter('organization', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-gray-400 hover:text-white transition-colors">
+                                <i class="fas fa-building text-emerald-400 mr-1"></i>Organization <span id="filterCountOrg" class="opacity-70">(0)</span>
                             </button>
                             <button onclick="setGithubFilter('collaborator', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-gray-400 hover:text-white transition-colors">
                                 Collab <span id="filterCountCollab" class="opacity-70">(0)</span>

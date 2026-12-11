@@ -96,6 +96,7 @@ function updateGithubDashboardMetrics(repos) {
     const syncedCount = syncedRepos.length;
     const unsyncedCount = totalCount - syncedCount;
     const ownedCount = repos.filter(r => r.role === 'owner').length;
+    const orgCount = repos.filter(r => r.role === 'organization').length;
     const collabCount = repos.filter(r => r.role === 'collaborator').length;
     const staffCount = repos.filter(r => r.role === 'staff' || Boolean(r.staff_member)).length;
 
@@ -108,6 +109,7 @@ function updateGithubDashboardMetrics(repos) {
     // Update Dashboard Cards
     const elTotal = document.getElementById('statTotalRepos');
     const elOwned = document.getElementById('statOwnedCount');
+    const elOrg = document.getElementById('statOrgCount');
     const elCollab = document.getElementById('statCollabCount');
     const elStaff = document.getElementById('statStaffCount');
     const elSynced = document.getElementById('statSyncedProjects');
@@ -116,6 +118,7 @@ function updateGithubDashboardMetrics(repos) {
 
     if (elTotal) elTotal.textContent = totalCount;
     if (elOwned) elOwned.textContent = `${ownedCount} owned`;
+    if (elOrg) elOrg.textContent = `${orgCount} org`;
     if (elCollab) elCollab.textContent = `${collabCount} collab`;
     if (elStaff) elStaff.textContent = `${staffCount} staff`;
     if (elSynced) elSynced.textContent = syncedCount;
@@ -130,6 +133,7 @@ function updateGithubDashboardMetrics(repos) {
     const bSynced = document.getElementById('filterCountSynced');
     const bUnsynced = document.getElementById('filterCountUnsynced');
     const bOwned = document.getElementById('filterCountOwned');
+    const bOrg = document.getElementById('filterCountOrg');
     const bCollab = document.getElementById('filterCountCollab');
     const bStaff = document.getElementById('filterCountStaff');
 
@@ -137,6 +141,7 @@ function updateGithubDashboardMetrics(repos) {
     if (bSynced) bSynced.textContent = `(${syncedCount})`;
     if (bUnsynced) bUnsynced.textContent = `(${unsyncedCount})`;
     if (bOwned) bOwned.textContent = `(${ownedCount})`;
+    if (bOrg) bOrg.textContent = `(${orgCount})`;
     if (bCollab) bCollab.textContent = `(${collabCount})`;
     if (bStaff) bStaff.textContent = `(${staffCount})`;
 
@@ -176,6 +181,8 @@ function filterGithubRepos() {
         filtered = filtered.filter(r => !r.is_synced);
     } else if (currentGithubFilter === 'owner') {
         filtered = filtered.filter(r => r.role === 'owner');
+    } else if (currentGithubFilter === 'organization') {
+        filtered = filtered.filter(r => r.role === 'organization');
     } else if (currentGithubFilter === 'collaborator') {
         filtered = filtered.filter(r => r.role === 'collaborator');
     } else if (currentGithubFilter === 'staff') {
@@ -238,8 +245,9 @@ function renderGithubRepoCard(repo) {
     const isSynced = repo.is_synced;
     const project = repo.project || null;
     const isOwner = repo.role === 'owner';
+    const isOrg = repo.role === 'organization';
     const isStaff = repo.role === 'staff' || Boolean(repo.staff_member);
-    const roleUpper = (repo.role || (isStaff ? 'staff' : (isOwner ? 'owner' : 'collaborator'))).toUpperCase();
+    const roleUpper = (repo.role || (isOrg ? 'organization' : (isStaff ? 'staff' : (isOwner ? 'owner' : 'collaborator')))).toUpperCase();
     const lang = repo.language || null;
     const commitsCount = (project && project.commit_count) || 0;
 
@@ -270,6 +278,10 @@ function renderGithubRepoCard(repo) {
                         ${isOwner ? `
                             <span class="font-bold px-2 py-0.5 rounded bg-blue-900/20 text-brand-blue border border-blue-500/20 uppercase">
                                 OWNER
+                            </span>
+                        ` : (isOrg ? `
+                            <span class="font-bold px-2 py-0.5 rounded bg-emerald-900/20 text-emerald-300 border border-emerald-500/20 uppercase flex items-center gap-1" title="${escapeHtml(repo.owner_login || 'Organization')}">
+                                <i class="fas fa-building text-[10px]"></i>ORGANIZATION
                             </span>
                         ` : (isStaff ? `
                             <span class="font-bold px-2 py-0.5 rounded bg-purple-900/30 text-purple-300 border border-purple-500/30 uppercase flex items-center gap-1">

@@ -163,6 +163,7 @@ Spec: [Showcase single-source](specs/2026-12-11-showcase-single-source-spec.md).
 - [x] `/products/` theming via per-card CSS variables + `color-mix()` instead of DB-driven Tailwind arbitrary classes that only the Play CDN JIT rendered.
 - [x] `/projects/` grid: consume paginated list, escape all API interpolations (`escapeHtml`/`safeUrl`), render server-sanitised `readme_html` instead of client-side `marked.parse()`.
 - [x] Tests: showcase + site-content suites green (45 tests); full `brand` suite shows only the 30 pre-existing stale-test failures verified against clean `master`.
+- [x] GitHub hub classifies organisation-owned repos as `organization` (18 of 20 visible to the token) with its own stat/filter/badge, instead of `collaborator`; local catalogue refreshed and verified.
 - [ ] Deploy `brand.0024`–`0026` and verify `/`, `/products/`, `/projects/` in production.
 
 ---

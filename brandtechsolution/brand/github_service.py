@@ -53,6 +53,26 @@ def _get_staff_github_mapping() -> Dict[str, Dict[str, Any]]:
     return mapping
 
 
+def _repo_role(repo, username, staff_mapping) -> str:
+    """Classify a repo by who owns it: organisation, the token account
+    itself, a mapped staff member, or anyone else (collaborator).
+
+    Organisation-owned repos used to fall through to 'collaborator',
+    which hid Teklora-solutions' own repos under the Collaborator
+    filter and stamped that label onto synced projects' public badges.
+    """
+    owner = getattr(repo, 'owner', None)
+    login = getattr(owner, 'login', '') or ''
+    owner_type = getattr(owner, 'type', None)
+    if isinstance(owner_type, str) and owner_type == 'Organization':
+        return 'organization'
+    if login and login.lower() == (username or '').lower():
+        return 'owner'
+    if login.lower() in staff_mapping:
+        return 'staff'
+    return 'collaborator'
+
+
 def _has_permission_to_repo(repo) -> bool:
     """
     Check if the authenticated GitHub token has permissions to access or modify this repository.
@@ -155,10 +175,16 @@ class GitHubService:
                 'pull': bool(getattr(perms, 'pull', False)),
             }
 
+        owner_obj = getattr(repo, 'owner', None)
+        owner_login = getattr(owner_obj, 'login', None)
+        owner_type = getattr(owner_obj, 'type', None)
+
         return {
             'id': repo.id,
             'name': repo.name,
             'full_name': full_name,
+            'owner_login': owner_login if isinstance(owner_login, str) else None,
+            'owner_type': owner_type if isinstance(owner_type, str) else None,
             'description': repo.description or "No description provided.",
             'html_url': repo.html_url,
             'is_private': bool(getattr(repo, 'private', False)),
@@ -326,15 +352,8 @@ class GitHubService:
             for repo in repos:
                 owner_login = repo.owner.login if hasattr(repo, 'owner') and hasattr(repo.owner, 'login') else ''
                 owner_lower = owner_login.lower()
-                if owner_lower == (self.username or '').lower():
-                    role = 'owner'
-                    staff_member = None
-                elif owner_lower in staff_mapping:
-                    role = 'staff'
-                    staff_member = staff_mapping[owner_lower]
-                else:
-                    role = 'collaborator'
-                    staff_member = None
+                role = _repo_role(repo, self.username, staff_mapping)
+                staff_member = staff_mapping.get(owner_lower) if role == 'staff' else None
 
                 seen_repo_ids.add(repo.id)
                 repo_objects.append(repo)
@@ -431,12 +450,7 @@ class GitHubService:
                         repo = self.client.get_repo(repo_id)
                     owner_login = repo.owner.login if hasattr(repo, 'owner') and hasattr(repo.owner, 'login') else ''
                     owner_lower = owner_login.lower()
-                    if owner_lower == (self.username or '').lower():
-                        role = 'owner'
-                    elif owner_lower in staff_mapping:
-                        role = 'staff'
-                    else:
-                        role = 'collaborator'
+                    role = _repo_role(repo, self.username, staff_mapping)
 
                     from .github_cache import refresh_content, save_metadata
                     row = save_metadata(repo, self._format_repo_dict(

@@ -23,7 +23,8 @@ from staff.tests.helpers import onboarded
 
 
 def fake_repo(repo_id=101, name="widget", description="A widget.", commits=3,
-              readme="# Widget", owner="teklora", permissions=None, is_auth_repo=True, private=True):
+              readme="# Widget", owner="teklora", permissions=None, is_auth_repo=True, private=True,
+              owner_type="User"):
     commit_list = [
         SimpleNamespace(
             sha=f"{i:040x}",
@@ -48,6 +49,7 @@ def fake_repo(repo_id=101, name="widget", description="A widget.", commits=3,
     repo.html_url = f"https://github.com/{owner}/{name}"
     repo.private = private
     repo.owner.login = owner
+    repo.owner.type = owner_type
     repo.permissions = permissions
     repo._is_auth_repo = is_auth_repo
     # The old code stored this as last_synced_at; a week ago makes the
@@ -157,6 +159,16 @@ class SyncTests(GitHubTestCase):
         self.add(owner="someone-else")
         self.sync(101)
         self.assertEqual(Project.objects.get(github_repo_id=101).github_role, "collaborator")
+
+    def test_an_organisation_repo_is_labelled_organization(self):
+        """Org-owned repos (the bulk of Teklora's portfolio) must not be
+        stamped 'collaborator' -- that hid them under the wrong dashboard
+        filter and on the public /projects/ badge."""
+        self.add(owner="Teklora-solutions", owner_type="Organization")
+        self.sync(101)
+        self.assertEqual(
+            Project.objects.get(github_repo_id=101).github_role, "organization"
+        )
 
     def test_a_staff_repo_is_labelled_so(self):
         staff_user = User.objects.create_user("staff-ann", password="p", first_name="Ann", last_name="Wanjiru")
@@ -324,6 +336,25 @@ class EndpointTests(GitHubTestCase):
         self.assertEqual(staff_repo_301["staff_member"]["username"], "kevin-dev")
         self.assertEqual(staff_repo_301["staff_member"]["staff_name"], "Kevin Otieno")
         self.assertTrue(staff_repo_301["permissions"]["push"])
+
+    def test_organisation_repositories_are_listed_as_organization(self):
+        self.add(repo_id=101, name="teklora-core", owner="teklora")
+        self.add(repo_id=401, name="org-app", owner="Teklora-solutions",
+                 owner_type="Organization")
+
+        self.client.force_login(staff_with("manage_projects"))
+        from brand.github_service import GitHubService
+        GitHubService().get_user_repositories()
+        resp = self.client.get("/api/github/repos/")
+        self.assertEqual(resp.status_code, 200)
+
+        results = resp.json()["results"]
+        org_repo = next(r for r in results if r["id"] == 401)
+        self.assertEqual(org_repo["role"], "organization")
+        self.assertEqual(org_repo["owner_login"], "Teklora-solutions")
+        self.assertEqual(org_repo["owner_type"], "Organization")
+        own_repo = next(r for r in results if r["id"] == 101)
+        self.assertEqual(own_repo["role"], "owner")
 
     def test_staff_repository_scan_handles_github_exception_gracefully(self):
         staff_user = User.objects.create_user("staff-ghost", password="p")
