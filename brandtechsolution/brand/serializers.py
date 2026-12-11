@@ -24,26 +24,10 @@ class BlogPostSerializer(serializers.ModelSerializer):
             return obj.image.url
         return None
 
-class ProjectSerializer(serializers.ModelSerializer):
-    technologies_list = serializers.SerializerMethodField()
-    image = serializers.SerializerMethodField()
-    
-    class Meta:
-        model = Project
-        fields = ['id', 'title', 'description', 'client', 'status', 'start_date', 'end_date',
-                 'budget', 'technologies', 'technologies_list', 'project_url', 'github_url', 'image', 'featured', 
-                 'created_at', 'updated_at']
-    
-    def get_technologies_list(self, obj):
-        return obj.get_technologies_list()
-    
-    def get_image(self, obj):
-        if obj.image:
-            request = self.context.get('request')
-            if request:
-                return request.build_absolute_uri(obj.image.url)
-            return obj.image.url
-        return None
+# ProjectSerializer removed 2026-12-11: it was unused anywhere and
+# referenced fields/methods that no longer exist on Project (client,
+# status, budget, featured, get_technologies_list). The hand-built
+# dicts in api_views.project_list/project_detail are the live contract.
 
 class EventSerializer(serializers.ModelSerializer):
     image = serializers.SerializerMethodField()

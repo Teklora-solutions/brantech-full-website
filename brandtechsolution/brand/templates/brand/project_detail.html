@@ -524,9 +524,6 @@
         {% if project.is_github_synced %}
           <span class="badge badge-github"><i class="fab fa-github"></i>{{ project.github_role|default:"GitHub" }}</span>
         {% endif %}
-        {% if project.featured %}
-          <span class="badge badge-blue"><i class="fas fa-star"></i>Featured</span>
-        {% endif %}
         {% if not project.is_github_synced %}
           <span class="badge badge-gray"><i class="fas fa-folder"></i>Manual</span>
         {% endif %}

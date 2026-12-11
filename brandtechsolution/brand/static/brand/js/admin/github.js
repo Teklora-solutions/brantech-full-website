@@ -939,12 +939,6 @@ function renderInspectorProjectDetails(repo) {
                         </a>
                     ` : '<span class="text-gray-600">Not configured</span>'}
                 </div>
-                <div class="bg-[#06090F] p-3 rounded-lg border border-white/5">
-                    <span class="text-gray-500 block mb-1">Featured Status</span>
-                    <span class="font-semibold ${p.featured ? 'text-emerald-400' : 'text-gray-400'}">
-                        ${p.featured ? '<i class="fas fa-star text-amber-400 mr-1"></i>Featured on Homepage' : 'Standard Project'}
-                    </span>
-                </div>
             </div>
         </div>
     `;

@@ -42,7 +42,6 @@ class PerformanceOptimizationTests(TestCase):
                 title=f'Test Project {i}',
                 short_description=f'Short description {i}',
                 description=f'Full description for project {i}',
-                featured=(i == 0)
             )
     
     def test_blog_post_list_query_optimization(self):
@@ -105,12 +104,14 @@ class PerformanceOptimizationTests(TestCase):
         response = self.client.get('/api/projects/')
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.content)
-        
+
+        # The list endpoint is paginated: {results, pagination}.
+        results = data['results'] if isinstance(data, dict) else data
         # Check first project has all required fields
-        if data:
-            first_project = data[0]
+        if results:
+            first_project = results[0]
             required_fields = ['id', 'title', 'short_description', 'description',
-                             'project_url', 'github_url', 'featured', 'image']
+                             'project_url', 'github_url', 'image']
             for field in required_fields:
                 self.assertIn(field, first_project)
     
@@ -184,10 +185,11 @@ class DatabaseIndexTests(TestCase):
             indexes = connection.introspection.get_constraints(cursor, table_name)
         
         # Check for expected indexes
+        # brand_project_featured_idx dropped with the featured column
+        # (migration 0024); nothing filtered projects by it.
         expected_indexes = [
             'brand_project_created_idx',
-            'brand_project_updated_idx',
-            'brand_project_featured_idx'
+            'brand_project_updated_idx'
         ]
         
         index_names = list(indexes.keys())
@@ -248,29 +250,22 @@ class ProjectModelTest(TestCase):
     """Test Project model"""
     
     def setUp(self):
-        from datetime import date
-        
         self.project = Project.objects.create(
             title="Test Project",
             description="Full project description",
-            client="Test Client",
-            status="completed",
-            start_date=date.today(),
             project_url="https://example.com",
             github_url="https://github.com/example",
-            featured=True
         )
-    
+
     def test_project_creation(self):
         """Test that a project can be created"""
         self.assertEqual(self.project.title, "Test Project")
-        self.assertEqual(self.project.client, "Test Client")
+        self.assertEqual(self.project.description, "Full project description")
         self.assertEqual(self.project.project_url, "https://example.com")
-        self.assertTrue(self.project.featured)
-    
+
     def test_project_str(self):
         """Test project string representation"""
-        self.assertEqual(str(self.project), "Test Project - Test Client")
+        self.assertEqual(str(self.project), "Test Project")
 
 
 class EventModelTest(TestCase):

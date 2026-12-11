@@ -61,8 +61,18 @@ class ShowcaseDataMigrationTests(TestCase):
         self.assertEqual(len(holodesk.check_features), 4)
         self.assertEqual(len(holodesk.card_features), 0)
 
+    def test_edushare_carries_the_flagship_problem_solution_notes(self):
+        """Migration 0025 copied the homepage flagship Problem/Solution
+        panels onto the EduShare row as ProjectNotes, so /products/ and
+        the homepage render the same copy."""
+        edushare = Project.objects.get(slug="edushare")
+        self.assertEqual([n.heading for n in edushare.notes.all()],
+                         ["The Problem:", "The Solution & Vision:"])
+        self.assertTrue(edushare.flagship_description)
+        self.assertTrue(edushare.flagship_stats)
+
     def test_the_other_products_have_no_notes_or_chips(self):
-        for slug in set(SEEDED_SLUGS) - {"holodesk"}:
+        for slug in set(SEEDED_SLUGS) - {"holodesk", "edushare"}:
             with self.subTest(slug=slug):
                 project = Project.objects.get(slug=slug)
                 self.assertEqual(project.notes.count(), 0)
@@ -355,3 +365,33 @@ class ProjectSlugTests(TestCase):
     def test_an_explicit_slug_is_kept(self):
         project = Project.objects.create(title="Some New Thing", slug="custom", description="x")
         self.assertEqual(project.slug, "custom")
+
+
+class HomepageFlagshipTests(TestCase):
+    """The homepage spotlight is the flagship Project row, single-sourced."""
+
+    def test_homepage_renders_the_flagship_from_the_project_row(self):
+        html = self.client.get("/").content.decode()
+        self.assertIn('id="flagship-edushare"', html)
+        # Copied onto the row by migration 0025 -- distinctive strings that
+        # only exist in the flagship copy, not the /products/ card.
+        self.assertIn("Proof of Teklora", html)
+        self.assertIn("DECENTRALIZED SYLLABUS CDN", html)
+        self.assertIn("The Problem:", html)
+        self.assertIn("1,000+", html)
+        self.assertIn('href="/products/#edushare"', html)
+
+    def test_editing_the_row_changes_the_homepage(self):
+        edushare = Project.objects.get(slug="edushare")
+        edushare.flagship_description = "UNIQUEFLAGSHIPCOPY"
+        edushare.flagship_stats = [{"value": "42", "label": "Answer"}]
+        edushare.save(update_fields=["flagship_description", "flagship_stats"])
+        html = self.client.get("/").content.decode()
+        self.assertIn("UNIQUEFLAGSHIPCOPY", html)
+        self.assertIn("Answer", html)
+
+    def test_homepage_without_a_flagship_row_still_renders(self):
+        Project.objects.filter(slug="edushare").delete()
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('id="flagship-edushare"', response.content.decode())

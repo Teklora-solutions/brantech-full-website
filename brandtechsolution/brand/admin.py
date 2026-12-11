@@ -60,8 +60,8 @@ class ProjectAdmin(admin.ModelAdmin):
     -- for the rarer structural edit, so those never require a code change.
     """
 
-    list_display = ('title', 'phase', 'display_order', 'showcase', 'featured', 'is_github_synced')
-    list_filter = ('showcase', 'phase', 'featured', 'is_github_synced')
+    list_display = ('title', 'phase', 'display_order', 'showcase', 'is_github_synced')
+    list_filter = ('showcase', 'phase', 'is_github_synced')
     search_fields = ('title', 'slug', 'short_description')
     prepopulated_fields = {'slug': ('title',)}
     inlines = [ProjectNoteInline, ProjectImageInline, ProjectFeatureInline]
@@ -69,7 +69,7 @@ class ProjectAdmin(admin.ModelAdmin):
     fieldsets = (
         (None, {
             'fields': ('title', 'slug', 'short_description', 'description',
-                       'project_url', 'github_url', 'image', 'featured'),
+                       'project_url', 'github_url', 'image'),
         }),
         ('Showcase placement', {
             'fields': ('showcase', 'phase', 'display_order', 'card_variant'),
@@ -78,6 +78,14 @@ class ProjectAdmin(admin.ModelAdmin):
         ('Showcase theme', {
             'fields': ('accent', 'accent_deep', 'badge_icon', 'badge_label',
                        'cta_label', 'cta_icon'),
+        }),
+        ('Homepage flagship', {
+            'classes': ('collapse',),
+            'description': "Copy for the homepage flagship spotlight when this project is SiteContent's flagship_project. Problem/Solution panels are ProjectNotes (inline below).",
+            'fields': ('flagship_label', 'flagship_title', 'flagship_description',
+                       'flagship_image_url', 'flagship_badge', 'flagship_subtitle',
+                       'flagship_feature_heading', 'flagship_technology_heading',
+                       'flagship_cta_label', 'flagship_technologies', 'flagship_stats'),
         }),
         ('Showcase sections', {
             'fields': ('gallery_heading', 'features_heading', 'chart_heading',

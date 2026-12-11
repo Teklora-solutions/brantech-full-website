@@ -154,6 +154,17 @@ Contract: [Embedding lifecycle](specs/2026-11-13-embedding-lifecycle-spec.md). E
 - [ ] Independently complete live Vertex 001-vs-2 evaluation; previous timed-out probe produced no measurements.
 - [ ] Deploy schema/code/static assets/all workers/Beat, then explicitly request any production target. No production switch or paid corpus job performed here.
 
+### 🏛️ Milestone 10: Product Showcase Single-Source & Hardening *(Implemented in checkout; release pending)*
+
+Spec: [Showcase single-source](specs/2026-12-11-showcase-single-source-spec.md). Plan: [Implementation](plans/2026-12-11-showcase-single-source-plan.md).
+
+- [x] Homepage flagship renders from the `Project` row (`SiteContent.flagship_project`); `brand.0025` copies the old `flagship_*` copy (Problem/Solution as `ProjectNote`s) and `0026` drops the duplicated columns.
+- [x] Remove the unused `Project.featured` flag from model, API, admin UI, and detail badge; `showcase`/`phase` are the only curation mechanism.
+- [x] `/products/` theming via per-card CSS variables + `color-mix()` instead of DB-driven Tailwind arbitrary classes that only the Play CDN JIT rendered.
+- [x] `/projects/` grid: consume paginated list, escape all API interpolations (`escapeHtml`/`safeUrl`), render server-sanitised `readme_html` instead of client-side `marked.parse()`.
+- [x] Tests: showcase + site-content suites green (45 tests); full `brand` suite shows only the 30 pre-existing stale-test failures verified against clean `master`.
+- [ ] Deploy `brand.0024`–`0026` and verify `/`, `/products/`, `/projects/` in production.
+
 ---
 
 ## ✅ Completed Milestones

@@ -129,18 +129,6 @@ class SiteContentForm(forms.ModelForm):
             "Keep at least one tab."
         ),
     )
-    flagship_technologies_text = forms.CharField(
-        label="Flagship technology badges",
-        required=False,
-        widget=forms.Textarea(attrs={"rows": 5}),
-        help_text="One badge per line: Label | Font Awesome icon class.",
-    )
-    flagship_stats_text = forms.CharField(
-        label="Flagship impact statistics",
-        required=False,
-        widget=forms.Textarea(attrs={"rows": 4}),
-        help_text="Keep four lines, one per existing statistic: Value | Label.",
-    )
     capability_cards_text = forms.CharField(
         label="Capability cards",
         required=False,
@@ -222,22 +210,7 @@ class SiteContentForm(forms.ModelForm):
             "story_label",
             "story_heading",
             "story_tabs_text",
-            "flagship_label",
-            "flagship_title",
-            "flagship_description",
-            "flagship_image_url",
-            "flagship_badge",
-            "flagship_subtitle",
-            "flagship_feature_heading",
-            "flagship_problem_label",
-            "flagship_problem_description",
-            "flagship_solution_label",
-            "flagship_solution_description",
-            "flagship_technology_heading",
-            "flagship_cta_label",
-            "flagship_cta_url",
-            "flagship_technologies_text",
-            "flagship_stats_text",
+            "flagship_project",
             "capabilities_label",
             "capabilities_heading",
             "capabilities_description",
@@ -272,8 +245,7 @@ class SiteContentForm(forms.ModelForm):
             "hero_primary_url": "Primary button URL",
             "hero_secondary_url": "Secondary button URL",
             "hero_image_url": "Hero image URL or site path",
-            "flagship_image_url": "Flagship image URL or site path",
-            "flagship_cta_url": "Flagship button URL",
+            "flagship_project": "Homepage flagship project",
         }
         help_texts = {
             "logo_url": "Use a path such as /static/brand/images/logo.png or an https:// image URL.",
@@ -281,8 +253,6 @@ class SiteContentForm(forms.ModelForm):
             "hero_title_before": "Keep the trailing space if the highlighted words need a gap.",
             "hero_title_after": "Keep the leading space if the highlighted words need a gap.",
             "hero_image_url": "Use a path such as /media/hero.jpg or an https:// image URL.",
-            "flagship_image_url": "Use a path such as /media/product.jpg or an https:// image URL.",
-            "flagship_cta_url": "Use a path beginning with /, an https:// URL, or a #section link.",
         }
 
     def __init__(self, *args, **kwargs):
@@ -298,12 +268,6 @@ class SiteContentForm(forms.ModelForm):
                     content.footer_social_links, with_icon=True
                 ),
                 "story_tabs_text": self._format_story_tabs(content.story_tabs),
-                "flagship_technologies_text": self._format_records(
-                    content.flagship_technologies, ("label", "icon")
-                ),
-                "flagship_stats_text": self._format_records(
-                    content.flagship_stats, ("value", "label")
-                ),
                 "capability_cards_text": self._format_records(
                     content.capability_cards,
                     ("badge", "title", "description", "image", "icon", "technologies"),
@@ -334,7 +298,9 @@ class SiteContentForm(forms.ModelForm):
             ("Landing page · Search preview", [self["landing_title"], self["landing_meta_description"]]),
             ("Landing page · Hero", [self[name] for name in ["hero_title_before", "hero_title_highlight", "hero_title_after", "hero_description", "hero_quote", "hero_primary_label", "hero_primary_url", "hero_secondary_label", "hero_secondary_url", "hero_image_url", "hero_scroll_label"]]),
             ("Landing page · Story", [self[name] for name in ["story_label", "story_heading", "story_tabs_text"]]),
-            ("Landing page · Flagship", [self[name] for name in ["flagship_label", "flagship_title", "flagship_description", "flagship_image_url", "flagship_badge", "flagship_subtitle", "flagship_feature_heading", "flagship_problem_label", "flagship_problem_description", "flagship_solution_label", "flagship_solution_description", "flagship_technology_heading", "flagship_cta_label", "flagship_cta_url", "flagship_technologies_text", "flagship_stats_text"]]),
+            # Only the pointer lives here now; the flagship copy itself is
+            # on the Project row (edited under Projects).
+            ("Landing page · Flagship project", [self["flagship_project"]]),
             ("Landing page · Capabilities", [self[name] for name in ["capabilities_label", "capabilities_heading", "capabilities_description", "capability_cards_text"]]),
             ("Landing page · Technology", [self[name] for name in ["technology_label", "technology_heading", "technology_description", "technology_center_caption", "technology_orbit_text", "technology_groups_text"]]),
             ("Landing page · Why Teklora", [self[name] for name in ["why_label", "why_heading", "why_cards_text"]]),
@@ -486,31 +452,6 @@ class SiteContentForm(forms.ModelForm):
             raise forms.ValidationError(
                 f"Keep exactly {expected} existing entries in {section} so the landing-page layout stays intact."
             )
-
-    def clean_flagship_technologies_text(self):
-        rows = _content_rows(
-            self.cleaned_data["flagship_technologies_text"],
-            2,
-            "Label | Font Awesome icon class",
-        )
-        if not rows or len(rows) > 8:
-            raise forms.ValidationError("Add between one and eight technology badges.")
-        return [
-            {
-                "label": parts[0],
-                "icon": _validate_icon_class(parts[1], line_number),
-            }
-            for line_number, parts in rows
-        ]
-
-    def clean_flagship_stats_text(self):
-        rows = _content_rows(
-            self.cleaned_data["flagship_stats_text"], 2, "Value | Label"
-        )
-        self._require_row_count(rows, 4, "flagship statistics")
-        if any(not parts[0] or not parts[1] for _, parts in rows):
-            raise forms.ValidationError("Each flagship statistic needs a value and label.")
-        return [{"value": parts[0], "label": parts[1]} for _, parts in rows]
 
     def clean_capability_cards_text(self):
         rows = _content_rows(
@@ -696,8 +637,6 @@ class SiteContentForm(forms.ModelForm):
         instance.footer_legal_links = self.cleaned_data["footer_legal_links_text"]
         instance.footer_social_links = self.cleaned_data["footer_social_links_text"]
         instance.story_tabs = self.cleaned_data["story_tabs_text"]
-        instance.flagship_technologies = self.cleaned_data["flagship_technologies_text"]
-        instance.flagship_stats = self.cleaned_data["flagship_stats_text"]
         instance.capability_cards = self.cleaned_data["capability_cards_text"]
         instance.technology_orbit = self.cleaned_data["technology_orbit_text"]
         instance.technology_groups = self.cleaned_data["technology_groups_text"]

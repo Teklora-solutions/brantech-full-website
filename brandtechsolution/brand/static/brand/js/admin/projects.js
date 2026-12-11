@@ -117,12 +117,6 @@ function renderProjectCard(p) {
            </span>`
         : '';
 
-    const featuredPill = p.featured
-        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-             FEATURED
-           </span>`
-        : '';
-
     const mediaThumbnail = p.image
         ? `<div class="w-full h-36 rounded-xl overflow-hidden mb-3 bg-[#06090F] border border-white/5 relative group">
              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
@@ -141,7 +135,6 @@ function renderProjectCard(p) {
                 <div class="flex items-center gap-1.5 mb-3 flex-wrap">
                     ${gitBadgeHtml}
                     ${showcasePill}
-                    ${featuredPill}
                 </div>
 
                 ${mediaThumbnail}
@@ -573,7 +566,6 @@ async function editProject(id) {
         form.project_url.value = p.project_url || '';
         form.github_url.value = p.github_url || '';
         if (form.video_url) form.video_url.value = p.video_url || '';
-        form.featured.checked = Boolean(p.featured);
 
         const hiddenId = document.getElementById('projectGithubRepoId');
         if (hiddenId) hiddenId.value = p.github_repo_id || '';

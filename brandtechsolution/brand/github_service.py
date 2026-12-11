@@ -84,7 +84,6 @@ def project_payload(project):
         'last_synced_at': project.last_synced_at.isoformat() if project.last_synced_at else None,
         'has_readme': bool(project.readme_content), 'readme_content': project.readme_content or '',
         'cached_commits': project.cached_commits or [], 'project_url': project.project_url or '',
-        'featured': project.featured,
     }
 
 

@@ -281,6 +281,11 @@ SHOWCASE_SCALARS = [
     'slug', 'showcase', 'phase', 'display_order', 'accent', 'accent_deep',
     'badge_icon', 'badge_label', 'cta_label', 'cta_icon', 'gallery_heading',
     'features_heading', 'chart_heading', 'chart_icon', 'card_variant',
+    # Homepage flagship copy (rendered only for SiteContent.flagship_project).
+    'flagship_label', 'flagship_title', 'flagship_description',
+    'flagship_image_url', 'flagship_badge', 'flagship_subtitle',
+    'flagship_feature_heading', 'flagship_technology_heading',
+    'flagship_cta_label', 'flagship_technologies', 'flagship_stats',
 ]
 _SHOWCASE_BOOLS = {'showcase'}
 _SHOWCASE_INTS = {'display_order'}
@@ -340,12 +345,30 @@ def apply_showcase_fields(project, post):
             continue
         if field not in post:
             continue
+        if field in ('flagship_technologies', 'flagship_stats'):
+            continue  # JSON lists, handled below
         value = post.get(field)
         if field in _SHOWCASE_INTS:
             try:
                 value = int(value or 0)
             except (TypeError, ValueError):
                 continue
+        setattr(project, field, value)
+
+    # Flagship JSON lists: parse when posted, leave alone when absent or
+    # blank (a client that predates these fields must not wipe the stats).
+    for field in ('flagship_technologies', 'flagship_stats'):
+        if field not in post:
+            continue
+        raw = (post.get(field) or '').strip()
+        if not raw:
+            continue
+        try:
+            value = json.loads(raw)
+        except ValueError as exc:
+            raise ValueError(f"{field} is not valid JSON: {exc}") from exc
+        if not isinstance(value, list):
+            raise ValueError(f"{field} must be a list")
         setattr(project, field, value)
 
     for field in ('chart_spec', 'style_overrides'):
@@ -416,7 +439,6 @@ def project_list(request):
                 'project_url': p.project_url,
                 'github_url': p.github_url,
                 'github_repo_id': p.github_repo_id,
-                'featured': p.featured,
                 'image': p.image.url if p.image else None,
                 'video_url': p.video_url,
                 'video_file': p.video_file.url if p.video_file else None,
@@ -442,7 +464,6 @@ def project_list(request):
             description = request.POST.get('description')
             project_url = request.POST.get('project_url')
             github_url = request.POST.get('github_url')
-            featured = request.POST.get('featured') == 'true'
             image = request.FILES.get('image')
             video_url = request.POST.get('video_url', '').strip() or None
             video_file = request.FILES.get('video_file')
@@ -457,7 +478,6 @@ def project_list(request):
                 github_url=github_url,
                 github_repo_id=github_repo_id_val,
                 is_github_synced=bool(github_repo_id_val),
-                featured=featured,
                 image=image,
                 video_url=video_url,
                 video_file=video_file,
@@ -484,7 +504,6 @@ def project_detail(request, pk):
             'project_url': project.project_url,
             'github_url': project.github_url,
             'github_repo_id': project.github_repo_id,
-            'featured': project.featured,
             'image': project.image.url if project.image else None,
             'video_url': project.video_url,
             'video_file': project.video_file.url if project.video_file else None,
@@ -520,7 +539,6 @@ def project_detail(request, pk):
                 else:
                     project.github_repo_id = None
                     project.is_github_synced = False
-            project.featured = request.POST.get('featured') == 'true'
             if 'video_url' in request.POST:
                 project.video_url = request.POST.get('video_url', '').strip() or None
             if 'video_file' in request.FILES:

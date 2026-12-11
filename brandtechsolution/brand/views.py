@@ -50,8 +50,29 @@ def _published_post_or_404(post_id):
 
 
 def index(request):
-    """Home page view"""
-    return render(request, 'brand/index.html')
+    """Home page view.
+
+    The flagship spotlight renders from a Project row --
+    SiteContent.flagship_project, falling back to the EduShare row -- so
+    the homepage and /products/ present the same product from the same
+    record instead of two copies that can drift apart.
+    """
+    site_content = (
+        SiteContent.objects.select_related('flagship_project')
+        .filter(pk=1)
+        .first()
+    )
+    flagship = site_content.flagship_project if site_content else None
+    if flagship is None:
+        flagship = Project.objects.filter(slug='edushare').first()
+    if flagship is not None:
+        flagship = (
+            Project.objects.filter(pk=flagship.pk)
+            .prefetch_related('notes', 'gallery')
+            .first()
+            or flagship
+        )
+    return render(request, 'brand/index.html', {'flagship': flagship})
 
 
 def about(request):

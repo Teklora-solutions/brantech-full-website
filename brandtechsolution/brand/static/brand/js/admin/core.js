@@ -299,7 +299,12 @@ async function loadDashboard() {
 // CRUD helpers
 async function addItem(endpoint, form) {
     const formData = new FormData(form);
-    if (formData.has('featured')) { formData.set('featured', formData.get('featured') === 'on' ? 'true' : 'false'); } else { formData.set('featured', 'false'); }
+    // Only blog posts carry a `featured` flag now (Project.featured was
+    // removed -- nothing consumed it). Normalise the checkbox for posts;
+    // don't inject the field into project payloads.
+    if (endpoint === 'posts') {
+        if (formData.has('featured')) { formData.set('featured', formData.get('featured') === 'on' ? 'true' : 'false'); } else { formData.set('featured', 'false'); }
+    }
     try {
         await fetchJson(`${API_BASE}/${endpoint}/`, { method: 'POST', body: formData, headers: { 'X-CSRFToken': CSRF_TOKEN } });
         toast.success('Saved.');
@@ -312,7 +317,9 @@ async function addItem(endpoint, form) {
 
 async function updateItem(endpoint, id, form) {
     const formData = new FormData(form);
-    if (formData.has('featured')) { formData.set('featured', formData.get('featured') === 'on' ? 'true' : 'false'); } else { formData.set('featured', 'false'); }
+    if (endpoint === 'posts') {
+        if (formData.has('featured')) { formData.set('featured', formData.get('featured') === 'on' ? 'true' : 'false'); } else { formData.set('featured', 'false'); }
+    }
 
     try {
         // Use POST for updates to support file uploads (Django doesn't handle multipart PUT well)

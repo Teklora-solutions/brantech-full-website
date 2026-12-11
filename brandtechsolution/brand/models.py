@@ -441,38 +441,15 @@ class SiteContent(models.Model):
     )
     story_tabs = models.JSONField(default=default_story_tabs)
 
-    flagship_label = models.CharField(
-        max_length=120, default="Flagship Innovation Spotlight"
+    # The flagship spotlight is rendered from a Project row (see the
+    # HOMEPAGE FLAGSHIP FIELDS on Project); this pointer is all that
+    # stays on SiteContent. The flagship_* copy fields that used to live
+    # here were removed by migration 0026 after 0025 copied them over.
+    flagship_project = models.ForeignKey(
+        'Project', blank=True, null=True, on_delete=models.SET_NULL,
+        related_name='flagship_site_contents',
+        help_text='Project rendered as the homepage flagship spotlight.',
     )
-    flagship_title = models.CharField(max_length=160, default="EduShare Africa")
-    flagship_description = models.TextField(
-        default="Proof of Teklora's capability to build scalable, high-impact technology products that transform African education."
-    )
-    flagship_image_url = models.CharField(
-        max_length=500, default="/static/brand/images/edushare.png"
-    )
-    flagship_badge = models.CharField(max_length=120, default="DECENTRALIZED SYLLABUS CDN")
-    flagship_subtitle = models.CharField(max_length=180, default="EdTech SaaS Engine")
-    flagship_feature_heading = models.CharField(
-        max_length=250, default="Decentralized Syllabus Access for African Students"
-    )
-    flagship_problem_label = models.CharField(max_length=100, default="The Problem:")
-    flagship_problem_description = models.TextField(
-        default="Students in African universities face prohibitive data costs and slow server connections, causing syllabus access bottlenecks during exam study cycles."
-    )
-    flagship_solution_label = models.CharField(
-        max_length=120, default="The Solution & Vision:"
-    )
-    flagship_solution_description = models.TextField(
-        default="EduShare compresses and caches university study materials, reducing latency by 74%. We are actively seeking partnerships with telcos, governments, and education foundations to make EduShare fully zero-rated across Kenya and the African continent."
-    )
-    flagship_technology_heading = models.CharField(
-        max_length=160, default="Technologies Powering EduShare:"
-    )
-    flagship_cta_label = models.CharField(max_length=120, default="Explore EduShare Africa")
-    flagship_cta_url = models.CharField(max_length=500, default="/products/#edushare")
-    flagship_technologies = models.JSONField(default=default_flagship_technologies)
-    flagship_stats = models.JSONField(default=default_flagship_stats)
     capabilities_label = models.CharField(
         max_length=120, default="Technical Capabilities"
     )
@@ -790,7 +767,6 @@ class Project(models.Model):
     project_url = models.URLField(blank=True, null=True, help_text="Link to live project or demo")
     github_url = models.URLField(blank=True, null=True, help_text="Link to GitHub repository")
     image = models.ImageField(upload_to='project_images/', blank=True, null=True)
-    featured = models.BooleanField(default=False)
     created_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)
     # DEAD COLUMN. Nothing writes this and nothing reads it. Semantic search
@@ -935,6 +911,28 @@ class Project(models.Model):
     # cta_extra_classes, chart_heading_accent. Five of the six products carry
     # an empty dict. See products.html for how each key is read.
     style_overrides = models.JSONField(default=dict, blank=True)
+
+    # ============================================================
+    # HOMEPAGE FLAGSHIP FIELDS
+    # ============================================================
+    # The homepage flagship spotlight used to be a second copy of the
+    # EduShare row living on SiteContent (flagship_* fields), where the
+    # two could drift. The copy now lives here, on the project itself;
+    # SiteContent only points at the flagship project. Problem/Solution
+    # copy rides on ProjectNote rows (same model /products/ panels use).
+    # Blank values fall back to the row's own title/short_description in
+    # the template, so non-flagship projects need none of this.
+    flagship_label = models.CharField(max_length=120, blank=True, default='')
+    flagship_title = models.CharField(max_length=160, blank=True, default='')
+    flagship_description = models.TextField(blank=True, default='')
+    flagship_image_url = models.CharField(max_length=500, blank=True, default='')
+    flagship_badge = models.CharField(max_length=120, blank=True, default='')
+    flagship_subtitle = models.CharField(max_length=180, blank=True, default='')
+    flagship_feature_heading = models.CharField(max_length=250, blank=True, default='')
+    flagship_technology_heading = models.CharField(max_length=160, blank=True, default='')
+    flagship_cta_label = models.CharField(max_length=120, blank=True, default='')
+    flagship_technologies = models.JSONField(default=default_flagship_technologies, blank=True)
+    flagship_stats = models.JSONField(default=default_flagship_stats, blank=True)
 
     class Meta:
         ordering = ['-created_at']
