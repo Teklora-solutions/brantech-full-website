@@ -164,7 +164,7 @@ Spec: [Showcase single-source](specs/2026-12-11-showcase-single-source-spec.md).
 - [x] `/projects/` grid: consume paginated list, escape all API interpolations (`escapeHtml`/`safeUrl`), render server-sanitised `readme_html` instead of client-side `marked.parse()`.
 - [x] Tests: showcase + site-content suites green (45 tests); full `brand` suite shows only the 30 pre-existing stale-test failures verified against clean `master`.
 - [x] GitHub hub classifies organisation-owned repos as `organization` (18 of 20 visible to the token) with its own stat/filter/badge, instead of `collaborator`; local catalogue refreshed and verified.
-- [ ] Deploy `brand.0024`–`0026` and verify `/`, `/products/`, `/projects/` in production.
+- [x] Deploy `brand.0024`–`0026` and verify `/`, `/products/`, `/projects/` in production (2026-12-11: pre-deploy `pg_dump` backup taken, migrations applied by the web entrypoint, all three pages 200 with flagship/theming markers verified inside the web container).
 
 ---
 
