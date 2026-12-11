@@ -16,6 +16,11 @@
   <link rel="stylesheet" href="{% static 'brand/css/header-styles.css' %}">
 
   <style>
+    /* mobile guards: no sideways scroll, honour reduced-motion */
+    html, body { overflow-x: hidden; overflow-x: clip; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {

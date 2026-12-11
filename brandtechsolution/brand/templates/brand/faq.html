@@ -25,6 +25,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
     <style>
+        /* mobile guards: no sideways scroll, honour reduced-motion */
+        html, body { overflow-x: hidden; overflow-x: clip; }
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+        }
         :root {
             --brantech-blue: #007AFF;
             --brantech-green: #00FF94;
