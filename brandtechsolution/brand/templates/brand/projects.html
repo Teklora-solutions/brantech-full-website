@@ -15,7 +15,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="{% static 'brand/css/styles2.css' %}" />
@@ -460,13 +459,36 @@
 
   <script>
     const API_BASE = '/api';
+    // Same output-encoding helpers as the staff panel (admin/core.js):
+    // API fields are staff/GitHub-supplied, so nothing interpolated into
+    // innerHTML may carry markup, and hrefs/srcs must be plainly http(s)
+    // or root-relative -- `javascript:` survives escapeHtml untouched.
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return '';
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    function safeUrl(value) {
+      if (!value) return '#';
+      const raw = String(value).trim();
+      if (/^https?:\/\//i.test(raw)) return raw;
+      if (/^\/(?!\/)/.test(raw)) return raw;
+      return '#';
+    }
     let allProjects = [];
     async function loadProjects() {
       try {
         const response = await fetch(`${API_BASE}/projects/`);
         if (response.ok) {
           const data = await response.json();
-          allProjects = data;
+          // The list endpoint is paginated ({results, pagination});
+          // tolerate a bare array too so a shape change cannot silently
+          // blank the grid again.
+          allProjects = Array.isArray(data) ? data : (data.results || []);
           displayProjects(allProjects);
         }
       } catch (error) {
@@ -492,18 +514,18 @@
         }
         return `
           <div class="project-card relative">
-            ${project.is_github_synced ? `<div class="absolute top-3 right-3 bg-[#02060c]/80 backdrop-blur text-xs px-2.5 py-1 rounded-full border border-[rgba(22,255,122,0.3)] text-[#16ff7a] flex items-center gap-1 z-10 shadow-[0_0_10px_rgba(22,255,122,0.15)] max-w-[50%]"><i class="fab fa-github shrink-0"></i> <span class="uppercase font-semibold text-[10px] tracking-wider truncate">${project.github_role || 'synced'}</span></div>` : ''}
+            ${project.is_github_synced ? `<div class="absolute top-3 right-3 bg-[#02060c]/80 backdrop-blur text-xs px-2.5 py-1 rounded-full border border-[rgba(22,255,122,0.3)] text-[#16ff7a] flex items-center gap-1 z-10 shadow-[0_0_10px_rgba(22,255,122,0.15)] max-w-[50%]"><i class="fab fa-github shrink-0"></i> <span class="uppercase font-semibold text-[10px] tracking-wider truncate">${escapeHtml(project.github_role || 'synced')}</span></div>` : ''}
             <div class="project-image">
-              <img src="${imageUrl}" alt="${project.title}">
+              <img src="${escapeHtml(safeUrl(imageUrl))}" alt="${escapeHtml(project.title)}">
             </div>
             <div class="project-content">
-              <h3 class="project-title break-words leading-tight">${project.title}</h3>
-              <p class="project-description break-words leading-relaxed">${project.short_description || project.description?.substring(0, 100) + '...' || 'No description available.'}</p>
-              ${project.is_github_synced && project.commit_count !== null ? `<div class="flex items-center text-xs text-gray-400 mb-4 bg-gray-100 w-fit px-3 py-1.5 rounded-lg border border-gray-200 flex-wrap"><i class="fas fa-code-commit text-brand-blue mr-2 shrink-0"></i> <span class="font-bold text-gray-300 mr-1">${project.commit_count}</span> commits</div>` : ''}
+              <h3 class="project-title break-words leading-tight">${escapeHtml(project.title)}</h3>
+              <p class="project-description break-words leading-relaxed">${escapeHtml(project.short_description || (project.description ? project.description.substring(0, 100) + '...' : '') || 'No description available.')}</p>
+              ${project.is_github_synced && project.commit_count !== null ? `<div class="flex items-center text-xs text-gray-400 mb-4 bg-gray-100 w-fit px-3 py-1.5 rounded-lg border border-gray-200 flex-wrap"><i class="fas fa-code-commit text-brand-blue mr-2 shrink-0"></i> <span class="font-bold text-gray-300 mr-1">${escapeHtml(project.commit_count)}</span> commits</div>` : ''}
               <div class="project-actions flex-wrap">
-                <a href="/projects/${project.id}/" class="project-btn" title="Read More"><i class="fas fa-book-open"></i></a>
-                ${project.github_url ? `<a href="${project.github_url}" target="_blank" class="project-btn github" title="View on GitHub"><i class="fab fa-github"></i></a>` : ''}
-                ${project.project_url ? `<a href="${project.project_url}" target="_blank" class="project-btn external" title="View Live Project"><i class="fas fa-external-link-alt"></i></a>` : ''}
+                <a href="/projects/${Number(project.id)}/" class="project-btn" title="Read More"><i class="fas fa-book-open"></i></a>
+                ${project.github_url ? `<a href="${escapeHtml(safeUrl(project.github_url))}" target="_blank" rel="noopener noreferrer" class="project-btn github" title="View on GitHub"><i class="fab fa-github"></i></a>` : ''}
+                ${project.project_url ? `<a href="${escapeHtml(safeUrl(project.project_url))}" target="_blank" rel="noopener noreferrer" class="project-btn external" title="View Live Project"><i class="fas fa-external-link-alt"></i></a>` : ''}
               </div>
             </div>
           </div>
@@ -536,10 +558,10 @@
           // Meta badges
           let metaHtml = '';
           if (p.is_github_synced) {
-            metaHtml += `<span style="font-size:.75rem;font-weight:600;padding:.25rem .7rem;background:rgba(22,255,122,.08);border:1px solid rgba(22,255,122,.25);color:#16ff7a;border-radius:999px"><i class="fab fa-github" style="margin-right:.3rem"></i>${p.github_role || 'synced'}</span>`;
+            metaHtml += `<span style="font-size:.75rem;font-weight:600;padding:.25rem .7rem;background:rgba(22,255,122,.08);border:1px solid rgba(22,255,122,.25);color:#16ff7a;border-radius:999px"><i class="fab fa-github" style="margin-right:.3rem"></i>${escapeHtml(p.github_role || 'synced')}</span>`;
           }
           if (p.is_github_synced && p.commit_count !== null) {
-            metaHtml += `<span style="font-size:.75rem;color:rgba(255,255,255,.45)"><i class="fas fa-code-commit" style="margin-right:.3rem;color:#60a5fa"></i>${p.commit_count} commits</span>`;
+            metaHtml += `<span style="font-size:.75rem;color:rgba(255,255,255,.45)"><i class="fas fa-code-commit" style="margin-right:.3rem;color:#60a5fa"></i>${escapeHtml(p.commit_count)} commits</span>`;
           }
           document.getElementById('modalMeta').innerHTML = metaHtml;
 
@@ -555,8 +577,10 @@
           const descPanel = document.getElementById('panelDesc');
           descPanel.textContent = p.description || 'No description available.';
 
-          if (p.readme_content && p.readme_content.trim()) {
-            document.getElementById('panelReadme').innerHTML = marked.parse(p.readme_content);
+          if (p.readme_html && p.readme_html.trim()) {
+            // readme_html is sanitised server-side (nh3 allowlist in
+            // render_markdown) -- never parse raw README markdown here.
+            document.getElementById('panelReadme').innerHTML = p.readme_html;
             document.getElementById('panelReadme').classList.remove('hidden');
             document.getElementById('modalTabBar').classList.remove('hidden');
             switchModalTab('readme');

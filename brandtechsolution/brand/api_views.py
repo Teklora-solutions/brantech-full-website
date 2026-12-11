@@ -4,6 +4,7 @@ from django.http import JsonResponse, Http404
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_http_methods
 from django.core.paginator import Paginator, EmptyPage
+from .markdown_utils import render_markdown
 from .models import BlogPost, Project, ProjectFeature, ProjectImage, ProjectNote
 
 logger = logging.getLogger(__name__)
@@ -492,6 +493,11 @@ def project_detail(request, pk):
             'github_role': project.github_role,
             'last_synced_at': project.last_synced_at.isoformat() if project.last_synced_at else None,
             'readme_content': project.readme_content,
+            # Sanitised server-side (nh3 allowlist, same as the detail
+            # page) so the public /projects/ modal never has to render
+            # raw README HTML client-side. readme_content stays for the
+            # staff panel, which renders it in an authenticated context.
+            'readme_html': render_markdown(project.readme_content or ''),
             **serialize_showcase(project),
         }
         return JsonResponse(data)

@@ -139,8 +139,9 @@ class ProductsPageTests(TestCase):
 
 class ShowcaseApiReadTests(TestCase):
     def test_the_list_carries_the_showcase_fields(self):
+        # The list endpoint is paginated; the rows live under `results`.
         payload = json.loads(self.client.get("/api/projects/").content)
-        holodesk = next(p for p in payload if p["slug"] == "holodesk")
+        holodesk = next(p for p in payload["results"] if p["slug"] == "holodesk")
         self.assertTrue(holodesk["showcase"])
         self.assertEqual(holodesk["phase"], "future")
         self.assertEqual(holodesk["card_variant"], "spotlight")
@@ -153,6 +154,24 @@ class ShowcaseApiReadTests(TestCase):
         payload = json.loads(self.client.get(f"/api/projects/{project.pk}/").content)
         self.assertEqual(payload["badge_label"], "Deployed SaaS Platform")
         self.assertEqual(len(payload["features"]), 3)
+
+    def test_the_detail_endpoint_sanitises_readme_html(self):
+        """The public /projects/ modal renders readme_html as HTML, so the
+        server must strip scripts/handlers the way render_markdown does
+        for the detail page -- raw marked.parse() output must never be
+        the contract."""
+        project = Project.objects.get(slug="edushare")
+        project.readme_content = (
+            '# Title\n\n**bold** <span onclick="evil()">x</span> <script>alert(1)</script>\n\n[link](javascript:alert(1))'
+        )
+        project.save(update_fields=["readme_content"])
+        payload = json.loads(self.client.get(f"/api/projects/{project.pk}/").content)
+        html = payload["readme_html"]
+        self.assertIn("<h1>Title</h1>", html)
+        self.assertIn("<strong>bold</strong>", html)
+        self.assertNotIn("<script", html)
+        self.assertNotIn("onclick", html)
+        self.assertNotIn("javascript:", html)
 
 
 class ShowcaseApiWriteTests(TestCase):
