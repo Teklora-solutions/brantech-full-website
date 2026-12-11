@@ -166,6 +166,16 @@ Spec: [Showcase single-source](specs/2026-12-11-showcase-single-source-spec.md).
 - [x] GitHub hub classifies organisation-owned repos as `organization` (18 of 20 visible to the token) with its own stat/filter/badge, instead of `collaborator`; local catalogue refreshed and verified.
 - [x] Deploy `brand.0024`–`0026` and verify `/`, `/products/`, `/projects/` in production (2026-12-11: pre-deploy `pg_dump` backup taken, migrations applied by the web entrypoint, all three pages 200 with flagship/theming markers verified inside the web container).
 
+### 📱 Milestone 11: Mobile Friendliness (public site + admin) *(Implemented in checkout; release pending)*
+
+Spec: [Mobile friendliness](specs/2026-12-11-mobile-friendliness-spec.md). Plan: [Implementation](plans/2026-12-11-mobile-friendliness-plan.md). Tailwind compiled build deliberately deferred to its own milestone.
+
+- [x] CSS guards: `overflow-x: clip`, global `prefers-reduced-motion`, 16px mobile form controls (iOS zoom), 44px nav/toggle targets; inline snippet on the five templates without `redesign.css`.
+- [x] Media weight: hero/screenshots to WebP (`brand.0027` path rewrite), logo recompressed, ~28MB unreferenced JPGs removed after prod-DB reference check, lazy/below-fold images, `preload="none"` media.
+- [x] 44px sector/filter tabs; microtype 10px→11px / 11px→12px on public templates; Three.js hero pauses off-screen/hidden/reduced-motion.
+- [x] Admin inputs at `text-base sm:text-sm`; `brand.test_mobile` guards added (55 tests green across mobile/showcase/site-content suites).
+- [ ] Deploy `brand.0027` and spot-check `/`, `/about/`, `/products/` on a real phone viewport.
+
 ---
 
 ## ✅ Completed Milestones
