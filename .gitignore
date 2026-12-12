@@ -166,3 +166,6 @@ brandtechsolution/private/
 # collectstatic output. The /staticfiles rule above is root-anchored and
 # never matched this one, which is why it was tracked for a while.
 brandtechsolution/staticfiles/
+
+# Frontend build (brandtechsolution/frontend)
+node_modules/
