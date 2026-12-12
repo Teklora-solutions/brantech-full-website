@@ -169,3 +169,4 @@ brandtechsolution/staticfiles/
 
 # Frontend build (brandtechsolution/frontend)
 node_modules/
+!brandtechsolution/frontend/package-lock.json

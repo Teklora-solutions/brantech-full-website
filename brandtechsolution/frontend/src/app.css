@@ -1,0 +1,906 @@
+/*
+ * Teklora frontend — compiled Tailwind entry (frontend rebuild Phase 1).
+ *
+ * Design contract: docs/specs/2026-12-12-frontend-rebuild-de-vibecode-spec.md §2.
+ * Flat only: solid token surfaces, no decorative effects, no hover
+ * lifts, no coloured shadows. Colours come from the §2.2 tokens below,
+ * which flip with the `dark` class / `[data-theme="dark"]`.
+ *
+ * Important-flag budget (spec §4.5, ≤ 10): the ONLY important flag in
+ * this file is the 16px mobile form-control guard in the base layer.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Tokens (spec §2.2)                                                  */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg-primary: #ffffff;
+  --bg-card: #f7f7f5;
+  --bg-card-subtle: #ffffff;
+  --text-primary: #171a21;
+  --text-secondary: #4c5462;
+  --text-tertiary: #7a828f;
+  --brand-blue: #33348e;
+  --brand-warm: #0e7a55;
+  --border-color: rgba(23, 26, 33, 0.12);
+
+  /* Compatibility aliases (not §2.2 colour tokens): --shadow-sm is the only
+     shadow the spec permits; --font-* keep existing inline styles working
+     (header.html uses var(--font-heading)). Inter is the only family;
+     the previous display font is removed (spec §2.3). */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+html.dark,
+[data-theme='dark'] {
+  --bg-primary: #0d0f12;
+  --bg-card: #15181d;
+  --bg-card-subtle: #1a1e24;
+  --text-primary: #f2f3f5;
+  --text-secondary: #a7adb8;
+  --text-tertiary: #7d8590;
+  --brand-blue: #8b93f8;
+  --brand-warm: #3ecf97;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base layer — Milestone 11 guards, ported from redesign.css          */
+/* (overflow clip, reduced motion, 16px mobile controls, 44px          */
+/*  nav/toggle targets — the 44px targets live on the nav/toggle       */
+/*  component classes below)                                           */
+/* ------------------------------------------------------------------ */
+@layer base {
+  /* `clip` (not `hidden`) so position: sticky keeps working. */
+  html,
+  body {
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms;
+      animation-iteration-count: 1;
+      transition-duration: 0.01ms;
+      scroll-behavior: auto;
+    }
+  }
+
+  /* 16px on smaller screens so iOS Safari does not auto-zoom on focus.
+     This is the single permitted important flag in this file. */
+  @media (max-width: 1024px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file']),
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-heading {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    color: var(--text-secondary);
+  }
+
+  /* Scrollbar (ported from the admin_base styles). */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--text-secondary) 35%, transparent);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--text-secondary) 55%, transparent);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Buttons ------------------------------------------------------- */
+  .btn-premium {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+  }
+
+  /* legacy aliases (removed at integration): .btn-premium-primary and
+     .btn-glass-blue are grouped with .btn-primary so un-migrated templates
+     render with the new flat styles. */
+  .btn-primary,
+  .btn-premium-primary,
+  .btn-glass-blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background-color: var(--brand-blue);
+    color: #ffffff;
+    transition: background-color 0.18s ease;
+  }
+
+  .btn-primary:hover,
+  .btn-premium-primary:hover,
+  .btn-glass-blue:hover {
+    background-color: color-mix(in srgb, var(--brand-blue) 85%, black);
+  }
+
+  /* legacy aliases (removed at integration): .btn-premium-secondary and
+     .btn-glass-white are grouped with .btn-secondary. */
+  .btn-secondary,
+  .btn-premium-secondary,
+  .btn-glass-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .btn-secondary:hover,
+  .btn-premium-secondary:hover,
+  .btn-glass-white:hover {
+    background-color: color-mix(in srgb, var(--bg-card) 94%, var(--text-primary));
+  }
+
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible,
+  .btn-premium-primary:focus-visible,
+  .btn-premium-secondary:focus-visible,
+  .btn-glass-blue:focus-visible,
+  .btn-glass-white:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 2px;
+  }
+
+  /* Cards --------------------------------------------------------- */
+  /* legacy aliases (removed at integration): .clean-card, .glass-card and
+     .glass-panel are grouped with .flat-card. */
+  .flat-card,
+  .clean-card,
+  .glass-card,
+  .glass-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+  }
+
+  /* Eyebrow ------------------------------------------------------- */
+  .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--brand-blue);
+  }
+
+  /* Wide container ------------------------------------------------ */
+  /* No .container-wide definition exists in redesign.css (the class is
+     used in index.html alongside px-6/mx-auto); define it to match the
+     site's 1280px content width (.premium-nav / max-w-7xl). */
+  .container-wide {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+  }
+
+  /* Story tabs (homepage) — flat, ported from index.html inline styles. */
+  .story-tab-btn {
+    color: var(--text-secondary);
+    border-color: transparent;
+    background-color: transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .story-tab-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .story-tab-btn.active {
+    color: var(--brand-blue);
+    border-color: var(--brand-blue);
+  }
+
+  /* Header & desktop nav ------------------------------------------ */
+  /* Ported from redesign.css .premium-nav* / .nav-menu / .nav-link-item /
+     .mega-menu-* / .logo*. The later fixed-header override block in that
+     file is merged in (styles2.css pill overrides it counteracted are
+     deleted at integration); the translucent layered backgrounds and the
+     dark-only indigo mega-menu become flat token surfaces so light mode
+     works via tokens instead of dark-mode override blocks. */
+  .premium-nav-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+    padding: 1rem 1.5rem;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .premium-nav-container.scrolled {
+    box-shadow: var(--shadow-sm);
+  }
+
+  .premium-nav {
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .logo-container .logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .logo-container .brand {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+
+  .nav-link-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: transparent;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .nav-link-item:hover {
+    color: var(--brand-blue);
+    background-color: color-mix(in srgb, var(--brand-blue) 8%, transparent);
+  }
+
+  .nav-link-item.active {
+    color: var(--brand-blue);
+    font-weight: 600;
+    background-color: color-mix(in srgb, var(--brand-blue) 5%, transparent);
+  }
+
+  .mega-menu-trigger {
+    position: relative;
+  }
+
+  .mega-menu-trigger:hover .mega-menu-dropdown,
+  .mega-menu-trigger:focus-within .mega-menu-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .mega-menu-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 320px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.1rem;
+    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  /* Bridge the hover gap between trigger and dropdown. */
+  .mega-menu-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: transparent;
+  }
+
+  .mega-menu-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .mega-menu-section-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .mega-menu-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.55rem 0.65rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .mega-menu-item:hover {
+    background-color: color-mix(in srgb, var(--brand-blue) 8%, transparent);
+  }
+
+  .mega-menu-icon {
+    color: var(--brand-blue);
+    font-size: 1.1rem;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+  }
+
+  .mega-menu-item-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .mega-menu-item-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+
+  /* Theme toggle & mobile menu toggle ------------------------------ */
+  .theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .theme-toggle-btn:hover {
+    color: var(--brand-blue);
+    border-color: color-mix(in srgb, var(--brand-blue) 40%, transparent);
+    background-color: color-mix(in srgb, var(--brand-blue) 8%, transparent);
+  }
+
+  .theme-toggle-btn .fa-sun {
+    display: none;
+  }
+
+  .theme-toggle-btn .fa-moon {
+    display: inline-block;
+  }
+
+  html.dark .theme-toggle-btn .fa-sun,
+  [data-theme='dark'] .theme-toggle-btn .fa-sun {
+    display: inline-block;
+  }
+
+  html.dark .theme-toggle-btn .fa-moon,
+  [data-theme='dark'] .theme-toggle-btn .fa-moon {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    z-index: 1001;
+  }
+
+  @media (min-width: 1024px) {
+    .menu-toggle {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .premium-nav-container {
+      padding: 0.5rem;
+    }
+
+    .premium-nav {
+      padding: 0.5rem 0.75rem;
+    }
+  }
+
+  /* Mobile navigation ---------------------------------------------- */
+  /* Ported from redesign.css .mobile-nav-* / .mobile-popup-* /
+     .mobile-accordion-* / .mobile-theme-*, flattened: token surfaces
+     instead of the partly dark-hardcoded rgba() palettes, and no
+     hover slides. Nav/toggle targets keep the 44px minimum (the close
+     and accordion toggles were 30px in redesign.css; raised to 44px). */
+  .mobile-nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+
+  .mobile-nav-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-nav-popup {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    max-width: 380px;
+    margin: 0 auto;
+    max-height: min(85vh, 580px);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.96) translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.24s ease, transform 0.24s ease;
+  }
+
+  .mobile-nav-popup.open {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-nav-backdrop,
+    .mobile-nav-popup,
+    .mobile-nav-panel {
+      display: none;
+    }
+  }
+
+  .mobile-nav-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+  }
+
+  .mobile-popup-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .mobile-popup-logo {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    object-fit: contain;
+  }
+
+  .mobile-popup-brandname {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .mobile-nav-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .mobile-nav-close-btn:hover {
+    color: var(--brand-blue);
+    background-color: color-mix(in srgb, var(--brand-blue) 8%, transparent);
+  }
+
+  .mobile-nav-popup-body {
+    padding: 0.65rem 0.85rem 0.85rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-height: min(72vh, 480px);
+  }
+
+  .mobile-nav-popup-body::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .mobile-nav-popup-body::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--text-secondary) 35%, transparent);
+    border-radius: 2px;
+  }
+
+  .mobile-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .mobile-nav-item {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .mobile-nav-single-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0.55rem 0.85rem;
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    background-color: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .mobile-nav-single-link:hover {
+    color: var(--brand-blue);
+    background-color: color-mix(in srgb, var(--brand-blue) 8%, transparent);
+    border-color: color-mix(in srgb, var(--brand-blue) 30%, transparent);
+  }
+
+  .mobile-link-arrow {
+    font-size: 0.75rem;
+    opacity: 0.35;
+  }
+
+  .mobile-nav-single-link:hover .mobile-link-arrow {
+    opacity: 1;
+    color: var(--brand-blue);
+  }
+
+  .mobile-nav-accordion {
+    border-radius: 10px;
+    background-color: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+  }
+
+  .mobile-nav-accordion.open {
+    border-color: color-mix(in srgb, var(--brand-blue) 35%, transparent);
+  }
+
+  .mobile-nav-accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.1rem 0.25rem 0.1rem 0.75rem;
+  }
+
+  .mobile-nav-accordion-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    flex: 1;
+    padding: 0.45rem 0;
+  }
+
+  .mobile-accordion-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: transform 0.22s ease, color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .mobile-accordion-toggle:hover {
+    color: var(--brand-blue);
+    background-color: color-mix(in srgb, var(--brand-blue) 8%, transparent);
+  }
+
+  .mobile-nav-accordion.open .mobile-accordion-toggle {
+    transform: rotate(180deg);
+    color: var(--brand-blue);
+  }
+
+  .mobile-nav-accordion-content {
+    display: none;
+    padding: 0.15rem 0.5rem 0.5rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .mobile-nav-accordion.open .mobile-nav-accordion-content {
+    display: flex;
+    animation: mobileSubmenuSlide 0.18s ease-out;
+  }
+
+  @keyframes mobileSubmenuSlide {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .mobile-sublink {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.4rem 0.65rem;
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 0.825rem;
+    font-weight: 500;
+    text-decoration: none;
+    background-color: transparent;
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .mobile-sublink:hover {
+    color: var(--brand-blue);
+    background-color: color-mix(in srgb, var(--brand-blue) 8%, transparent);
+  }
+
+  .mobile-sublink-icon {
+    font-size: 0.6rem;
+    opacity: 0.5;
+  }
+
+  .mobile-sublink:hover .mobile-sublink-icon {
+    opacity: 1;
+  }
+
+  .mobile-nav-popup-footer {
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .mobile-theme-pill {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card-subtle);
+    color: var(--text-primary);
+    font-size: 0.825rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .mobile-theme-pill:hover {
+    color: var(--brand-blue);
+    border-color: color-mix(in srgb, var(--brand-blue) 35%, transparent);
+  }
+
+  .mobile-theme-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-popup-cta {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    text-align: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    min-height: 44px;
+  }
+
+  /* Legacy fallback alias if ever called. */
+  .mobile-nav-panel {
+    display: none;
+  }
+
+  /* Prose ----------------------------------------------------------- */
+  /* Token-based replacement for the redesign.css dark-mode prose rules
+     (which hardcoded dark colours); works in both themes via tokens. */
+  .prose {
+    color: var(--text-secondary);
+  }
+
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4,
+  .prose h5,
+  .prose h6,
+  .prose strong,
+  .prose th {
+    color: var(--text-primary);
+  }
+
+  .prose a {
+    color: var(--brand-blue);
+  }
+
+  .prose a:hover {
+    color: var(--brand-warm);
+  }
+
+  .prose blockquote {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--brand-blue);
+    border-radius: 0 8px 8px 0;
+    color: var(--text-secondary);
+  }
+
+  .prose code {
+    background-color: color-mix(in srgb, var(--brand-blue) 10%, transparent);
+    color: var(--brand-blue);
+  }
+
+  .prose pre {
+    background-color: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+  }
+
+  .prose pre code {
+    background-color: transparent;
+    color: inherit;
+  }
+}

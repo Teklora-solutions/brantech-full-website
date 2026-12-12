@@ -1,0 +1,15 @@
+{
+  "name": "teklora-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compiled Tailwind build for the Teklora frontend (spec docs/specs/2026-12-12-frontend-rebuild-de-vibecode-spec.md). Build output is committed at ../brand/static/brand/css/app.css; no Node is needed at runtime.",
+  "scripts": {
+    "build": "tailwindcss --postcss -c tailwind.config.js -i src/app.css -o ../brand/static/brand/css/app.css",
+    "watch": "tailwindcss --postcss -c tailwind.config.js -i src/app.css -o ../brand/static/brand/css/app.css --watch"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17"
+  }
+}
