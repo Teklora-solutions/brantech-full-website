@@ -8,13 +8,13 @@
   })();
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="{% static 'brand/css/redesign.css' %}?v=2.3.0">
+<link rel="stylesheet" href="{% static 'brand/css/app.css' %}">
 
 <header class="premium-nav-container" id="premiumHeaderContainer">
   <nav class="premium-nav">
-    <a href="{% url 'index' %}" class="logo-container" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.75rem;">
-      <img src="{{ site_content.logo_url }}" alt="{{ site_content.brand_name }} Logo" class="logo" style="height: 36px; width: 36px; object-fit: contain; border-radius: 8px;">
-      <span class="brand" style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em;">{{ site_content.brand_name }}</span>
+    <a href="{% url 'index' %}" class="logo-container">
+      <img src="{{ site_content.logo_url }}" alt="{{ site_content.brand_name }} Logo" class="logo">
+      <span class="brand">{{ site_content.brand_name }}</span>
     </a>
 
     <div class="nav-menu hidden lg:flex items-center gap-1">
@@ -46,7 +46,7 @@
         <i class="fas fa-sun"></i>
       </button>
       <div class="hidden lg:block">
-        <a href="{{ site_content.header_cta_url }}" class="btn-premium btn-premium-primary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">{{ site_content.header_cta_label }}</a>
+        <a href="{{ site_content.header_cta_url }}" class="btn-primary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">{{ site_content.header_cta_label }}</a>
       </div>
       <button id="premiumMenuToggle" class="menu-toggle" aria-label="Open mobile navigation menu" aria-controls="premiumMobileNav" aria-expanded="false">
         <i class="fas fa-bars"></i>
@@ -110,7 +110,7 @@
           </div>
           <span class="mobile-theme-label">Switch Theme</span>
         </button>
-        <a href="{{ site_content.header_cta_url }}" class="btn-premium btn-premium-primary mobile-popup-cta">
+        <a href="{{ site_content.header_cta_url }}" class="btn-primary mobile-popup-cta">
           <i class="fas fa-calendar-check mr-2"></i> {{ site_content.header_cta_label }}
         </a>
       </div>

@@ -21,31 +21,8 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        background: 'var(--bg-primary)',
-                        surface: 'var(--bg-card)',
-                        primaryText: 'var(--text-primary)',
-                        secondaryText: 'var(--text-secondary)',
-                        brandBlue: 'var(--brand-blue)',
-                        brandWarm: 'var(--brand-warm)',
-                        borderLight: 'var(--border-color)'
-                    }
-                }
-            }
-        }
-    </script>
 
-    <link rel="stylesheet" href="{% static 'brand/css/redesign.css' %}?v=2.2.9" />
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}" />
     <link rel="stylesheet" href="{% static 'brand/css/chat-assistant.css' %}" />
 
     <style>
@@ -55,32 +32,15 @@
             font-family: var(--font-heading) !important;
         }
 
-        .ambient-glow-research {
-            position: absolute;
-            top: 2%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 950px;
-            max-width: 100vw;
-            height: 580px;
-            background: radial-gradient(circle, rgba(168, 85, 247, 0.16) 0%, rgba(56, 189, 248, 0.12) 50%, transparent 75%);
-            filter: blur(120px);
-            pointer-events: none;
-            z-index: 0;
-        }
 
         .research-card {
             scroll-margin-top: 110px;
             transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .research-card:hover {
-            border-color: rgba(168, 85, 247, 0.4) !important;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-        }
 
         .img-zoom-container {
             overflow: hidden;
-            border-radius: 20px;
+            border-radius: 10px;
         }
         .img-zoom-container img {
             transition: transform 0.5s ease;
@@ -94,8 +54,8 @@
         }
         .jump-nav-link:hover {
             color: var(--text-primary) !important;
-            border-color: #A855F7 !important;
-            background: rgba(168, 85, 247, 0.15);
+            border-color: var(--brand-blue) !important;
+            background: color-mix(in srgb, var(--brand-blue) 12%, transparent);
         }
     </style>
 </head>
@@ -104,21 +64,19 @@
     <!-- Header Inheritance -->
     {% include 'brand/header.html' %}
 
-    <div class="ambient-glow-research"></div>
 
     <main class="relative z-10 pt-28 sm:pt-36 pb-24 space-y-16 sm:space-y-24">
 
         <!-- HERO SECTION WITH RICH IMAGERY -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div class="text-center space-y-6">
-                <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gray-100 border border-borderLight backdrop-blur-md max-w-[90vw]">
-                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse shrink-0"></span>
-                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-purple-400 truncate">Teklora R&D & Tech Innovation</span>
+                <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gray-100 border border-borderLight max-w-[90vw]">
+                <span class="eyebrow text-[11px] sm:text-xs truncate">Teklora R&D & Tech Innovation</span>
             </div>
 
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight research-hero-title max-w-5xl mx-auto">
                     Architecting Digital Solutions: <br class="hidden sm:inline" />
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-sky-400 to-[#00FF94]">Python, React, Agentic AI & Quantum Horizons.</span>
+                    <span class="text-brandBlue">Python, React, Agentic AI & Quantum Horizons.</span>
                 </h1>
 
                 <p class="text-base sm:text-lg text-secondaryText leading-relaxed max-w-3xl mx-auto font-medium">
@@ -150,7 +108,7 @@
 
             <!-- Hero Image Gallery Grid -->
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
-                <div class="img-zoom-container border border-borderLight h-60 relative group shadow-2xl">
+                <div class="img-zoom-container border border-borderLight h-60 relative group shadow-sm">
                     <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&auto=format&fit=crop&q=80" alt="Python & Server Microservices" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                         <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">PYTHON BACKEND</span>
@@ -158,7 +116,7 @@
                     </div>
                 </div>
 
-                <div class="img-zoom-container border border-borderLight h-60 relative group shadow-2xl">
+                <div class="img-zoom-container border border-borderLight h-60 relative group shadow-sm">
                     <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&auto=format&fit=crop&q=80" alt="React Frontend Architecture" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                         <span class="text-[11px] font-bold text-sky-400 uppercase tracking-wider">REACT FRONTEND</span>
@@ -166,7 +124,7 @@
                     </div>
                 </div>
 
-                <div class="img-zoom-container border border-borderLight h-60 relative group shadow-2xl">
+                <div class="img-zoom-container border border-borderLight h-60 relative group shadow-sm">
                     <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=900&auto=format&fit=crop&q=80" alt="Artificial Intelligence Research" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                         <span class="text-[11px] font-bold text-[#00FF94] uppercase tracking-wider">AGENTIC AI</span>
@@ -174,7 +132,7 @@
                     </div>
                 </div>
 
-                <div class="img-zoom-container border border-borderLight h-60 relative group shadow-2xl">
+                <div class="img-zoom-container border border-borderLight h-60 relative group shadow-sm">
                     <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=900&auto=format&fit=crop&q=80" alt="Quantum Computing Research" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                         <span class="text-[11px] font-bold text-purple-400 uppercase tracking-wider">QUANTUM HORIZONS</span>
@@ -190,10 +148,10 @@
             <!-- ============================================================ -->
             <!-- SECTION 1: HOW WE PROVIDE DIGITAL SOLUTIONS (#solutions-approach) -->
             <!-- ============================================================ -->
-            <section id="solutions-approach" class="research-card clean-card p-6 sm:p-10 rounded-3xl border border-borderLight space-y-8">
+            <section id="solutions-approach" class="research-card flat-card p-6 sm:p-10 rounded-xl border border-borderLight space-y-8">
                 <div class="space-y-2 pb-6 border-b border-gray-200">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00FF94]/10 text-[#00FF94] border border-[#00FF94]/20 text-xs font-bold uppercase tracking-wider">
-                        <i class="fas fa-lightbulb"></i> Engineering Methodology
+                    <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00FF94]/10 text-[#00FF94] border border-[#00FF94]/20 text-xs font-bold uppercase tracking-wider">
+                        Engineering Methodology
                     </div>
                     <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                         How We Engineer Digital Solutions Using Technology
@@ -207,25 +165,25 @@
                 <div class="grid lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-7 space-y-4">
                         <div class="grid sm:grid-cols-2 gap-4">
-                            <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-2">
+                            <div class="p-5 rounded-lg bg-surface border border-borderLight space-y-2">
                                 <div class="w-8 h-8 rounded-lg bg-[#00FF94]/10 text-[#00FF94] flex items-center justify-center text-xs font-bold">01</div>
                                 <h3 class="text-sm font-bold text-primaryText font-heading">Problem Abstraction</h3>
                                 <p class="text-xs text-secondaryText">Deconstructing complex operational challenges into modular data schemas and algorithm requirements.</p>
                             </div>
 
-                            <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-2">
+                            <div class="p-5 rounded-lg bg-surface border border-borderLight space-y-2">
                                 <div class="w-8 h-8 rounded-lg bg-[#007AFF]/10 text-[#007AFF] flex items-center justify-center text-xs font-bold">02</div>
                                 <h3 class="text-sm font-bold text-primaryText font-heading">Python Microservice Backend</h3>
                                 <p class="text-xs text-secondaryText">Building high-concurrency REST & WebSocket APIs using Django, FastAPI, Celery, and PostgreSQL.</p>
                             </div>
 
-                            <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-2">
+                            <div class="p-5 rounded-lg bg-surface border border-borderLight space-y-2">
                                 <div class="w-8 h-8 rounded-lg bg-sky-400/10 text-sky-400 flex items-center justify-center text-xs font-bold">03</div>
                                 <h3 class="text-sm font-bold text-primaryText font-heading">React Component UI</h3>
                                 <p class="text-xs text-secondaryText">Crafting responsive, glassmorphic interfaces with React, Next.js, and state hydration for fast load times.</p>
                             </div>
 
-                            <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-2">
+                            <div class="p-5 rounded-lg bg-surface border border-borderLight space-y-2">
                                 <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center text-xs font-bold">04</div>
                                 <h3 class="text-sm font-bold text-primaryText font-heading">AI & Telemetry Integration</h3>
                                 <p class="text-xs text-secondaryText">Embedding vector search, LLM multi-agents, and automated telemetry health monitoring.</p>
@@ -237,7 +195,7 @@
                         <h4 class="text-xs font-bold text-primaryText uppercase tracking-wider flex items-center gap-2">
                             <i class="fas fa-chart-line text-[#00FF94]"></i> Data Story: R&D Sprint Velocity & Optimization Speed
                         </h4>
-                        <div class="p-4 rounded-2xl bg-surface border border-gray-200 flex items-center justify-center">
+                        <div class="p-4 rounded-lg bg-surface border border-gray-200 flex items-center justify-center">
                             <canvas id="chartMethodology" class="max-h-[220px]"></canvas>
                         </div>
                     </div>
@@ -248,10 +206,10 @@
             <!-- ============================================================ -->
             <!-- SECTION 2: OUR CORE TECH STACK — PYTHON & REACT (#tech-stack) -->
             <!-- ============================================================ -->
-            <section id="tech-stack" class="research-card clean-card p-6 sm:p-10 rounded-3xl border border-amber-500/30 bg-gradient-to-br from-[#050811] via-[#101422] to-[#050811] space-y-10">
+            <section id="tech-stack" class="research-card flat-card p-6 sm:p-10 rounded-xl border border-amber-500/30 bg-surface space-y-10">
                 <div class="space-y-2 pb-6 border-b border-borderLight">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-bold uppercase tracking-wider">
-                        <i class="fab fa-python"></i> Primary Tech Stack
+                    <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-bold uppercase tracking-wider">
+                        Primary Tech Stack
                     </div>
                     <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                         Our Core Engineering Stack: Python & React Ecosystems
@@ -265,7 +223,7 @@
                 <div class="grid md:grid-cols-2 gap-8">
                     
                     <!-- Python Column -->
-                    <div class="p-6 rounded-2xl bg-surface border border-amber-500/20 space-y-6">
+                    <div class="p-6 rounded-lg bg-surface border border-amber-500/20 space-y-6">
                         <div class="flex items-center gap-3">
                             <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl border border-amber-500/20">
                                 <i class="fab fa-python"></i>
@@ -276,7 +234,7 @@
                             </div>
                         </div>
 
-                        <div class="img-zoom-container border border-borderLight h-48 relative shadow-lg">
+                        <div class="img-zoom-container border border-borderLight h-48 relative shadow-sm">
                             <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=80" alt="Python Code Matrix" class="w-full h-full object-cover" />
                         </div>
 
@@ -288,7 +246,7 @@
                     </div>
 
                     <!-- React Column -->
-                    <div class="p-6 rounded-2xl bg-surface border border-sky-500/20 space-y-6">
+                    <div class="p-6 rounded-lg bg-surface border border-sky-500/20 space-y-6">
                         <div class="flex items-center gap-3">
                             <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-2xl border border-sky-500/20">
                                 <i class="fab fa-react"></i>
@@ -299,7 +257,7 @@
                             </div>
                         </div>
 
-                        <div class="img-zoom-container border border-borderLight h-48 relative shadow-lg">
+                        <div class="img-zoom-container border border-borderLight h-48 relative shadow-sm">
                             <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop&q=80" alt="React Component UI" class="w-full h-full object-cover" />
                         </div>
 
@@ -320,11 +278,11 @@
             <div class="space-y-12">
                 
                 <!-- 3A: ARTIFICIAL INTELLIGENCE & MULTI-AGENTS (#ai) -->
-                <article id="ai" class="research-card clean-card p-6 sm:p-10 rounded-3xl border border-[#00FF94]/30 space-y-8">
+                <article id="ai" class="research-card flat-card p-6 sm:p-10 rounded-xl border border-[#00FF94]/30 space-y-8">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-gray-200">
                         <div class="space-y-2">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00FF94]/10 text-[#00FF94] border border-[#00FF94]/20 text-xs font-bold uppercase tracking-wider">
-                                <i class="fas fa-[#00FF94] fa-robot"></i> Trending Tech • AI & Autonomous Agents
+                            <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00FF94]/10 text-[#00FF94] border border-[#00FF94]/20 text-xs font-bold uppercase tracking-wider">
+                                Trending Tech • AI & Autonomous Agents
                             </div>
                             <h3 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                                 Artificial Intelligence & Multi-Agent Orchestration
@@ -338,7 +296,7 @@
                     <!-- AI Photo Gallery + Interactive Agent Simulator -->
                     <div class="grid lg:grid-cols-12 gap-8 items-start">
                         <div class="lg:col-span-5 space-y-4">
-                            <div class="img-zoom-container border border-borderLight h-56 relative shadow-xl">
+                            <div class="img-zoom-container border border-borderLight h-56 relative shadow-sm">
                                 <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=80" alt="Artificial Intelligence Neural Network" class="w-full h-full object-cover" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-4 flex flex-col justify-end">
                                     <span class="text-[11px] font-bold text-[#00FF94] uppercase tracking-wider">AI NEURAL NETWORK</span>
@@ -351,7 +309,7 @@
                         </div>
 
                         <!-- Interactive Agent Workflow Simulator -->
-                        <div class="lg:col-span-7 p-6 rounded-2xl bg-surface border border-borderLight space-y-4">
+                        <div class="lg:col-span-7 p-6 rounded-lg bg-surface border border-borderLight space-y-4">
                             <div class="flex items-center justify-between">
                                 <h4 class="text-xs font-bold text-primaryText uppercase tracking-wider flex items-center gap-2">
                                     <i class="fas fa-terminal text-[#00FF94]"></i> Interactive Multi-Agent Orchestrator
@@ -365,7 +323,7 @@
                                 <div>[AGENT_PLANNER] Generating execution breakdown across 3 sub-tasks...</div>
                             </div>
 
-                            <button type="button" onclick="runAgentSim()" class="w-full btn-premium btn-premium-primary py-2.5 rounded-xl text-xs font-bold">
+                            <button type="button" onclick="runAgentSim()" class="w-full btn-primary py-2.5 rounded-xl text-xs font-bold">
                                 Execute Multi-Agent Workflow Simulation →
                             </button>
                         </div>
@@ -374,11 +332,11 @@
 
 
                 <!-- 3B: QUANTUM COMPUTING EXPLORATION (#quantum) -->
-                <article id="quantum" class="research-card clean-card p-6 sm:p-10 rounded-3xl border border-purple-500/30 space-y-8">
+                <article id="quantum" class="research-card flat-card p-6 sm:p-10 rounded-xl border border-purple-500/30 space-y-8">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-gray-200">
                         <div class="space-y-2">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-bold uppercase tracking-wider">
-                                <i class="fas fa-[#00FF94] fa-atom"></i> Emerging Frontier • Quantum Computing
+                            <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-bold uppercase tracking-wider">
+                                Emerging Frontier • Quantum Computing
                             </div>
                             <h3 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                                 Quantum-Classical Hybrid Computing & Post-Quantum Security
@@ -392,7 +350,7 @@
                     <!-- Quantum Photo Gallery + Interactive Qubit Simulator -->
                     <div class="grid lg:grid-cols-12 gap-8 items-start">
                         <div class="lg:col-span-5 space-y-4">
-                            <div class="img-zoom-container border border-borderLight h-56 relative shadow-xl">
+                            <div class="img-zoom-container border border-borderLight h-56 relative shadow-sm">
                                 <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800&auto=format&fit=crop&q=80" alt="Quantum Computer Processor" class="w-full h-full object-cover" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-4 flex flex-col justify-end">
                                     <span class="text-[11px] font-bold text-purple-400 uppercase tracking-wider">QUANTUM CIRCUIT</span>
@@ -405,7 +363,7 @@
                         </div>
 
                         <!-- Interactive Qubit Gate Simulator -->
-                        <div class="lg:col-span-7 p-6 rounded-2xl bg-surface border border-borderLight space-y-4">
+                        <div class="lg:col-span-7 p-6 rounded-lg bg-surface border border-borderLight space-y-4">
                             <div class="flex items-center justify-between">
                                 <h4 class="text-xs font-bold text-primaryText uppercase tracking-wider flex items-center gap-2">
                                     <i class="fas fa-[#00FF94] fa-microchip text-purple-400"></i> Interactive 3-Qubit Hadamard Gate Simulator
@@ -428,7 +386,7 @@
                                 </div>
                             </div>
 
-                            <button type="button" onclick="collapseQubitState()" class="w-full btn-premium btn-premium-primary py-2.5 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-500 text-primaryText border-none">
+                            <button type="button" onclick="collapseQubitState()" class="w-full btn-primary py-2.5 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-500 text-primaryText border-none">
                                 Measure & Collapse Qubit Wavefunction →
                             </button>
                         </div>
@@ -437,11 +395,11 @@
 
 
                 <!-- 3C: SPATIAL COMPUTING & DIGITAL TWINS (#spatial, #digital-twins) -->
-                <article id="spatial" class="research-card clean-card p-6 sm:p-10 rounded-3xl border border-sky-500/30 space-y-8">
+                <article id="spatial" class="research-card flat-card p-6 sm:p-10 rounded-xl border border-sky-500/30 space-y-8">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-gray-200">
                         <div class="space-y-2">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 text-xs font-bold uppercase tracking-wider">
-                                <i class="fas fa-vr-cardboard"></i> Emerging Frontier • Spatial & Digital Twins
+                            <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 text-xs font-bold uppercase tracking-wider">
+                                Emerging Frontier • Spatial & Digital Twins
                             </div>
                             <h3 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                                 Spatial Web OS & Physical Digital Twins
@@ -453,7 +411,7 @@
                     </div>
 
                     <div class="grid sm:grid-cols-2 gap-6">
-                        <div class="img-zoom-container border border-borderLight h-60 relative shadow-xl">
+                        <div class="img-zoom-container border border-borderLight h-60 relative shadow-sm">
                             <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80" alt="3D Spatial Web Campus" class="w-full h-full object-cover" />
                             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                                 <span class="text-[11px] font-bold text-sky-400 uppercase tracking-wider">SPATIAL COMPUTING</span>
@@ -461,7 +419,7 @@
                             </div>
                         </div>
 
-                        <div class="img-zoom-container border border-borderLight h-60 relative shadow-xl">
+                        <div class="img-zoom-container border border-borderLight h-60 relative shadow-sm">
                             <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&auto=format&fit=crop&q=80" alt="Digital Twin Telemetry" class="w-full h-full object-cover" />
                             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                                 <span class="text-[11px] font-bold text-[#00FF94] uppercase tracking-wider">DIGITAL TWINS</span>
@@ -477,10 +435,10 @@
             <!-- ============================================================ -->
             <!-- SECTION 4: OUR TAKE ON THE FUTURE OF TECH (#future-tech) -->
             <!-- ============================================================ -->
-            <section id="future-tech" class="research-card clean-card p-6 sm:p-10 rounded-3xl border border-indigo-500/30 bg-gradient-to-br from-[#050811] via-[#0E1326] to-[#050811] space-y-10">
+            <section id="future-tech" class="research-card flat-card p-6 sm:p-10 rounded-xl border border-indigo-500/30 bg-surface space-y-10">
                 <div class="space-y-2 pb-6 border-b border-borderLight">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-bold uppercase tracking-wider">
-                        <i class="fas fa-rocket"></i> Teklora Vision 2026–2035
+                    <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-bold uppercase tracking-wider">
+                        Teklora Vision 2026–2035
                     </div>
                     <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                         Our Take on the Future of Technology
@@ -493,7 +451,7 @@
                 <!-- 3 Pillars of the Future Grid -->
                 <div class="grid md:grid-cols-3 gap-6">
                     
-                    <div class="p-6 rounded-2xl bg-surface border border-borderLight space-y-3">
+                    <div class="p-6 rounded-lg bg-surface border border-borderLight space-y-3">
                         <div class="w-12 h-12 rounded-xl bg-[#00FF94]/10 text-[#00FF94] flex items-center justify-center text-xl border border-[#00FF94]/20">
                             <i class="fas fa-[#00FF94] fa-brain"></i>
                         </div>
@@ -503,7 +461,7 @@
                         </p>
                     </div>
 
-                    <div class="p-6 rounded-2xl bg-surface border border-borderLight space-y-3">
+                    <div class="p-6 rounded-lg bg-surface border border-borderLight space-y-3">
                         <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl border border-purple-500/20">
                             <i class="fas fa-shield-halved"></i>
                         </div>
@@ -513,7 +471,7 @@
                         </p>
                     </div>
 
-                    <div class="p-6 rounded-2xl bg-surface border border-borderLight space-y-3">
+                    <div class="p-6 rounded-lg bg-surface border border-borderLight space-y-3">
                         <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-xl border border-sky-500/20">
                             <i class="fas fa-desktop"></i>
                         </div>
@@ -527,7 +485,7 @@
 
                 <!-- Future Tech Photo Gallery -->
                 <div class="grid sm:grid-cols-2 gap-6 pt-2">
-                    <div class="img-zoom-container border border-borderLight h-60 relative shadow-xl">
+                    <div class="img-zoom-container border border-borderLight h-60 relative shadow-sm">
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&auto=format&fit=crop&q=80" alt="Future Global Data Mesh" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                             <span class="text-[11px] font-bold text-[#00FF94] uppercase tracking-wider">FUTURE DATA MESH</span>
@@ -535,7 +493,7 @@
                         </div>
                     </div>
 
-                    <div class="img-zoom-container border border-borderLight h-60 relative shadow-xl">
+                    <div class="img-zoom-container border border-borderLight h-60 relative shadow-sm">
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=900&auto=format&fit=crop&q=80" alt="Scientific Research Innovation" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                             <span class="text-[11px] font-bold text-sky-400 uppercase tracking-wider">TEKLORA R&D COMMITMENT</span>
@@ -545,13 +503,13 @@
                 </div>
 
                 <!-- CTA Callout -->
-                <div class="p-6 sm:p-8 rounded-2xl bg-gray-50 border border-borderLight flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="p-6 sm:p-8 rounded-lg bg-gray-50 border border-borderLight flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div class="space-y-1 text-left">
                         <h4 class="text-lg font-bold text-primaryText font-heading">Want to Collaborate on High-Tech R&D?</h4>
                         <p class="text-xs text-secondaryText">Inquire about custom AI development, Python architecture, or quantum research projects.</p>
                     </div>
 
-                    <a href="{% url 'contacts' %}" class="btn-premium btn-premium-primary py-3 px-6 text-xs font-bold shrink-0">
+                    <a href="{% url 'contacts' %}" class="btn-primary py-3 px-6 text-xs font-bold shrink-0">
                         Discuss R&D Project →
                     </a>
                 </div>

@@ -15,7 +15,6 @@
   <!-- Fonts & Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
     /* mobile guards: no sideways scroll, honour reduced-motion */
@@ -28,27 +27,27 @@
       --font-heading: 'Outfit', sans-serif;
     }
     body {
-      background-color: #06090F;
-      color: #94A3B8;
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
       font-family: var(--font-body);
       line-height: 1.7;
     }
     h1, h2, h3, h4 {
       font-family: var(--font-heading);
-      color: #FFFFFF;
+      color: var(--text-primary);
     }
     .legal-card {
-      background: rgba(13, 18, 29, 0.6);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
     }
     .legal-section-title {
-      border-left: 4px solid #00FF94;
+      border-left: 4px solid var(--brand-blue);
       padding-left: 1rem;
       margin-bottom: 1.25rem;
     }
   </style>
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}" />
 </head>
 
 <body class="min-h-screen flex flex-col justify-between">
@@ -57,7 +56,7 @@
   <main class="max-w-5xl mx-auto px-6 pt-32 pb-20 w-full">
     <!-- Header Banner -->
     <div class="text-center mb-16">
-      <span class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-green-500/10 text-[#00FF94] border border-green-500/20 inline-block mb-4">
+      <span class="eyebrow px-4 py-1.5 rounded-full text-xs bg-green-500/10 text-[#00FF94] border border-green-500/20 inline-block mb-4">
         Master Service Agreement
       </span>
       <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-primaryText">

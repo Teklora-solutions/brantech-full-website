@@ -16,19 +16,19 @@ async function loadBlogs() {
             <div class="bg-dark-card border border-dark-border p-5 rounded-lg flex flex-col md:flex-row justify-between items-start gap-4 hover:border-brand-blue/30 transition-colors group">
                 <div class="flex-1">
                     <div class="flex items-center gap-2 mb-2">
-                        <span class="text-xs font-bold px-2 py-1 rounded uppercase ${blog.status === 'published' ? 'text-brand-green bg-green-900/20' : 'text-gray-400 bg-white/5'}">${escapeHtml(blog.status || 'draft')}</span>
-                        <span class="text-xs font-bold text-brand-blue px-2 py-1 bg-blue-900/20 rounded uppercase">${escapeHtml(blog.category)}</span>
-                        ${blog.featured ? '<span class="text-xs font-bold text-purple-400 px-2 py-1 bg-purple-900/20 rounded">FEATURED</span>' : ''}
+                        <span class="text-xs font-bold px-2 py-1 rounded uppercase ${blog.status === 'published' ? 'text-brand-green bg-green-900/20' : 'text-secondaryText bg-white/5'}">${escapeHtml(blog.status || 'draft')}</span>
+                        <span class="text-xs font-bold text-brand-blue px-2 py-1 bg-brandBlue/10 rounded uppercase">${escapeHtml(blog.category)}</span>
+                        ${blog.featured ? '<span class="text-xs font-bold text-brandBlue px-2 py-1 bg-brandBlue/10 rounded">FEATURED</span>' : ''}
                         <span class="text-gray-500 text-xs">${escapeHtml(new Date(blog.created_at).toLocaleDateString())}</span>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-blue transition-colors">${escapeHtml(blog.title)}</h3>
-                    <p class="text-gray-400 text-sm line-clamp-2 mb-3">${escapeHtml(blog.excerpt || '')}</p>
+                    <h3 class="text-xl font-bold text-primaryText mb-2 group-hover:text-brand-blue transition-colors">${escapeHtml(blog.title)}</h3>
+                    <p class="text-secondaryText text-sm line-clamp-2 mb-3">${escapeHtml(blog.excerpt || '')}</p>
                     <div class="flex items-center text-xs text-gray-500 gap-4">
                         <span><i class="fas fa-eye mr-1"></i>${escapeHtml(blog.view_count || 0)}</span>
                     </div>
                 </div>
                 <div class="flex gap-2">
-                    <button onclick="editBlog(${blog.id})" class="p-2 text-blue-400 hover:bg-blue-900/30 rounded-lg transition-colors"><i class="fas fa-edit"></i></button>
+                    <button onclick="editBlog(${blog.id})" class="p-2 text-brandBlue hover:bg-brandBlue/10 rounded-lg transition-colors"><i class="fas fa-edit"></i></button>
                     <button onclick="deleteItem('posts', ${blog.id})" class="p-2 text-red-400 hover:bg-red-900/30 rounded-lg transition-colors"><i class="fas fa-trash"></i></button>
                 </div>
             </div>

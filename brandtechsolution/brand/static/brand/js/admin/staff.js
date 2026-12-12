@@ -101,7 +101,7 @@ const TIERS = {
     },
     none: {
         label: 'No access', icon: 'fa-user-slash',
-        badge: 'bg-gray-500/10 text-gray-400 border-gray-500/20',
+        badge: 'bg-gray-500/10 text-secondaryText border-gray-500/20',
         summary: 'Can sign in, but the panel is empty until they join a group.',
     },
 };
@@ -203,7 +203,7 @@ const STAFF_LISTS = {
         row: inv => `
         <div class="bg-dark-card border border-dark-border rounded-lg p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
             <div class="min-w-0">
-                <div class="text-white font-medium truncate">${escapeHtml(inv.email)}</div>
+                <div class="text-primaryText font-medium truncate">${escapeHtml(inv.email)}</div>
                 <div class="text-xs text-gray-500">Will get ${escapeHtml(inv.roles.join(', ') || 'no roles')}</div>
             </div>
             <div class="flex items-center gap-4">
@@ -222,7 +222,7 @@ const STAFF_LISTS = {
         empty: '<p class="text-gray-500 text-sm">Nothing yet.</p>',
         row: entry => `
         <div class="bg-dark-card border border-dark-border rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-            <span class="text-sm text-gray-300">${escapeHtml(entry.summary)}</span>
+            <span class="text-sm text-secondaryText">${escapeHtml(entry.summary)}</span>
             <span class="text-xs text-gray-600 sm:whitespace-nowrap">
                 ${escapeHtml(new Date(entry.created_at).toLocaleString())}
             </span>
@@ -306,8 +306,8 @@ function renderFilters() {
         if (!count && !active && filter.key !== 'all') return '';
         return `<button type="button" data-action="set-filter" data-filter="${filter.key}" aria-pressed="${active}"
             class="px-3 py-1.5 text-xs rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue ${active
-                ? 'border-brand-blue text-white bg-white/5'
-                : 'border-dark-border text-gray-400 hover:text-white hover:bg-white/5'}">
+                ? 'border-brand-blue text-primaryText bg-white/5'
+                : 'border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5'}">
             ${filter.label} <span class="ml-1 text-gray-500">${count}</span></button>`;
     }).join('');
 }
@@ -320,20 +320,20 @@ function personRow(person) {
     const roleChips = person.is_superuser
         ? '<span class="text-xs text-gray-500">Every capability</span>'
         : (person.roles.length
-            ? person.roles.map(r => `<span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">${escapeHtml(r)}</span>`).join('')
+            ? person.roles.map(r => `<span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-secondaryText border border-white/10">${escapeHtml(r)}</span>`).join('')
             : '<span class="text-xs text-gray-500">No roles yet</span>');
     return `
     <button type="button" data-action="edit-person" data-id="${escapeHtml(person.id)}"
         class="w-full text-left flex items-start gap-3 p-4 hover:bg-white/[0.03] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-blue ${person.is_active || !person.is_staff ? '' : 'opacity-60'}">
-        <span class="shrink-0 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-sm font-semibold text-gray-300 font-heading" aria-hidden="true">${escapeHtml(initialsOf(person))}</span>
+        <span class="shrink-0 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-sm font-semibold text-secondaryText font-heading" aria-hidden="true">${escapeHtml(initialsOf(person))}</span>
         <span class="min-w-0 flex-1">
             <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span class="text-white font-medium">${escapeHtml(personName(person))}</span>
+                <span class="text-primaryText font-medium">${escapeHtml(personName(person))}</span>
                 ${person.is_staff ? tierBadge(tierKey) : SIGNUP_BADGE}
                 ${person.is_active || !person.is_staff ? '' : '<span class="text-xs px-2 py-0.5 rounded-full bg-red-500/10 text-red-300 border border-red-500/20">Deactivated</span>'}
                 ${person.is_onboarded || !person.is_staff ? '' : '<span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">Setup pending</span>'}
             </span>
-            <span class="block text-xs text-gray-400 mt-0.5 truncate">${escapeHtml(person.email || person.username)}</span>
+            <span class="block text-xs text-secondaryText mt-0.5 truncate">${escapeHtml(person.email || person.username)}</span>
             ${(person.scopes || []).length ? `<span class="block text-xs text-gray-500 mt-0.5">${escapeHtml(person.scopes.join(', '))}</span>` : ''}
             <span class="flex flex-wrap items-center gap-1.5 mt-2">${roleChips}</span>
             <span class="block text-xs text-gray-500 mt-2 sm:hidden">${escapeHtml(lastSeen)}</span>
@@ -356,7 +356,7 @@ function renderPeople() {
     } else if (!PEOPLE.length) {
         container.innerHTML = '<p class="p-6 text-sm text-gray-500">Nobody yet. Invite the first person to get started.</p>';
     } else {
-        container.innerHTML = `<div class="p-6 text-sm text-gray-400">
+        container.innerHTML = `<div class="p-6 text-sm text-secondaryText">
             No one matches that.
             <button type="button" data-action="clear-filters" class="ml-1 text-brand-blue hover:text-blue-400">Show everyone</button>
         </div>`;
@@ -393,7 +393,7 @@ async function loadRoles() {
         <div class="bg-dark-card border border-dark-border rounded-lg p-4 flex flex-col gap-3">
             <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0">
-                    <div class="text-white font-medium font-heading truncate">${escapeHtml(role.name)}</div>
+                    <div class="text-primaryText font-medium font-heading truncate">${escapeHtml(role.name)}</div>
                     <div class="flex items-center gap-2 mt-1.5">
                         ${faces ? `<span class="flex">${faces}</span>` : ''}
                         <span>${memberLine}${invited}</span>
@@ -410,7 +410,7 @@ async function loadRoles() {
                 ${role.mailboxes.map(name => `<span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20"><i class="fas fa-inbox mr-1"></i>${escapeHtml(name)}@</span>`).join('')}
             </div>` : ''}
             <div class="flex flex-wrap gap-1.5">
-                ${shown.map(code => `<span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10">${escapeHtml(labels[code] || code)}</span>`).join('')
+                ${shown.map(code => `<span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-secondaryText border border-white/10">${escapeHtml(labels[code] || code)}</span>`).join('')
                     || '<span class="text-xs text-gray-500">No capabilities</span>'}
                 ${extra > 0 ? `<span class="text-[11px] px-2 py-0.5 rounded text-gray-500">+${extra} more</span>` : ''}
             </div>
@@ -426,7 +426,7 @@ function renderMailboxes() {
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-1 px-4 py-3">
             <i class="fas fa-inbox text-gray-500 shrink-0"></i>
             <div class="min-w-0 flex-1">
-                <div class="text-sm text-white truncate">${escapeHtml(box.address)}</div>
+                <div class="text-sm text-primaryText truncate">${escapeHtml(box.address)}</div>
                 <div class="text-xs text-gray-500 truncate">${box.groups.length
                     ? escapeHtml(box.groups.join(', '))
                     : 'In no group. Only people who read every shared mailbox see it.'}</div>
@@ -459,10 +459,10 @@ function capabilityCheckboxes(selected) {
                 ${escapeHtml(group.label)}
             </div>
             ${group.capabilities.map(cap => `
-                <label class="flex items-center gap-2 py-1 text-sm text-gray-300">
+                <label class="flex items-center gap-2 py-1 text-sm text-secondaryText">
                     <input type="checkbox" value="${escapeHtml(cap.codename)}"
                         ${selected.includes(cap.codename) ? 'checked' : ''}
-                        class="capability-box rounded bg-[#06090F] border-dark-border">
+                        class="capability-box rounded bg-surface border-dark-border">
                     ${escapeHtml(cap.label)}
                 </label>`).join('')}
         </div>`).join('');
@@ -484,10 +484,10 @@ function roleCards(selectedNames, disabled = false) {
         <label class="flex items-start gap-3 p-3 rounded-lg border border-dark-border ${disabled ? 'opacity-60' : 'cursor-pointer hover:bg-white/[0.03] has-[:checked]:border-brand-blue has-[:checked]:bg-white/[0.03]'}">
             <input type="checkbox" value="${escapeHtml(role.id)}"
                 ${selectedNames.includes(role.name) ? 'checked' : ''} ${disabled ? 'disabled' : ''}
-                class="role-box mt-1 rounded bg-[#06090F] border-dark-border">
+                class="role-box mt-1 rounded bg-surface border-dark-border">
             <span class="min-w-0">
-                <span class="block text-sm text-white font-medium">${escapeHtml(role.name)}</span>
-                <span class="block text-xs text-gray-400">${escapeHtml(summary)}</span>
+                <span class="block text-sm text-primaryText font-medium">${escapeHtml(role.name)}</span>
+                <span class="block text-xs text-secondaryText">${escapeHtml(summary)}</span>
             </span>
         </label>`;
     }).join('') || '<p class="text-xs text-gray-500">No groups exist yet. Create one in the Groups tab first.</p>';
@@ -498,7 +498,7 @@ function roleCards(selectedNames, disabled = false) {
 function accessPreview(caps, isSuperuser) {
     const tierKey = tierFor(isSuperuser, caps);
     const heading = `<div class="flex flex-wrap items-center gap-2 mb-1">${tierBadge(tierKey)}</div>
-        <p class="text-xs text-gray-400 mb-3">${escapeHtml(TIERS[tierKey].summary)}</p>`;
+        <p class="text-xs text-secondaryText mb-3">${escapeHtml(TIERS[tierKey].summary)}</p>`;
     if (isSuperuser) return heading;
 
     const groups = CAPABILITY_GROUPS
@@ -508,9 +508,9 @@ function accessPreview(caps, isSuperuser) {
 
     return heading + groups.map(group => `
         <div class="mb-2">
-            <div class="text-xs font-medium text-gray-300 mb-1">${escapeHtml(group.label)}</div>
+            <div class="text-xs font-medium text-secondaryText mb-1">${escapeHtml(group.label)}</div>
             <ul class="grid gap-x-4 sm:grid-cols-2">
-                ${group.held.map(c => `<li class="text-xs text-gray-400 py-0.5"><i class="fas fa-check text-emerald-400 mr-1.5 text-[10px]"></i>${escapeHtml(c.label)}</li>`).join('')}
+                ${group.held.map(c => `<li class="text-xs text-secondaryText py-0.5"><i class="fas fa-check text-emerald-400 mr-1.5 text-[10px]"></i>${escapeHtml(c.label)}</li>`).join('')}
             </ul>
         </div>`).join('');
 }
@@ -568,10 +568,10 @@ function memberRows(role, viewer) {
         <label data-member-row data-search="${escapeHtml(`${personName(person)} ${person.username} ${person.email || ''}`.toLowerCase())}"
             class="flex items-center gap-3 px-3 py-2 rounded-lg ${lock ? 'opacity-60' : 'cursor-pointer hover:bg-white/[0.03]'}">
             <input type="checkbox" value="${escapeHtml(person.id)}" ${memberIds.has(person.id) ? 'checked' : ''} ${lock ? 'disabled' : ''}
-                class="member-box rounded bg-[#06090F] border-dark-border">
+                class="member-box rounded bg-surface border-dark-border">
             <span class="w-7 h-7 shrink-0 rounded-full bg-white/10 text-[10px] font-semibold text-gray-200 flex items-center justify-center">${escapeHtml(initialsOf(person))}</span>
             <span class="min-w-0 flex-1">
-                <span class="block text-sm text-white truncate">${escapeHtml(personName(person))}</span>
+                <span class="block text-sm text-primaryText truncate">${escapeHtml(personName(person))}</span>
                 <span class="block text-xs text-gray-500 truncate">${escapeHtml(person.email || person.username)}${person.is_active ? '' : ', deactivated'}</span>
             </span>
             ${lock ? `<span class="text-[11px] text-gray-500 shrink-0" title="${lock === 'You' ? 'You cannot change your own groups' : 'Only an owner can change an owner'}">${lock}</span>` : ''}
@@ -581,14 +581,14 @@ function memberRows(role, viewer) {
 
 function mailboxChips(selected) {
     return MAILBOXES.map(box => `
-        <label class="inline-flex items-center gap-2 text-sm pl-2.5 pr-3 py-1.5 rounded-lg border border-dark-border text-gray-300 cursor-pointer hover:bg-white/[0.03] has-[:checked]:border-brand-blue has-[:checked]:text-white">
+        <label class="inline-flex items-center gap-2 text-sm pl-2.5 pr-3 py-1.5 rounded-lg border border-dark-border text-secondaryText cursor-pointer hover:bg-white/[0.03] has-[:checked]:border-brand-blue has-[:checked]:text-primaryText">
             <input type="checkbox" value="${escapeHtml(box.name)}" ${selected.includes(box.name) ? 'checked' : ''}
-                class="mailbox-box rounded bg-[#06090F] border-dark-border">
+                class="mailbox-box rounded bg-surface border-dark-border">
             ${escapeHtml(box.address)}
         </label>`).join('') || '<span class="text-xs text-gray-500">No shared mailboxes yet. Create one here.</span>';
 }
 
-const FIELD = 'w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue';
+const FIELD = 'w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue';
 
 function groupEditorHtml(role) {
     const viewer = staffViewer();
@@ -597,41 +597,41 @@ function groupEditorHtml(role) {
     return `
         <div class="space-y-6">
             <div>
-                <label for="roleName" class="block text-sm font-medium text-white mb-2">Group name</label>
+                <label for="roleName" class="block text-sm font-medium text-primaryText mb-2">Group name</label>
                 <input type="text" id="roleName" value="${escapeHtml(role ? role.name : '')}" placeholder="e.g. HR, Sales, Writers" class="${FIELD}">
             </div>
 
             <fieldset class="min-w-0">
-                <legend class="text-sm font-medium text-white mb-1">Members</legend>
-                <span class="block text-xs text-gray-400 mb-2">Ticked people get everything this group grants.</span>
+                <legend class="text-sm font-medium text-primaryText mb-1">Members</legend>
+                <span class="block text-xs text-secondaryText mb-2">Ticked people get everything this group grants.</span>
                 <input type="search" id="memberSearch" placeholder="Search staff" autocomplete="off"
-                    class="w-full mb-2 bg-[#06090F] border border-dark-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-blue">
+                    class="w-full mb-2 bg-surface border border-dark-border rounded-lg px-3 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue">
                 <div id="memberRows" class="max-h-60 overflow-y-auto rounded-lg border border-dark-border p-1">${memberRows(role, viewer)}</div>
             </fieldset>
 
             <div>
-                <label for="groupInvites" class="block text-sm font-medium text-white mb-1">Invite by email</label>
-                <span class="block text-xs text-gray-400 mb-2">For people without an account yet. One address per line; each gets an invitation into this group when you save.</span>
+                <label for="groupInvites" class="block text-sm font-medium text-primaryText mb-1">Invite by email</label>
+                <span class="block text-xs text-secondaryText mb-2">For people without an account yet. One address per line; each gets an invitation into this group when you save.</span>
                 <textarea id="groupInvites" rows="2" placeholder="new.person@example.com" class="${FIELD} text-sm"></textarea>
                 ${invited}
             </div>
 
             <fieldset class="min-w-0">
-                <legend class="text-sm font-medium text-white mb-1">Shared mailboxes</legend>
-                <span class="block text-xs text-gray-400 mb-2">Members read this mail and reply from these addresses.</span>
+                <legend class="text-sm font-medium text-primaryText mb-1">Shared mailboxes</legend>
+                <span class="block text-xs text-secondaryText mb-2">Members read this mail and reply from these addresses.</span>
                 <div id="mailboxChips" class="flex flex-wrap gap-2">${mailboxChips(role ? role.mailboxes : [])}</div>
                 <div class="flex items-stretch gap-2 mt-3">
-                    <div class="flex-1 min-w-0 flex items-center bg-[#06090F] border border-dark-border rounded-lg focus-within:border-brand-blue">
+                    <div class="flex-1 min-w-0 flex items-center bg-surface border border-dark-border rounded-lg focus-within:border-brand-blue">
                         <input type="text" id="newMailboxName" placeholder="new mailbox" autocomplete="off" aria-label="New mailbox name"
-                            class="flex-1 min-w-0 bg-transparent px-3 py-2 text-sm text-white focus:outline-none">
+                            class="flex-1 min-w-0 bg-transparent px-3 py-2 text-sm text-primaryText focus:outline-none">
                         <span class="pr-3 text-sm text-gray-500 shrink-0">@${escapeHtml(mailboxDomain())}</span>
                     </div>
-                    <button type="button" id="addMailboxBtn" class="px-3 py-2 text-sm rounded-lg border border-dark-border text-gray-300 hover:text-white hover:bg-white/5 shrink-0">Create</button>
+                    <button type="button" id="addMailboxBtn" class="px-3 py-2 text-sm rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5 shrink-0">Create</button>
                 </div>
             </fieldset>
 
             <fieldset class="min-w-0">
-                <legend class="text-sm font-medium text-white mb-2">Capabilities</legend>
+                <legend class="text-sm font-medium text-primaryText mb-2">Capabilities</legend>
                 ${capabilityCheckboxes(role ? role.capabilities : [])}
             </fieldset>
 
@@ -737,17 +737,17 @@ function personEditorHtml(person, viewer) {
         person.phone ? `<a href="https://wa.me/${escapeHtml(person.phone.replace('+', ''))}" target="_blank" rel="noopener"
             class="text-emerald-400 hover:text-emerald-300"><i class="fab fa-whatsapp mr-1"></i>${escapeHtml(person.phone)}</a>` : '',
         person.github_username ? `<a href="https://github.com/${escapeHtml(person.github_username)}" target="_blank" rel="noopener"
-            class="text-gray-400 hover:text-white"><i class="fab fa-github mr-1"></i>${escapeHtml(person.github_username)}</a>` : '',
+            class="text-secondaryText hover:text-primaryText"><i class="fab fa-github mr-1"></i>${escapeHtml(person.github_username)}</a>` : '',
     ].filter(Boolean).join('<span class="mx-2 text-gray-700">/</span>');
     const joined = person.date_joined ? new Date(person.date_joined).toLocaleDateString() : '';
     const lastSeen = person.last_login ? `Signed in ${timeAgo(person.last_login)}` : 'Has never signed in';
 
     return `
     <div class="flex items-start gap-3 mb-5">
-        <span class="shrink-0 w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center font-semibold text-gray-300 font-heading" aria-hidden="true">${escapeHtml(initialsOf(person))}</span>
+        <span class="shrink-0 w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center font-semibold text-secondaryText font-heading" aria-hidden="true">${escapeHtml(initialsOf(person))}</span>
         <div class="min-w-0">
-            <div class="text-white font-medium">${escapeHtml(personName(person))}</div>
-            <div class="text-xs text-gray-400 truncate">${escapeHtml(person.email || person.username)}</div>
+            <div class="text-primaryText font-medium">${escapeHtml(personName(person))}</div>
+            <div class="text-xs text-secondaryText truncate">${escapeHtml(person.email || person.username)}</div>
             ${person.primary_role ? `<div class="text-xs text-gray-500 mt-0.5">${escapeHtml(person.primary_role)}</div>` : ''}
             ${(person.scopes || []).length ? `<div class="text-xs text-gray-500 mt-0.5">Works in ${escapeHtml(person.scopes.join(', '))}</div>` : ''}
             <div class="text-xs text-gray-500 mt-0.5">${escapeHtml(lastSeen)}${joined ? `, joined ${escapeHtml(joined)}` : ''}</div>
@@ -762,29 +762,29 @@ function personEditorHtml(person, viewer) {
         <i class="fas fa-crown mr-1.5"></i>This person is an owner. They hold every capability whatever groups are ticked below.</div>` : ''}
 
     <fieldset class="mb-5">
-        <legend class="text-sm font-medium text-white mb-2">Groups</legend>
+        <legend class="text-sm font-medium text-primaryText mb-2">Groups</legend>
         <div class="space-y-2">${roleCards(person.roles, !!locked)}</div>
     </fieldset>
 
     <div class="mb-5 rounded-lg border border-dark-border p-3">
-        <div class="text-sm font-medium text-white mb-2">What they can do</div>
+        <div class="text-sm font-medium text-primaryText mb-2">What they can do</div>
         <div id="staffAccessPreview"></div>
     </div>
 
     <div class="mb-5 rounded-lg border border-dark-border p-3">
         <label class="flex items-start gap-3 ${locked ? 'opacity-60' : 'cursor-pointer'}">
             <input type="checkbox" id="personActive" ${person.is_active ? 'checked' : ''} ${locked ? 'disabled' : ''}
-                class="mt-1 rounded bg-[#06090F] border-dark-border">
+                class="mt-1 rounded bg-surface border-dark-border">
             <span>
-                <span class="block text-sm text-white font-medium">Account active</span>
-                <span class="block text-xs text-gray-400">Turn this off to stop them signing in. Their groups are kept, so turning it back on restores their access.</span>
+                <span class="block text-sm text-primaryText font-medium">Account active</span>
+                <span class="block text-xs text-secondaryText">Turn this off to stop them signing in. Their groups are kept, so turning it back on restores their access.</span>
             </span>
         </label>
     </div>
 
     <div class="sticky bottom-0 -mx-5 sm:-mx-6 -mb-5 px-5 sm:px-6 py-4 bg-dark-card border-t border-dark-border">
         ${locked
-            ? `<button type="button" id="closePersonBtn" class="w-full px-5 py-3 rounded-lg border border-dark-border text-gray-300 hover:text-white hover:bg-white/5">Close</button>`
+            ? `<button type="button" id="closePersonBtn" class="w-full px-5 py-3 rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5">Close</button>`
             : `<button type="button" id="savePersonBtn" disabled class="${PRIMARY_BUTTON}">Save changes</button>`}
     </div>`;
 }
@@ -846,10 +846,10 @@ function openSignupInvite(person) {
     const joined = person.date_joined ? new Date(person.date_joined).toLocaleDateString() : '';
     openStaffModal(personName(person), `
     <div class="flex items-start gap-3 mb-5">
-        <span class="shrink-0 w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center font-semibold text-gray-300 font-heading" aria-hidden="true">${escapeHtml(initialsOf(person))}</span>
+        <span class="shrink-0 w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center font-semibold text-secondaryText font-heading" aria-hidden="true">${escapeHtml(initialsOf(person))}</span>
         <div class="min-w-0">
-            <div class="text-white font-medium">${escapeHtml(personName(person))}</div>
-            <div class="text-xs text-gray-400 truncate">${escapeHtml(email)}</div>
+            <div class="text-primaryText font-medium">${escapeHtml(personName(person))}</div>
+            <div class="text-xs text-secondaryText truncate">${escapeHtml(email)}</div>
             ${joined ? `<div class="text-xs text-gray-500 mt-0.5">Signed up ${escapeHtml(joined)}</div>` : ''}
         </div>
     </div>
@@ -858,7 +858,7 @@ function openSignupInvite(person) {
         Send an invitation to its address. When they accept it from that inbox, this account becomes an active staff account
         with the roles below, and they choose a new password.</div>
     <fieldset class="mb-5">
-        <legend class="text-sm font-medium text-white mb-2">Roles</legend>
+        <legend class="text-sm font-medium text-primaryText mb-2">Roles</legend>
         <div class="space-y-2">${roleCards([])}</div>
     </fieldset>
     <div class="sticky bottom-0 -mx-5 sm:-mx-6 -mb-5 px-5 sm:px-6 py-4 bg-dark-card border-t border-dark-border">
@@ -887,9 +887,9 @@ function showStaffTab(name) {
     const section = document.getElementById('staff');
     section.querySelectorAll('.staff-tab').forEach(tab => {
         const on = tab.dataset.tab === name;
-        tab.classList.toggle('text-white', on);
+        tab.classList.toggle('text-primaryText', on);
         tab.classList.toggle('border-brand-blue', on);
-        tab.classList.toggle('text-gray-400', !on);
+        tab.classList.toggle('text-secondaryText', !on);
         tab.classList.toggle('border-transparent', !on);
     });
     const paneId = { people: 'staffPeople', roles: 'staffRoles', activity: 'staffActivity' }[name];
@@ -919,13 +919,13 @@ document.addEventListener('DOMContentLoaded', () => {
         openStaffModal('Invite person', `
             <div class="space-y-5">
                 <div>
-                    <label for="inviteEmail" class="block text-sm font-medium text-white mb-2">Email address</label>
+                    <label for="inviteEmail" class="block text-sm font-medium text-primaryText mb-2">Email address</label>
                     <input type="email" id="inviteEmail" required
-                        class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue">
+                        class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue">
                 </div>
                 <fieldset>
-                    <legend class="text-sm font-medium text-white mb-1">Groups</legend>
-                    <p class="text-xs text-gray-400 mb-2">They get these the moment they accept. You can change them later.</p>
+                    <legend class="text-sm font-medium text-primaryText mb-1">Groups</legend>
+                    <p class="text-xs text-secondaryText mb-2">They get these the moment they accept. You can change them later.</p>
                     <div class="space-y-2">${roleCards([])}</div>
                 </fieldset>
                 <button type="button" id="sendInviteBtn" class="${PRIMARY_BUTTON}">
@@ -954,13 +954,13 @@ document.addEventListener('DOMContentLoaded', () => {
         openStaffModal('New shared mailbox', `
             <div class="space-y-4">
                 <div>
-                    <label for="mailboxName" class="block text-sm font-medium text-white mb-2">Address</label>
-                    <div class="flex items-center bg-[#06090F] border border-dark-border rounded-lg focus-within:border-brand-blue">
+                    <label for="mailboxName" class="block text-sm font-medium text-primaryText mb-2">Address</label>
+                    <div class="flex items-center bg-surface border border-dark-border rounded-lg focus-within:border-brand-blue">
                         <input type="text" id="mailboxName" placeholder="events" autocomplete="off"
-                            class="flex-1 min-w-0 bg-transparent px-4 py-3 text-white focus:outline-none">
+                            class="flex-1 min-w-0 bg-transparent px-4 py-3 text-primaryText focus:outline-none">
                         <span class="pr-4 text-gray-500 shrink-0">@${escapeHtml(mailboxDomain())}</span>
                     </div>
-                    <span class="block text-xs text-gray-400 mt-2">Nobody reads it until you add it to a group, apart from people who read every shared mailbox.</span>
+                    <span class="block text-xs text-secondaryText mt-2">Nobody reads it until you add it to a group, apart from people who read every shared mailbox.</span>
                 </div>
                 <button type="button" id="saveMailboxBtn" class="${PRIMARY_BUTTON}">Create mailbox</button>
             </div>`);

@@ -14,32 +14,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        background: 'var(--bg-primary)',
-                        surface: 'var(--bg-card)',
-                        primaryText: 'var(--text-primary)',
-                        secondaryText: 'var(--text-secondary)',
-                        brandBlue: 'var(--brand-blue)',
-                        brandWarm: 'var(--brand-warm)',
-                        borderLight: 'var(--border-color)'
-                    }
-                }
-            }
-        }
-    </script>
 
     <!-- UI/UX CSS -->
-    <link rel="stylesheet" href="{% static 'brand/css/redesign.css' %}?v=2.2.9" />
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}" />
 </head>
 <body class="bg-background text-secondaryText font-sans antialiased selection:bg-brandBlue selection:text-white pt-24">
 
@@ -48,16 +25,15 @@
 
     <!-- HERO SECTION -->
     <section class="py-16 sm:py-24 bg-background text-center relative overflow-hidden">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-50 via-background to-background opacity-80"></div>
         <div class="max-w-7xl mx-auto relative z-10 px-6 max-w-4xl space-y-6">
             <h1 class="text-4xl md:text-6xl font-bold text-primaryText tracking-tight">
-                Build Technology for <span class="text-gradient">Humans.</span>
+                Build Technology for <span class="text-brandBlue">Humans.</span>
             </h1>
             <p class="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed text-secondaryText">
                 We're looking for passionate engineers, empathetic designers, and creative problem-solvers to join us in building digital infrastructure that actually leaves a positive impact.
             </p>
             <div class="pt-8 flex justify-center gap-4">
-                <a href="#open-roles" class="btn-premium btn-premium-primary px-6 py-3 rounded-xl font-bold inline-flex items-center gap-2">
+                <a href="#open-roles" class="btn-primary px-6 py-3 rounded-xl font-bold inline-flex items-center gap-2">
                     View Open Roles <i class="fas fa-arrow-down"></i>
                 </a>
             </div>
@@ -73,21 +49,21 @@
             </div>
             
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="clean-card space-y-4 text-center">
+                <div class="flat-card space-y-4 text-center">
                     <div class="w-14 h-14 rounded-full bg-blue-50 text-brandBlue flex items-center justify-center mx-auto text-xl">
                         <i class="fas fa-brain"></i>
                     </div>
                     <h3 class="text-lg font-bold text-primaryText">Continuous Learning</h3>
                     <p class="text-sm">We give you the freedom to explore emerging technologies, from AI to spatial computing, on real-world projects.</p>
                 </div>
-                <div class="clean-card space-y-4 text-center">
+                <div class="flat-card space-y-4 text-center">
                     <div class="w-14 h-14 rounded-full bg-orange-50 text-brandWarm flex items-center justify-center mx-auto text-xl">
                         <i class="fas fa-users"></i>
                     </div>
                     <h3 class="text-lg font-bold text-primaryText">Human-Centric Culture</h3>
                     <p class="text-sm">We value empathy as much as engineering talent. We build inclusive, collaborative teams that respect work-life boundaries.</p>
                 </div>
-                <div class="clean-card space-y-4 text-center">
+                <div class="flat-card space-y-4 text-center">
                     <div class="w-14 h-14 rounded-full bg-green-50 text-green-500 flex items-center justify-center mx-auto text-xl">
                         <i class="fas fa-globe"></i>
                     </div>
@@ -107,7 +83,7 @@
             </div>
 
 {% for career in career_list %}
-<div class="clean-card flex flex-col md:flex-row md:items-center justify-between gap-6 p-6">
+<div class="flat-card flex flex-col md:flex-row md:items-center justify-between gap-6 p-6">
     <div class="space-y-2">
         <h3 class="text-xl font-bold text-primaryText">{{ career.title }}</h3>
         <div class="flex flex-wrap gap-3 text-sm">
@@ -119,19 +95,19 @@
         <a href="{{ career.document.url }}" class="text-brandBlue hover:underline" target="_blank">Download Job Document</a>
         {% endif %}
     </div>
-    <a href="mailto:{{ career.email }}?subject={{ career.application_subject|urlencode }}" class="btn-premium btn-premium-secondary px-5 py-2 rounded-lg font-bold inline-flex items-center justify-center whitespace-nowrap">
+    <a href="mailto:{{ career.email }}?subject={{ career.application_subject|urlencode }}" class="btn-secondary px-5 py-2 rounded-lg font-bold inline-flex items-center justify-center whitespace-nowrap">
         Apply Now
     </a>
 </div>
 {% empty %}
-<div class="clean-card p-8 text-center space-y-2">
+<div class="flat-card p-8 text-center space-y-2">
     <h3 class="text-lg font-bold text-primaryText">No open roles right now</h3>
     <p class="text-sm text-secondaryText">We are not hiring for a specific position at the moment. You are still welcome to send us your CV.</p>
 </div>
 {% endfor %}
 
             
-            <div class="mt-8 text-center text-sm p-6 bg-blue-50/50 rounded-2xl border border-blue-100">
+            <div class="mt-8 text-center text-sm p-6 bg-blue-50/50 rounded-lg border border-blue-100">
                 <p>Not seeing a perfect match? Send your resume to <a href="mailto:{{ careers_email }}" class="text-brandBlue font-semibold hover:underline">{{ careers_email }}</a> and tell us how you can help.</p>
             </div>
         </div>

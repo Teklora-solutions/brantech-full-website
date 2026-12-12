@@ -6,11 +6,11 @@
 <div class="max-w-6xl mx-auto px-5 py-8 lg:px-10">
   <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-8">
     <div>
-      <div class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-green mb-2">Content management</div>
-      <h1 class="text-3xl font-bold text-white">Site content</h1>
-      <p class="text-gray-400 mt-2 max-w-2xl">Update the shared header and footer, plus the copy, images, cards, technology lists, statistics, and journey steps on the existing landing page.</p>
+      <div class="eyebrow mb-2">Content management</div>
+      <h1 class="text-3xl font-bold text-primaryText">Site content</h1>
+      <p class="text-secondaryText mt-2 max-w-2xl">Update the shared header and footer, plus the copy, images, cards, technology lists, statistics, and journey steps on the existing landing page.</p>
     </div>
-    <a href="/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">
+    <a href="/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-primaryText hover:bg-white/10">
       <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Preview website
     </a>
   </div>
@@ -21,15 +21,15 @@
         <i class="fas fa-handshake"></i>
       </div>
       <div>
-        <h3 class="text-sm font-bold text-white">Partnership Tracks &amp; Partner Organisations</h3>
-        <p class="text-xs text-gray-400">Manage open/closed partnership categories, criteria, and partner showcase on <a href="/partnerships/" target="_blank" class="text-sky-400 hover:underline">/partnerships/</a>.</p>
+        <h3 class="text-sm font-bold text-primaryText">Partnership Tracks &amp; Partner Organisations</h3>
+        <p class="text-xs text-secondaryText">Manage open/closed partnership categories, criteria, and partner showcase on <a href="/partnerships/" target="_blank" class="text-sky-400 hover:underline">/partnerships/</a>.</p>
       </div>
     </div>
     <div class="flex gap-2 shrink-0">
-      <a href="{% url 'admin-partnerships' %}?tab=tracks" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors">
+      <a href="{% url 'admin-partnerships' %}?tab=tracks" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-primaryText inline-flex items-center gap-1.5 transition-colors">
         <i class="fas fa-list-check text-[10px]"></i> Partnership Tracks
       </a>
-      <a href="{% url 'admin-partnerships' %}?tab=partners" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors">
+      <a href="{% url 'admin-partnerships' %}?tab=partners" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-primaryText inline-flex items-center gap-1.5 transition-colors">
         <i class="fas fa-building text-[10px]"></i> Partners
       </a>
     </div>
@@ -52,14 +52,14 @@
   <form method="post" class="space-y-6">
     {% csrf_token %}
     {% for group_title, fields in form.groups %}
-    <section class="rounded-2xl border border-dark-border bg-dark-card p-5 sm:p-7">
+    <section class="rounded-lg border border-dark-border bg-dark-card p-5 sm:p-7">
       <div class="mb-6 flex items-center gap-3 border-b border-white/5 pb-4">
         <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue">
           {% if "Header" in group_title %}<i class="fas fa-bars-staggered" aria-hidden="true"></i>
           {% elif "Footer" in group_title %}<i class="fas fa-shoe-prints" aria-hidden="true"></i>
           {% else %}<i class="fas fa-layer-group" aria-hidden="true"></i>{% endif %}
         </span>
-        <h2 class="text-lg font-bold text-white">{{ group_title }}</h2>
+        <h2 class="text-lg font-bold text-primaryText">{{ group_title }}</h2>
       </div>
 
       <div class="grid gap-5 md:grid-cols-2">
@@ -75,9 +75,9 @@
     </section>
     {% endfor %}
 
-    <div class="sticky bottom-0 -mx-5 flex flex-col-reverse gap-3 border-t border-white/10 bg-[#06090F]/95 px-5 py-4 backdrop-blur sm:mx-0 sm:flex-row sm:justify-end sm:rounded-xl sm:border sm:px-6">
-      <a href="/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-white/10 px-5 py-3 text-sm font-semibold text-gray-300 hover:bg-white/5">Cancel</a>
-      <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-blue px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 hover:bg-blue-500">
+    <div class="sticky bottom-0 -mx-5 flex flex-col-reverse gap-3 border-t border-white/10 bg-surface/95 px-5 py-4 sm:mx-0 sm:flex-row sm:justify-end sm:rounded-xl sm:border sm:px-6">
+      <a href="/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-white/10 px-5 py-3 text-sm font-semibold text-secondaryText hover:bg-white/5">Cancel</a>
+      <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-blue px-6 py-3 text-sm font-bold text-white shadow-sm shadow-brand-blue/20 hover:bg-blue-500">
         <i class="fas fa-floppy-disk" aria-hidden="true"></i> Save and publish
       </button>
     </div>

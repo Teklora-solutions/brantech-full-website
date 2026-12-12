@@ -12,28 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            background: 'var(--bg-primary)',
-            surface: 'var(--bg-card)',
-            primaryText: 'var(--text-primary)',
-            secondaryText: 'var(--text-secondary)',
-            brandBlue: 'var(--brand-blue)',
-            brandWarm: 'var(--brand-warm)',
-            borderLight: 'var(--border-color)'
-          }
-        }
-      }
-    }
-  </script>
   
-  <link rel="stylesheet" href="{% static 'brand/css/redesign.css' %}?v=2.2.9">
+  <link rel="stylesheet" href="{% static 'brand/css/app.css' %}">
   
   <style>
     /* Clean Markdown Styling */
@@ -77,7 +57,7 @@
       </h1>
       
       {% if post.image %}
-        <div class="w-full aspect-[21/9] rounded-2xl overflow-hidden shadow-lg bg-surface/50 border border-borderLight">
+        <div class="w-full aspect-[21/9] rounded-lg overflow-hidden shadow-sm bg-surface/50 border border-borderLight">
           <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-full object-cover">
         </div>
       {% endif %}
@@ -114,7 +94,7 @@
       
       <div class="space-y-6">
         {% for comment in comments %}
-          <div class="clean-card p-6 flex gap-4">
+          <div class="flat-card p-6 flex gap-4">
             <div class="w-10 h-10 rounded-full bg-brandBlue/10 border border-brandBlue/20 text-brandBlue flex items-center justify-center font-bold shrink-0">
               {{ comment.user_name|make_list|first|upper }}
             </div>
@@ -134,7 +114,7 @@
       </div>
 
       <!-- Add Comment Form -->
-      <div class="mt-8 clean-card p-6 sm:p-8">
+      <div class="mt-8 flat-card p-6 sm:p-8">
         <h4 class="font-bold text-primaryText mb-4 text-lg">Leave a Comment</h4>
         <form id="commentForm" class="space-y-4" data-post-id="{{ post.id }}">
           <div class="grid md:grid-cols-2 gap-4">

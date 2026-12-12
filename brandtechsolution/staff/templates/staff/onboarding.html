@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -7,42 +8,31 @@
     <!-- Favicon -->
     <link rel="icon" href="/static/brand/images/logo.png" type="image/png">
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
         }
-        .font-heading {
-            font-family: 'Space Grotesk', sans-serif;
-        }
         .pill-checkbox:checked + label {
-            background-color: rgba(56, 189, 248, 0.15);
-            border-color: #38bdf8;
-            color: #38bdf8;
+            background-color: color-mix(in srgb, var(--brand-blue) 15%, transparent);
+            border-color: var(--brand-blue);
+            color: var(--brand-blue);
         }
     </style>
 </head>
-<body class="bg-[#06090F] text-white min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8">
-    <div class="w-full max-w-2xl bg-[#0D121D] border border-white/10 rounded-2xl shadow-2xl p-6 sm:p-8 relative overflow-hidden">
-        <!-- Ambient Glow -->
-        <div class="absolute -top-24 -right-24 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
+<body class="bg-surface text-primaryText min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8">
+    <div class="w-full max-w-2xl bg-surface border border-white/10 rounded-lg shadow-sm p-6 sm:p-8 relative overflow-hidden">
         <header class="mb-8">
             <div class="flex items-center gap-3 mb-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-lg">
-                    <i class="fas fa-user-astronaut"></i>
-                </div>
                 <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Teklora Platform</span>
-                    <h1 class="text-2xl sm:text-3xl font-bold text-white font-heading">Welcome to the Team!</h1>
+                    <span class="eyebrow">Teklora Platform</span>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-primaryText font-heading">Welcome to the Team!</h1>
                 </div>
             </div>
-            <p class="text-gray-400 text-sm">
+            <p class="text-secondaryText text-sm">
                 Tell us where you work in the business and how to reach you on WhatsApp, so the team knows who to ask and can assign you the right tasks.
             </p>
         </header>
@@ -61,8 +51,7 @@
             <!-- Section 1: WhatsApp Contact -->
             <div class="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
                 <div class="flex items-center justify-between">
-                    <label for="phone" class="text-sm font-semibold text-white flex items-center gap-2">
-                        <i class="fab fa-whatsapp text-emerald-400 text-base"></i>
+                    <label for="phone" class="text-sm font-semibold text-primaryText flex items-center gap-2">
                         <span>WhatsApp Number <span class="text-red-400">*</span></span>
                     </label>
                     <span class="text-xs text-gray-500">Required</span>
@@ -70,10 +59,9 @@
                 <div class="relative">
                     <input id="phone" type="tel" name="phone" required placeholder="0712 345 678 or +254 712 345 678"
                         value="{{ phone_value }}" autocomplete="tel"
-                        class="w-full bg-[#06090F] border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 text-sm">
+                        class="w-full bg-surface border border-white/10 rounded-lg px-4 py-3 text-primaryText placeholder-gray-600 focus:outline-none focus:border-blue-500 text-sm">
                 </div>
                 <p class="text-xs text-gray-500 flex items-center gap-1.5">
-                    <i class="fas fa-info-circle text-gray-400"></i>
                     Kenyan numbers (07... / 01...) are automatically normalized to E.164 (+254...).
                 </p>
             </div>
@@ -81,8 +69,7 @@
             <!-- Section 2: Scope -->
             <div class="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
                 <div class="flex items-center justify-between">
-                    <span id="scopes_label" class="text-sm font-semibold text-white flex items-center gap-2">
-                        <i class="fas fa-sitemap text-emerald-400"></i>
+                    <span id="scopes_label" class="text-sm font-semibold text-primaryText flex items-center gap-2">
                         <span>Where do you work in the business? <span class="text-red-400">*</span></span>
                     </span>
                     <span class="text-xs text-gray-500">Pick at least one</span>
@@ -94,7 +81,7 @@
                             class="hidden pill-checkbox"
                             {% if scope in user_scopes %}checked{% endif %}>
                         <label for="scope_{{ forloop.counter }}"
-                            class="cursor-pointer inline-flex items-center px-3.5 py-1.5 rounded-lg border border-white/10 bg-[#06090F] text-xs font-medium text-gray-300 hover:text-white hover:border-white/20 transition-all select-none">
+                            class="cursor-pointer inline-flex items-center px-3.5 py-1.5 rounded-lg border border-white/10 bg-surface text-xs font-medium text-secondaryText hover:text-primaryText hover:border-white/20 transition-all select-none">
                             {{ scope }}
                         </label>
                     </div>
@@ -103,18 +90,17 @@
                 <div class="pt-2">
                     <label for="custom_scopes" class="block text-xs text-gray-500 mb-1.5">Somewhere else? (comma separated):</label>
                     <input id="custom_scopes" name="custom_scopes" type="text" placeholder="e.g. Legal, Training"
-                        class="w-full bg-[#06090F] border border-white/10 rounded-lg px-3.5 py-2 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-blue-500">
+                        class="w-full bg-surface border border-white/10 rounded-lg px-3.5 py-2 text-xs text-primaryText placeholder-gray-600 focus:outline-none focus:border-blue-500">
                 </div>
             </div>
 
             <!-- Section 3: Primary Role -->
             <div class="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
-                <label for="primary_role" class="text-sm font-semibold text-white flex items-center gap-2">
-                    <i class="fas fa-id-badge text-blue-400"></i>
+                <label for="primary_role" class="text-sm font-semibold text-primaryText flex items-center gap-2">
                     <span>Primary Role</span>
                 </label>
                 <select id="primary_role" name="primary_role"
-                    class="w-full bg-[#06090F] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 text-sm">
+                    class="w-full bg-surface border border-white/10 rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-blue-500 text-sm">
                     <option value="">Select your main focus...</option>
                     {% if primary_role_value and primary_role_value not in role_choices %}
                     <option value="{{ primary_role_value }}" selected>{{ primary_role_value }}</option>
@@ -128,18 +114,17 @@
             <!-- Sections 4-5: technical skills, open for engineers -->
             <details id="techSkills" class="group"
                 {% if user_languages or user_frameworks or "Engineering" in user_scopes or "Product & Design" in user_scopes %}open{% endif %}>
-                <summary class="cursor-pointer select-none list-none flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-sm font-semibold text-white">
-                    <span><i class="fas fa-code text-amber-400 mr-2"></i>Technical skills <span class="font-normal text-gray-500">(optional, mainly for engineering and design)</span></span>
+                <summary class="cursor-pointer select-none list-none flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-sm font-semibold text-primaryText">
+                    <span>Technical skills <span class="font-normal text-gray-500">(optional, mainly for engineering and design)</span></span>
                     <i class="fas fa-chevron-down text-xs text-gray-500 transition-transform group-open:rotate-180"></i>
                 </summary>
                 <div class="space-y-6 mt-6">
             <!-- Coding Languages -->
             <div class="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
-                <label class="text-sm font-semibold text-white flex items-center gap-2">
-                    <i class="fas fa-code text-amber-400"></i>
+                <label class="text-sm font-semibold text-primaryText flex items-center gap-2">
                     <span>Programming & Scripting Languages</span>
                 </label>
-                <p class="text-xs text-gray-400">Select all the languages you write code in:</p>
+                <p class="text-xs text-secondaryText">Select all the languages you write code in:</p>
                 
                 <div class="flex flex-wrap gap-2 pt-1">
                     {% for lang in common_languages %}
@@ -148,7 +133,7 @@
                             class="hidden pill-checkbox"
                             {% if lang in user_languages %}checked{% endif %}>
                         <label for="lang_{{ forloop.counter }}"
-                            class="cursor-pointer inline-flex items-center px-3.5 py-1.5 rounded-lg border border-white/10 bg-[#06090F] text-xs font-medium text-gray-300 hover:text-white hover:border-white/20 transition-all select-none">
+                            class="cursor-pointer inline-flex items-center px-3.5 py-1.5 rounded-lg border border-white/10 bg-surface text-xs font-medium text-secondaryText hover:text-primaryText hover:border-white/20 transition-all select-none">
                             {{ lang }}
                         </label>
                     </div>
@@ -158,17 +143,16 @@
                 <div class="pt-2">
                     <label for="custom_languages" class="block text-xs text-gray-500 mb-1.5">Other languages (comma separated):</label>
                     <input id="custom_languages" name="custom_languages" type="text" placeholder="e.g. Solidity, Zig, Elixir"
-                        class="w-full bg-[#06090F] border border-white/10 rounded-lg px-3.5 py-2 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-blue-500">
+                        class="w-full bg-surface border border-white/10 rounded-lg px-3.5 py-2 text-xs text-primaryText placeholder-gray-600 focus:outline-none focus:border-blue-500">
                 </div>
             </div>
 
             <!-- Frameworks & Tech Stack -->
             <div class="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
-                <label class="text-sm font-semibold text-white flex items-center gap-2">
-                    <i class="fas fa-cubes text-purple-400"></i>
+                <label class="text-sm font-semibold text-primaryText flex items-center gap-2">
                     <span>Frameworks, Libraries & Tools</span>
                 </label>
-                <p class="text-xs text-gray-400">Select technologies in your toolbelt:</p>
+                <p class="text-xs text-secondaryText">Select technologies in your toolbelt:</p>
                 
                 <div class="flex flex-wrap gap-2 pt-1">
                     {% for fw in common_frameworks %}
@@ -177,7 +161,7 @@
                             class="hidden pill-checkbox"
                             {% if fw in user_frameworks %}checked{% endif %}>
                         <label for="fw_{{ forloop.counter }}"
-                            class="cursor-pointer inline-flex items-center px-3.5 py-1.5 rounded-lg border border-white/10 bg-[#06090F] text-xs font-medium text-gray-300 hover:text-white hover:border-white/20 transition-all select-none">
+                            class="cursor-pointer inline-flex items-center px-3.5 py-1.5 rounded-lg border border-white/10 bg-surface text-xs font-medium text-secondaryText hover:text-primaryText hover:border-white/20 transition-all select-none">
                             {{ fw }}
                         </label>
                     </div>
@@ -187,19 +171,18 @@
                 <div class="pt-2">
                     <label for="custom_frameworks" class="block text-xs text-gray-500 mb-1.5">Other frameworks (comma separated):</label>
                     <input id="custom_frameworks" name="custom_frameworks" type="text" placeholder="e.g. Vue.js, GraphQL, Kubernetes, Celery"
-                        class="w-full bg-[#06090F] border border-white/10 rounded-lg px-3.5 py-2 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-blue-500">
+                        class="w-full bg-surface border border-white/10 rounded-lg px-3.5 py-2 text-xs text-primaryText placeholder-gray-600 focus:outline-none focus:border-blue-500">
                 </div>
             </div>
 
                 <!-- GitHub Handle -->
                 <div class="bg-white/5 border border-white/10 rounded-xl p-5 space-y-2">
-                    <label for="github_username" class="text-sm font-semibold text-white flex items-center gap-2">
-                        <i class="fab fa-github text-gray-300"></i>
+                    <label for="github_username" class="text-sm font-semibold text-primaryText flex items-center gap-2">
                         <span>GitHub Username</span>
                     </label>
                     <input id="github_username" type="text" name="github_username" placeholder="octocat"
                         value="{{ github_value }}" autocomplete="off"
-                        class="w-full bg-[#06090F] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-blue-500">
+                        class="w-full bg-surface border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-primaryText placeholder-gray-600 focus:outline-none focus:border-blue-500">
                 </div>
                 </div>
             </details>
@@ -207,18 +190,17 @@
             <!-- Bio: everyone -->
             <div class="grid grid-cols-1 gap-4">
                 <div class="bg-white/5 border border-white/10 rounded-xl p-5 space-y-2">
-                    <label for="bio" class="text-sm font-semibold text-white flex items-center gap-2">
-                        <i class="fas fa-signature text-gray-300"></i>
+                    <label for="bio" class="text-sm font-semibold text-primaryText flex items-center gap-2">
                         <span>Brief Bio / Summary</span>
                     </label>
                     <input id="bio" type="text" name="bio" placeholder="e.g. Runs our social channels and partner outreach"
                         value="{{ bio_value }}" maxlength="200"
-                        class="w-full bg-[#06090F] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-blue-500">
+                        class="w-full bg-surface border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-primaryText placeholder-gray-600 focus:outline-none focus:border-blue-500">
                 </div>
             </div>
 
             <button type="submit"
-                class="w-full bg-blue-600 hover:bg-blue-500 font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-blue-600/25 transition-all text-sm flex items-center justify-center gap-2">
+                class="btn-primary w-full gap-2 text-sm">
                 <span>Complete Onboarding & Enter Panel</span>
                 <i class="fas fa-arrow-right text-xs"></i>
             </button>

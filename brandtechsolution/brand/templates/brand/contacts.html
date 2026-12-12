@@ -18,31 +18,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        background: 'var(--bg-primary)',
-                        surface: 'var(--bg-card)',
-                        primaryText: 'var(--text-primary)',
-                        secondaryText: 'var(--text-secondary)',
-                        brandBlue: 'var(--brand-blue)',
-                        brandWarm: 'var(--brand-warm)',
-                        borderLight: 'var(--border-color)'
-                    }
-                }
-            }
-        }
-    </script>
     
-    <link rel="stylesheet" href="{% static 'brand/css/redesign.css' %}?v=2.3.0" />
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}" />
     <link rel="stylesheet" href="{% static 'brand/css/chat-assistant.css' %}" />
     <link rel="stylesheet" href="{% static 'brand/css/toast.css' %}" />
     <script src="{% static 'brand/js/toast.js' %}"></script>
@@ -59,47 +36,22 @@
         }
 
         .contact-hero-accent {
-            color: #00FF94 !important;
+            color: var(--brand-blue) !important;
         }
 
-        .ambient-glow-1 {
-            position: absolute;
-            top: 5%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 600px;
-            height: 350px;
-            background: radial-gradient(circle, rgba(0, 122, 255, 0.15) 0%, rgba(0, 255, 148, 0.08) 50%, transparent 75%);
-            filter: blur(80px);
-            pointer-events: none;
-            z-index: 0;
-        }
 
-        .ambient-glow-2 {
-            position: absolute;
-            bottom: 10%;
-            right: 0%;
-            width: 100%;
-            max-width: 450px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(0, 255, 148, 0.1) 0%, rgba(0, 122, 255, 0.04) 60%, transparent 80%);
-            filter: blur(90px);
-            pointer-events: none;
-            z-index: 0;
-        }
 
         .input-group-focus:focus-within {
-            border-color: #007AFF !important;
-            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+            border-color: var(--brand-blue) !important;
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-blue) 25%, transparent);
         }
 
         .topic-pill {
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .topic-pill.active {
-            background-color: rgba(0, 122, 255, 0.2) !important;
-            border-color: #007AFF !important;
+            background-color: color-mix(in srgb, var(--brand-blue) 15%, transparent) !important;
+            border-color: var(--brand-blue) !important;
             color: var(--text-primary) !important;
         }
 
@@ -116,16 +68,13 @@
     {% include 'brand/header.html' %}
 
     <!-- Background Ambient Glow Effects -->
-    <div class="ambient-glow-1"></div>
-    <div class="ambient-glow-2"></div>
 
     <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-40 pb-16 space-y-12 sm:space-y-16 flex-grow w-full">
         
         <!-- Hero Section -->
         <section class="text-center space-y-4 sm:space-y-6 max-w-3xl mx-auto px-2">
-            <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-surface border border-borderLight backdrop-blur-md">
-                <span class="w-2 h-2 rounded-full bg-[#00FF94] animate-pulse"></span>
-                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#00FF94]">Direct Communication Channels</span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-surface border border-borderLight">
+                <span class="eyebrow text-[11px] sm:text-xs">Direct Communication Channels</span>
             </div>
             
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight contact-hero-title">
@@ -145,14 +94,14 @@
             <div class="lg:col-span-5 space-y-4 sm:space-y-6">
                 
                 <!-- Direct Channels Card -->
-                <div class="clean-card p-5 sm:p-8 rounded-3xl space-y-4 border border-borderLight shadow-xl">
+                <div class="flat-card p-5 sm:p-8 rounded-xl space-y-4 border border-borderLight shadow-sm">
                     <h3 class="text-base sm:text-lg font-bold text-primaryText flex items-center gap-2" style="font-family: var(--font-heading);">
                         <i class="fas fa-headset text-[#00FF94] text-sm"></i>
                         Direct Enterprise Lines
                     </h3>
 
                     <!-- Phone channel -->
-                    <div class="p-3.5 sm:p-4 rounded-2xl bg-surface border border-borderLight flex items-center justify-between gap-2.5">
+                    <div class="p-3.5 sm:p-4 rounded-lg bg-surface border border-borderLight flex items-center justify-between gap-2.5">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xs sm:text-sm shrink-0">
                                 <i class="fas fa-phone"></i>
@@ -170,7 +119,7 @@
                     </div>
 
                     <!-- Email channel -->
-                    <div class="p-3.5 sm:p-4 rounded-2xl bg-surface border border-borderLight flex items-center justify-between gap-2.5">
+                    <div class="p-3.5 sm:p-4 rounded-lg bg-surface border border-borderLight flex items-center justify-between gap-2.5">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xs sm:text-sm shrink-0">
                                 <i class="fas fa-envelope"></i>
@@ -188,7 +137,7 @@
                     </div>
 
                     <!-- Availability indicator banner -->
-                    <div class="p-3 bg-[#00FF94]/10 border border-[#00FF94]/20 rounded-2xl flex items-center gap-2.5 mt-2">
+                    <div class="p-3 bg-[#00FF94]/10 border border-[#00FF94]/20 rounded-lg flex items-center gap-2.5 mt-2">
                         <div class="w-2 h-2 rounded-full bg-[#00FF94] animate-ping shrink-0"></div>
                         <p class="text-xs sm:text-xs text-[#00FF94] font-semibold">
                             Engineers active Mon-Fri: 8:00 AM - 6:00 PM (EAT)
@@ -197,23 +146,23 @@
                 </div>
 
                 <!-- Social & Connect Card -->
-                <div class="clean-card p-5 sm:p-8 rounded-3xl space-y-3.5 border border-borderLight shadow-xl">
+                <div class="flat-card p-5 sm:p-8 rounded-xl space-y-3.5 border border-borderLight shadow-sm">
                     <h3 class="text-xs font-bold text-secondaryText uppercase tracking-wider">
                         Enterprise Channels & Updates
                     </h3>
 
                     <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-                        <a href="https://www.linkedin.com/company/brantech-solutions-ke/" target="_blank" rel="noopener noreferrer" class="p-2.5 sm:p-3 rounded-2xl bg-surface border border-borderLight hover:border-blue-500/40 hover:bg-blue-500/10 flex flex-col items-center justify-center gap-1 transition-all text-primaryText group">
+                        <a href="https://www.linkedin.com/company/brantech-solutions-ke/" target="_blank" rel="noopener noreferrer" class="p-2.5 sm:p-3 rounded-lg bg-surface border border-borderLight hover:border-blue-500/40 hover:bg-blue-500/10 flex flex-col items-center justify-center gap-1 transition-all text-primaryText group">
                             <i class="fab fa-linkedin-in text-base sm:text-lg text-blue-400 group-hover:scale-110 transition-transform"></i>
                             <span class="text-[11px] sm:text-xs font-semibold text-secondaryText group-hover:text-primaryText">LinkedIn</span>
                         </a>
 
-                        <a href="https://whatsapp.com/channel/0029Vb6Apwr7oQhe7bynyU0o" target="_blank" rel="noopener noreferrer" class="p-2.5 sm:p-3 rounded-2xl bg-surface border border-borderLight hover:border-emerald-500/40 hover:bg-emerald-500/10 flex flex-col items-center justify-center gap-1 transition-all text-primaryText group">
+                        <a href="https://whatsapp.com/channel/0029Vb6Apwr7oQhe7bynyU0o" target="_blank" rel="noopener noreferrer" class="p-2.5 sm:p-3 rounded-lg bg-surface border border-borderLight hover:border-emerald-500/40 hover:bg-emerald-500/10 flex flex-col items-center justify-center gap-1 transition-all text-primaryText group">
                             <i class="fab fa-whatsapp text-base sm:text-lg text-emerald-400 group-hover:scale-110 transition-transform"></i>
                             <span class="text-[11px] sm:text-xs font-semibold text-secondaryText group-hover:text-primaryText">WhatsApp</span>
                         </a>
 
-                        <a href="https://www.instagram.com/brantech_solutions" target="_blank" rel="noopener noreferrer" class="p-2.5 sm:p-3 rounded-2xl bg-surface border border-borderLight hover:border-pink-500/40 hover:bg-pink-500/10 flex flex-col items-center justify-center gap-1 transition-all text-primaryText group">
+                        <a href="https://www.instagram.com/brantech_solutions" target="_blank" rel="noopener noreferrer" class="p-2.5 sm:p-3 rounded-lg bg-surface border border-borderLight hover:border-pink-500/40 hover:bg-pink-500/10 flex flex-col items-center justify-center gap-1 transition-all text-primaryText group">
                             <i class="fab fa-instagram text-base sm:text-lg text-pink-400 group-hover:scale-110 transition-transform"></i>
                             <span class="text-[11px] sm:text-xs font-semibold text-secondaryText group-hover:text-primaryText">Instagram</span>
                         </a>
@@ -224,7 +173,7 @@
 
             <!-- Right Form Panel (Interactive Inquiry Form + Calendar Trigger) -->
             <div class="lg:col-span-7 space-y-6">
-                <div class="clean-card p-5 sm:p-8 lg:p-10 rounded-3xl border border-borderLight shadow-2xl relative">
+                <div class="flat-card p-5 sm:p-8 lg:p-10 rounded-xl border border-borderLight shadow-sm relative">
                     
                     <div class="flex items-center justify-between mb-5 pb-3.5 border-b border-borderLight">
                         <div>
@@ -313,7 +262,7 @@
                         {% include 'brand/_turnstile.html' with widget_id="contactTurnstile" %}
 
                         <!-- Submit Button -->
-                        <button type="submit" id="submitContactBtn" class="w-full btn-premium btn-premium-primary py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#007AFF]/25 hover:shadow-[#007AFF]/40 transition-all">
+                        <button type="submit" id="submitContactBtn" class="w-full btn-primary py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
                             <span>Initialize Technical Connection</span>
                             <i class="fas fa-paper-plane text-xs"></i>
                         </button>
@@ -321,9 +270,9 @@
                 </div>
 
                 <!-- Calendar Trigger Card -->
-                <div class="clean-card p-5 sm:p-6 rounded-3xl border border-borderLight shadow-md text-center space-y-3">
+                <div class="flat-card p-5 sm:p-6 rounded-xl border border-borderLight shadow-md text-center space-y-3">
                     <p class="text-xs sm:text-sm text-secondaryText font-medium">Or prefer to speak directly with an architect?</p>
-                    <button type="button" onclick="openCalendarModal()" class="btn-premium btn-premium-secondary py-3 px-6 rounded-xl font-bold text-xs sm:text-sm shadow-sm border border-borderLight flex items-center justify-center gap-2 w-full sm:w-auto mx-auto transition-transform hover:scale-[1.02]">
+                    <button type="button" onclick="openCalendarModal()" class="btn-secondary py-3 px-6 rounded-xl font-bold text-xs sm:text-sm shadow-sm border border-borderLight flex items-center justify-center gap-2 w-full sm:w-auto mx-auto transition-transform hover:scale-[1.02]">
                         <i class="fas fa-calendar-alt text-[#007AFF]"></i> Open Strategy Calendar
                     </button>
                 </div>
@@ -335,9 +284,9 @@
     </main>
 
     <!-- Full Calendar Modal -->
-    <div id="calendarModal" class="fixed inset-0 z-[2000] bg-black/60 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto transition-opacity duration-300" onclick="if(event.target === this) closeCalendarModal()">
+    <div id="calendarModal" class="fixed inset-0 z-[2000] bg-black/60 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto transition-opacity duration-300" onclick="if(event.target === this) closeCalendarModal()">
         
-        <div class="max-w-3xl w-full relative my-auto rounded-3xl shadow-2xl bg-white dark:bg-[#090D16] backdrop-blur-2xl border border-borderLight max-h-[92vh] flex flex-col overflow-hidden">
+        <div class="max-w-3xl w-full relative my-auto rounded-xl shadow-sm bg-white dark:bg-[#090D16] border border-borderLight max-h-[92vh] flex flex-col overflow-hidden">
             
             <div class="p-4 sm:p-6 lg:p-8 relative overflow-y-auto space-y-6">
                 <button type="button" onclick="closeCalendarModal()" aria-label="Close Calendar" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface hover:bg-red-500/10 text-secondaryText hover:text-red-400 flex items-center justify-center text-xs z-50 transition-all border border-borderLight shadow-sm">
@@ -346,8 +295,8 @@
                 
                 <!-- Book Strategy Consultation Section Header -->
                 <div class="text-center space-y-2 max-w-lg mx-auto px-2">
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#007AFF]/10 text-[#007AFF] border border-[#007AFF]/20 text-[11px] font-bold uppercase tracking-wider">
-                        <i class="fas fa-calendar-check"></i> Sync Your Schedule
+                    <div class="eyebrow inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#007AFF]/10 text-[#007AFF] border border-[#007AFF]/20 text-[11px] font-bold uppercase tracking-wider">
+                        Sync Your Schedule
                     </div>
                     <h2 class="text-xl sm:text-3xl font-extrabold text-primaryText" style="font-family: var(--font-heading);">
                         Book a Strategy Session
@@ -417,7 +366,7 @@
                                 <span>Please choose a date and time slot above.</span>
                             </div>
 
-                            <button type="button" onclick="openBookingModal()" id="confirmBookBtn" disabled class="w-full btn-premium btn-premium-primary py-2.5 rounded-lg text-xs font-bold opacity-50 cursor-not-allowed transition-all duration-300 shadow-sm flex items-center justify-center gap-2">
+                            <button type="button" onclick="openBookingModal()" id="confirmBookBtn" disabled class="w-full btn-primary py-2.5 rounded-lg text-xs font-bold opacity-50 cursor-not-allowed transition-all duration-300 shadow-sm flex items-center justify-center gap-2">
                                 Confirm Consultation <i class="fas fa-check"></i>
                             </button>
                         </div>
@@ -430,8 +379,8 @@
     </div>
 
     <!-- Interactive Booking Modal -->
-    <div id="bookingModal" class="fixed inset-0 z-[2000] bg-black/60 backdrop-blur-md hidden flex items-center justify-center p-4" onclick="if(event.target === this) closeBookingModal()">
-        <div class="clean-card max-w-md w-full p-6 sm:p-8 rounded-3xl border border-borderLight space-y-6 relative shadow-2xl bg-white/95 dark:bg-[#090D16]/95 text-primaryText dark:text-white">
+    <div id="bookingModal" class="fixed inset-0 z-[2000] bg-black/60 hidden flex items-center justify-center p-4" onclick="if(event.target === this) closeBookingModal()">
+        <div class="flat-card max-w-md w-full p-6 sm:p-8 rounded-xl border border-borderLight space-y-6 relative shadow-sm bg-white/95 dark:bg-[#090D16]/95 text-primaryText dark:text-white">
             <button type="button" onclick="closeBookingModal()" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/20 dark:bg-[#090D16]/60 hover:bg-white/30 dark:hover:bg-[#090D16]/70 text-secondaryText hover:text-primaryText flex items-center justify-center text-xs border border-borderLight">
                 <i class="fas fa-times"></i>
             </button>
@@ -460,7 +409,7 @@
                 {% include 'brand/_turnstile.html' with widget_id="bookingTurnstile" %}
             </div>
 
-            <button type="button" onclick="submitBooking()" class="w-full btn-premium btn-premium-primary py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+            <button type="button" onclick="submitBooking()" class="w-full btn-primary py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
                 <span>Finalize Booking</span>
                 <i class="fas fa-check-circle"></i>
             </button>
@@ -468,8 +417,8 @@
     </div>
 
     <!-- Booking Success Modal Card -->
-    <div id="bookingSuccessModal" class="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
-        <div class="clean-card max-w-md w-full p-6 sm:p-8 rounded-3xl border border-[#00FF94]/30 text-center space-y-6 shadow-2xl bg-surface">
+    <div id="bookingSuccessModal" class="fixed inset-0 z-[120] bg-black/80 hidden flex items-center justify-center p-4">
+        <div class="flat-card max-w-md w-full p-6 sm:p-8 rounded-xl border border-[#00FF94]/30 text-center space-y-6 shadow-sm bg-surface">
             <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#00FF94]/20 text-[#00FF94] flex items-center justify-center text-xl sm:text-2xl mx-auto border border-[#00FF94]/30 animate-bounce">
                 <i class="fas fa-calendar-check"></i>
             </div>
@@ -479,15 +428,15 @@
                     Thank you! Your strategy consultation has been successfully confirmed.
                 </p>
             </div>
-            <button type="button" onclick="closeBookingSuccessModal()" class="w-full btn-premium btn-premium-primary py-3 rounded-xl text-xs font-bold">
+            <button type="button" onclick="closeBookingSuccessModal()" class="w-full btn-primary py-3 rounded-xl text-xs font-bold">
                 Done / Return to Site
             </button>
         </div>
     </div>
 
     <!-- Inquiry Submission Success Modal -->
-    <div id="successModal" class="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
-        <div class="clean-card max-w-md w-full p-6 sm:p-8 rounded-3xl border border-[#00FF94]/30 text-center space-y-6 shadow-2xl bg-surface">
+    <div id="successModal" class="fixed inset-0 z-[120] bg-black/80 hidden flex items-center justify-center p-4">
+        <div class="flat-card max-w-md w-full p-6 sm:p-8 rounded-xl border border-[#00FF94]/30 text-center space-y-6 shadow-sm bg-surface">
             <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#00FF94]/20 text-[#00FF94] flex items-center justify-center text-xl sm:text-2xl mx-auto border border-[#00FF94]/30 animate-bounce">
                 <i class="fas fa-check"></i>
             </div>
@@ -497,7 +446,7 @@
                     Thank you for reaching out to Teklora. Our lead engineering team has received your message and will get back to you within 2 hours.
                 </p>
             </div>
-            <button type="button" onclick="closeSuccessModal()" class="w-full btn-premium btn-premium-primary py-3 rounded-xl text-xs font-bold">
+            <button type="button" onclick="closeSuccessModal()" class="w-full btn-primary py-3 rounded-xl text-xs font-bold">
                 Return to Site
             </button>
         </div>

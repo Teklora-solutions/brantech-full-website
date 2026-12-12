@@ -8,39 +8,28 @@
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
     <style>
-      :root {
-        --brantech-blue: #007AFF;
-        --brantech-green: #00FF94;
-        --bg-primary: #06090F;
-        --bg-secondary: #0D121D;
-        --text-primary: #FFFFFF;
-        --text-secondary: #94A3B8;
-      }
+      /* Shared tokens (--bg-primary, --text-primary, ...) come from app.css. */
       .admin-header {
         font-size: 2.5rem;
         font-weight: 700;
-        background: linear-gradient(90deg, var(--brantech-blue), var(--brantech-green));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        color: var(--brand-blue);
         margin-bottom: 2rem;
         text-align: center;
         letter-spacing: -0.02em;
       }
       .form-container {
-        background: var(--bg-secondary);
-        border-radius: 16px;
+        background: var(--bg-card);
+        border-radius: 10px;
         padding: 2rem;
         margin-bottom: 2rem;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+        border: 1px solid var(--border-color);
       }
       .form-group {
         margin-bottom: 1.5rem;
       }
       .form-label {
         display: block;
-        color: var(--brantech-blue);
+        color: var(--brand-blue);
         font-weight: 600;
         margin-bottom: 0.5rem;
         font-size: 0.95rem;
@@ -49,7 +38,7 @@
         width: 100%;
         padding: 0.75rem 1rem;
         background: var(--bg-primary);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--border-color);
         border-radius: 8px;
         color: var(--text-primary);
         font-size: 1rem;
@@ -57,14 +46,14 @@
       }
       .form-input:focus {
         outline: none;
-        border-color: var(--brantech-blue);
-        box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+        border-color: var(--brand-blue);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-blue) 15%, transparent);
       }
       .form-select {
         width: 100%;
         padding: 0.75rem 1rem;
         background: var(--bg-primary);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--border-color);
         border-radius: 8px;
         color: var(--text-primary);
         font-size: 1rem;
@@ -72,72 +61,31 @@
       }
       .form-select:focus {
         outline: none;
-        border-color: var(--brantech-blue);
-        box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+        border-color: var(--brand-blue);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-blue) 15%, transparent);
       }
-      .btn-primary {
-        background: linear-gradient(90deg, var(--brantech-blue), var(--brantech-green));
-        color: #fff;
-        padding: 0.75rem 2rem;
-        border: none;
-        border-radius: 8px;
-        font-weight: 600;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
-      }
-      .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(0, 122, 255, 0.4);
-      }
-      .btn-secondary {
-        background: rgba(255, 255, 255, 0.05);
-        color: var(--text-primary);
-        padding: 0.75rem 2rem;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 8px;
-        font-weight: 600;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin-left: 1rem;
-      }
-      .btn-secondary:hover {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: var(--brantech-blue);
-        color: var(--brantech-blue);
-      }
+      /* .btn-primary/.btn-secondary come from app.css */
       .appointment-info {
-        background: var(--bg-secondary);
-        border-radius: 16px;
+        background: var(--bg-card);
+        border-radius: 10px;
         padding: 1.5rem;
         margin-bottom: 2rem;
-        border-left: 4px solid var(--brantech-blue);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+        border-left: 4px solid var(--brand-blue);
+        border: 1px solid var(--border-color);
       }
       .info-row {
         display: flex;
         justify-content: space-between;
         margin-bottom: 0.75rem;
         padding: 0.5rem 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid var(--border-color);
       }
       .info-row:last-child {
         border-bottom: none;
         margin-bottom: 0;
       }
       .info-label {
-        color: var(--brantech-blue);
+        color: var(--brand-blue);
         font-weight: 600;
         min-width: 120px;
       }
@@ -148,15 +96,15 @@
       }
       .quill-editor {
         background: var(--bg-primary);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--border-color);
         border-radius: 8px;
         min-height: 200px;
       }
       .quill-editor .ql-toolbar {
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        border-left: 1px solid rgba(255, 255, 255, 0.1);
-        border-right: 1px solid rgba(255, 255, 255, 0.1);
-        background: var(--bg-secondary);
+        border-top: 1px solid var(--border-color);
+        border-left: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+        background: var(--bg-card);
         border-radius: 8px 8px 0 0;
       }
       .quill-editor .ql-container {
@@ -221,9 +169,9 @@
         border: 1px solid;
       }
       .alert-success {
-        background: rgba(0, 255, 148, 0.1);
-        border-color: var(--brantech-green);
-        color: var(--brantech-green);
+        background: color-mix(in srgb, var(--brand-warm) 10%, transparent);
+        border-color: var(--brand-warm);
+        color: var(--brand-warm);
       }
       .alert-error {
         background: rgba(239, 68, 68, 0.1);
@@ -237,11 +185,11 @@
         <div class="p-6 lg:p-10 max-w-5xl mx-auto">
             <header class="mb-8 flex items-start justify-between gap-4 flex-wrap">
                 <div>
-                    <h1 class="text-3xl font-bold text-white mb-2">{% trans "Manage Appointment" %}</h1>
+                    <h1 class="text-3xl font-bold text-primaryText mb-2">{% trans "Manage Appointment" %}</h1>
                     <p class="text-gray-500">{% trans "Update appointment details and status" %}</p>
                 </div>
                 <a href="{% url 'appointments:list' %}"
-                   class="px-4 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 border border-dark-border transition-colors">
+                   class="px-4 py-2 rounded-lg text-secondaryText hover:text-primaryText hover:bg-white/5 border border-dark-border transition-colors">
                     <i class="fas fa-arrow-left mr-2"></i>{% trans "Back to list" %}
                 </a>
             </header>
@@ -256,7 +204,7 @@
 
             <!-- Appointment Information -->
             <div class="appointment-info">
-                <h3 class="text-xl font-bold text-white mb-4">{% trans "Appointment Details" %}</h3>
+                <h3 class="text-xl font-bold text-primaryText mb-4">{% trans "Appointment Details" %}</h3>
                 <div class="info-row">
                     <span class="info-label">{% trans "ID:" %}</span>
                     <span class="info-value">#{{ appointment.id }}</span>

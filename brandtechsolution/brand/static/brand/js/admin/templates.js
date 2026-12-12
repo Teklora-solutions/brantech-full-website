@@ -43,22 +43,22 @@ async function loadTemplates() {
                 ${_templateThumb(t)}
             </button>
             <div class="p-4 flex-1 flex flex-col gap-1 min-w-0">
-                <h3 class="font-semibold text-white truncate">${escapeHtml(t.name)}</h3>
-                <p class="text-sm text-gray-400 truncate">${escapeHtml(t.subject)}</p>
+                <h3 class="font-semibold text-primaryText truncate">${escapeHtml(t.name)}</h3>
+                <p class="text-sm text-secondaryText truncate">${escapeHtml(t.subject)}</p>
                 <p class="text-xs text-gray-500 mt-1">
                     ${t.used_by ? `Used by ${t.used_by} campaign${t.used_by === 1 ? '' : 's'}` : 'Not used yet'}
                     <span class="mx-1">&middot;</span>edited ${_ago(t.updated_at)}
                 </p>
             </div>
             <div class="px-3 pb-3 flex items-center gap-1">
-                <button type="button" data-tpl-action="edit" data-id="${t.id}" class="px-3 py-1.5 text-xs rounded-lg text-gray-300 hover:text-white hover:bg-white/5">Edit</button>
-                <button type="button" data-tpl-action="duplicate" data-id="${t.id}" class="px-3 py-1.5 text-xs rounded-lg text-gray-300 hover:text-white hover:bg-white/5">Duplicate</button>
+                <button type="button" data-tpl-action="edit" data-id="${t.id}" class="px-3 py-1.5 text-xs rounded-lg text-secondaryText hover:text-primaryText hover:bg-white/5">Edit</button>
+                <button type="button" data-tpl-action="duplicate" data-id="${t.id}" class="px-3 py-1.5 text-xs rounded-lg text-secondaryText hover:text-primaryText hover:bg-white/5">Duplicate</button>
                 ${canCampaign ? `<button type="button" data-tpl-action="campaign" data-id="${t.id}" class="px-3 py-1.5 text-xs rounded-lg text-brand-green hover:bg-green-900/20">Use in campaign</button>` : ''}
                 <button type="button" data-tpl-action="delete" data-id="${t.id}" class="ml-auto p-2 text-xs rounded-lg text-gray-500 hover:text-red-400 hover:bg-red-900/20" title="Delete template" aria-label="Delete template"><i class="fas fa-trash"></i></button>
             </div>
         </article>`).join('') : `
         <div class="col-span-full text-center py-16 border border-dashed border-dark-border rounded-xl">
-            <p class="text-gray-300 font-medium">No templates yet</p>
+            <p class="text-secondaryText font-medium">No templates yet</p>
             <p class="text-sm text-gray-500 mt-1">Write an email once, then send it with as many campaigns as you like.</p>
         </div>`;
 }

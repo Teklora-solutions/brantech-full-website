@@ -1,7 +1,7 @@
             <div id="staff" class="section hidden" data-user-id="{{ request.user.id }}" data-user-superuser="{{ request.user.is_superuser|yesno:'true,false' }}">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
                     <div>
-                        <h2 class="text-2xl font-bold text-white">Staff &amp; Groups</h2>
+                        <h2 class="text-2xl font-bold text-primaryText">Staff &amp; Groups</h2>
                         <p class="text-gray-500 text-sm">Who can use this panel, and what they can do</p>
                     </div>
                     {% comment %}
@@ -19,11 +19,11 @@
 
                 <div class="flex gap-2 mb-6 border-b border-dark-border">
                     <button type="button" data-tab="people"
-                        class="staff-tab px-4 py-2 text-sm font-medium text-white border-b-2 border-brand-blue">People</button>
+                        class="staff-tab px-4 py-2 text-sm font-medium text-primaryText border-b-2 border-brand-blue">People</button>
                     <button type="button" data-tab="roles"
-                        class="staff-tab px-4 py-2 text-sm font-medium text-gray-400 border-b-2 border-transparent">Groups</button>
+                        class="staff-tab px-4 py-2 text-sm font-medium text-secondaryText border-b-2 border-transparent">Groups</button>
                     <button type="button" data-tab="activity"
-                        class="staff-tab px-4 py-2 text-sm font-medium text-gray-400 border-b-2 border-transparent">Activity</button>
+                        class="staff-tab px-4 py-2 text-sm font-medium text-secondaryText border-b-2 border-transparent">Activity</button>
                 </div>
 
                 {% comment %}
@@ -34,35 +34,35 @@
                 {% endcomment %}
                 <div id="staffPeople" class="staff-pane">
                     <details class="mb-5 rounded-lg border border-dark-border bg-dark-card group">
-                        <summary class="flex items-center justify-between gap-3 px-4 py-3 text-sm text-gray-300 cursor-pointer select-none list-none">
+                        <summary class="flex items-center justify-between gap-3 px-4 py-3 text-sm text-secondaryText cursor-pointer select-none list-none">
                             <span><i class="fas fa-circle-info mr-2 text-brand-blue"></i>How access works</span>
                             <i class="fas fa-chevron-down text-xs text-gray-500 transition-transform group-open:rotate-180"></i>
                         </summary>
                         <dl class="px-4 pb-4 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
                             <div>
-                                <dt class="text-white font-medium">Owner</dt>
-                                <dd class="text-gray-400">A superuser. Holds every capability and can manage other owners. Only set in the Django admin, never here.</dd>
+                                <dt class="text-primaryText font-medium">Owner</dt>
+                                <dd class="text-secondaryText">A superuser. Holds every capability and can manage other owners. Only set in the Django admin, never here.</dd>
                             </div>
                             <div>
-                                <dt class="text-white font-medium">Administrator</dt>
-                                <dd class="text-gray-400">Holds Manage staff and roles, so can invite people and change roles. Can only grant what they hold themselves.</dd>
+                                <dt class="text-primaryText font-medium">Administrator</dt>
+                                <dd class="text-secondaryText">Holds Manage staff and roles, so can invite people and change roles. Can only grant what they hold themselves.</dd>
                             </div>
                             <div>
-                                <dt class="text-white font-medium">Member</dt>
-                                <dd class="text-gray-400">Staff with at least one capability from their roles, such as writing blog posts or sending campaigns.</dd>
+                                <dt class="text-primaryText font-medium">Member</dt>
+                                <dd class="text-secondaryText">Staff with at least one capability from their roles, such as writing blog posts or sending campaigns.</dd>
                             </div>
                             <div>
-                                <dt class="text-white font-medium">No access</dt>
-                                <dd class="text-gray-400">Staff account with no roles. They can sign in but the panel is empty until you give them a role.</dd>
+                                <dt class="text-primaryText font-medium">No access</dt>
+                                <dd class="text-secondaryText">Staff account with no roles. They can sign in but the panel is empty until you give them a role.</dd>
                             </div>
                         </dl>
                     </details>
 
                     <div id="staffInvitesBlock" class="hidden mb-6">
-                        <h3 class="text-sm font-semibold text-white mb-2">Invitations waiting</h3>
+                        <h3 class="text-sm font-semibold text-primaryText mb-2">Invitations waiting</h3>
                         <div id="staffInvitesList" class="space-y-3"></div>
                         <button type="button" id="staffInvitesMore" data-action="load-more" data-list="invitations"
-                            class="hidden mt-3 w-full px-4 py-2 text-sm rounded-lg border border-dark-border text-gray-400 hover:text-white hover:bg-white/5 transition-colors disabled:opacity-50">
+                            class="hidden mt-3 w-full px-4 py-2 text-sm rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5 transition-colors disabled:opacity-50">
                             Load more invitations
                         </button>
                     </div>
@@ -71,7 +71,7 @@
                         <div class="relative md:w-72">
                             <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-xs text-gray-500"></i>
                             <input type="search" id="staffSearch" placeholder="Search name, email or role" autocomplete="off"
-                                class="w-full bg-[#06090F] border border-dark-border rounded-lg pl-9 pr-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-blue">
+                                class="w-full bg-surface border border-dark-border rounded-lg pl-9 pr-3 py-2 text-sm text-primaryText placeholder-gray-500 focus:outline-none focus:border-brand-blue">
                         </div>
                         <div id="staffFilters" class="flex flex-wrap gap-2" role="group" aria-label="Filter people"></div>
                     </div>
@@ -91,9 +91,9 @@
                 {% endcomment %}
                 <div id="staffRoles" class="staff-pane hidden">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                        <p class="text-sm text-gray-400 max-w-xl">A group decides what its members can do and which shared mailboxes they read and answer.</p>
+                        <p class="text-sm text-secondaryText max-w-xl">A group decides what its members can do and which shared mailboxes they read and answer.</p>
                         <button type="button" id="newRoleBtn" disabled
-                            class="px-4 py-2 text-sm rounded-lg border border-dark-border text-gray-300 hover:text-white hover:bg-white/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                            class="px-4 py-2 text-sm rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                             <i class="fas fa-plus mr-2"></i>New group
                         </button>
                     </div>
@@ -102,11 +102,11 @@
                     <div class="mt-10">
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                             <div>
-                                <h3 class="text-base font-semibold text-white font-heading">Shared mailboxes</h3>
-                                <span class="block text-sm text-gray-400">Team addresses. Add one to a group to give its members the mail.</span>
+                                <h3 class="text-base font-semibold text-primaryText font-heading">Shared mailboxes</h3>
+                                <span class="block text-sm text-secondaryText">Team addresses. Add one to a group to give its members the mail.</span>
                             </div>
                             <button type="button" id="newMailboxBtn"
-                                class="px-4 py-2 text-sm rounded-lg border border-dark-border text-gray-300 hover:text-white hover:bg-white/5 transition-colors">
+                                class="px-4 py-2 text-sm rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5 transition-colors">
                                 <i class="fas fa-plus mr-2"></i>New mailbox
                             </button>
                         </div>
@@ -117,7 +117,7 @@
                 <div id="staffActivity" class="staff-pane hidden">
                     <div id="staffActivityList" class="space-y-2"></div>
                     <button type="button" id="staffActivityMore" data-action="load-more" data-list="activity"
-                        class="hidden mt-3 w-full px-4 py-2 text-sm rounded-lg border border-dark-border text-gray-400 hover:text-white hover:bg-white/5 transition-colors disabled:opacity-50">
+                        class="hidden mt-3 w-full px-4 py-2 text-sm rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5 transition-colors disabled:opacity-50">
                         Load more
                     </button>
                 </div>
@@ -126,8 +126,8 @@
             <div id="staffModal" class="fixed inset-0 bg-black/70 z-50 hidden items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="staffModalTitle">
                 <div class="bg-dark-card border border-dark-border sm:rounded-xl rounded-t-2xl w-full max-w-lg sm:max-h-[88vh] max-h-[92vh] overflow-y-auto [color-scheme:dark]">
                     <div class="sticky top-0 z-10 flex justify-between items-center gap-4 px-5 sm:px-6 py-4 bg-dark-card border-b border-dark-border">
-                        <h3 id="staffModalTitle" class="text-lg font-bold text-white font-heading truncate">Invite person</h3>
-                        <button type="button" id="staffModalClose" aria-label="Close" class="shrink-0 w-9 h-9 rounded-lg text-gray-400 hover:text-white hover:bg-white/5">
+                        <h3 id="staffModalTitle" class="text-lg font-bold text-primaryText font-heading truncate">Invite person</h3>
+                        <button type="button" id="staffModalClose" aria-label="Close" class="shrink-0 w-9 h-9 rounded-lg text-secondaryText hover:text-primaryText hover:bg-white/5">
                             <i class="fas fa-times"></i>
                         </button>
                     </div>

@@ -20,9 +20,9 @@ async function loadProjects() {
 
         if (!currentProjectsList.length) {
             container.innerHTML = `
-                <div class="col-span-full text-center py-12 text-gray-500 bg-[#06090F] border border-white/5 rounded-2xl p-8">
+                <div class="col-span-full text-center py-12 text-gray-500 bg-surface border border-white/5 rounded-lg p-8">
                     <i class="fas fa-folder-open text-3xl mb-3 text-gray-600"></i>
-                    <p class="text-sm font-medium text-gray-300">No projects found.</p>
+                    <p class="text-sm font-medium text-secondaryText">No projects found.</p>
                     <p class="text-xs text-gray-500 mt-1">Create your first standalone project or link a repository to start tracking.</p>
                     <button onclick="newProject()" class="mt-4 px-4 py-2 bg-brand-green text-black font-semibold text-xs rounded-lg hover:bg-green-500 transition-colors">
                         <i class="fas fa-plus mr-1.5"></i>Create Project
@@ -49,9 +49,9 @@ function setProjectFilter(filter) {
         const btn = document.getElementById(`pFilter-${f}`);
         if (!btn) return;
         if (f === filter) {
-            btn.className = 'px-3 py-1.5 rounded-lg bg-white/10 text-white font-semibold transition-colors';
+            btn.className = 'px-3 py-1.5 rounded-lg bg-white/10 text-primaryText font-semibold transition-colors';
         } else {
-            btn.className = 'px-3 py-1.5 rounded-lg text-gray-400 hover:text-white transition-colors';
+            btn.className = 'px-3 py-1.5 rounded-lg text-secondaryText hover:text-primaryText transition-colors';
         }
     });
     filterProjectsList();
@@ -106,7 +106,7 @@ function renderProjectCard(p) {
             </span>`;
     } else {
         gitBadgeHtml = `
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/5 text-gray-400">
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/5 text-secondaryText">
                 STANDALONE
             </span>`;
     }
@@ -118,17 +118,17 @@ function renderProjectCard(p) {
         : '';
 
     const mediaThumbnail = p.image
-        ? `<div class="w-full h-36 rounded-xl overflow-hidden mb-3 bg-[#06090F] border border-white/5 relative group">
+        ? `<div class="w-full h-36 rounded-xl overflow-hidden mb-3 bg-surface border border-white/5 relative group">
              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-             ${p.video_url || p.video_file ? '<span class="absolute bottom-2 right-2 px-2 py-0.5 bg-black/70 backdrop-blur rounded text-[10px] text-white flex items-center gap-1"><i class="fas fa-play text-brand-green"></i>Video</span>' : ''}
+             ${p.video_url || p.video_file ? '<span class="absolute bottom-2 right-2 px-2 py-0.5 bg-black/70 rounded text-[10px] text-white flex items-center gap-1"><i class="fas fa-play text-brand-green"></i>Video</span>' : ''}
            </div>`
         : (p.video_url || p.video_file ? `
-           <div class="w-full h-24 rounded-xl mb-3 bg-blue-950/20 border border-blue-500/10 flex items-center justify-center text-brand-blue text-xs gap-2">
+           <div class="w-full h-24 rounded-xl mb-3 bg-brandBlue/10 border border-brandBlue/10 flex items-center justify-center text-brand-blue text-xs gap-2">
              <i class="fas fa-circle-play text-base"></i><span>Video Demo Attached</span>
            </div>` : '');
 
     return `
-        <div class="clean-card rounded-2xl p-5 flex flex-col justify-between border border-dark-border hover:border-white/20 transition-all duration-300 relative group"
+        <div class="flat-card rounded-lg p-5 flex flex-col justify-between border border-dark-border hover:border-white/20 transition-all duration-300 relative group"
              style="box-shadow: 0 4px 20px -2px ${accent}0d;">
             <div>
                 <!-- Top Pills -->
@@ -140,10 +140,10 @@ function renderProjectCard(p) {
                 ${mediaThumbnail}
 
                 <!-- Title & Description -->
-                <h3 class="text-base font-bold text-white mb-1.5 font-heading group-hover:text-brand-blue transition-colors leading-snug">
+                <h3 class="text-base font-bold text-primaryText mb-1.5 font-heading group-hover:text-brand-blue transition-colors leading-snug">
                     ${escapeHtml(p.title)}
                 </h3>
-                <p class="text-xs text-gray-400 mb-3 line-clamp-2 leading-relaxed">
+                <p class="text-xs text-secondaryText mb-3 line-clamp-2 leading-relaxed">
                     ${escapeHtml(p.short_description || p.description || 'No description provided.')}
                 </p>
 
@@ -151,7 +151,7 @@ function renderProjectCard(p) {
                 <div class="text-[11px] text-gray-500 space-y-1 py-2 mb-3 border-y border-white/5">
                     ${isGit ? `
                         <div class="flex items-center justify-between">
-                            <span class="flex items-center gap-1.5 text-gray-400">
+                            <span class="flex items-center gap-1.5 text-secondaryText">
                                 <i class="fas fa-code-commit text-brand-blue"></i>
                                 <span><strong>${commitsCount}</strong> commits</span>
                             </span>
@@ -174,25 +174,25 @@ function renderProjectCard(p) {
             <div class="flex items-center justify-between pt-2">
                 <div class="flex items-center gap-1">
                     ${isGit ? `
-                        <button onclick="syncProjectNow(${p.id}, this)" class="px-2.5 py-1.5 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors" title="Re-sync commits from GitHub">
+                        <button onclick="syncProjectNow(${p.id}, this)" class="px-2.5 py-1.5 bg-white/5 hover:bg-white/10 text-secondaryText hover:text-primaryText rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors" title="Re-sync commits from GitHub">
                             <i class="fas fa-rotate text-[10px]"></i><span>Sync</span>
                         </button>
                         ${p.has_readme ? `
-                            <button onclick="viewProjectReadme(${p.id}, '${escapeHtml(p.title)}')" class="px-2 py-1.5 bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white rounded-lg text-xs transition-colors" title="Inspect README">
+                            <button onclick="viewProjectReadme(${p.id}, '${escapeHtml(p.title)}')" class="px-2 py-1.5 bg-white/5 hover:bg-white/10 text-secondaryText hover:text-primaryText rounded-lg text-xs transition-colors" title="Inspect README">
                                 <i class="fab fa-readme"></i>
                             </button>
                         ` : ''}
                     ` : `
-                        <button onclick="editProject(${p.id})" class="text-[11px] text-gray-400 hover:text-brand-blue transition-colors">
+                        <button onclick="editProject(${p.id})" class="text-[11px] text-secondaryText hover:text-brand-blue transition-colors">
                             <i class="fab fa-github mr-1"></i>Link GitHub
                         </button>
                     `}
                 </div>
                 <div class="flex items-center gap-1">
-                    <button onclick="editProject(${p.id})" class="p-1.5 text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors" title="Edit">
+                    <button onclick="editProject(${p.id})" class="p-1.5 text-secondaryText hover:text-primaryText rounded-lg hover:bg-white/5 transition-colors" title="Edit">
                         <i class="fas fa-pen text-xs"></i>
                     </button>
-                    <button onclick="deleteItem('projects', ${p.id})" class="p-1.5 text-gray-400 hover:text-red-400 rounded-lg hover:bg-red-500/10 transition-colors" title="Delete">
+                    <button onclick="deleteItem('projects', ${p.id})" class="p-1.5 text-secondaryText hover:text-red-400 rounded-lg hover:bg-red-500/10 transition-colors" title="Delete">
                         <i class="fas fa-trash text-xs"></i>
                     </button>
                 </div>
@@ -464,15 +464,15 @@ function metricRowHtml(row = {}) {
         <tr class="metric-row">
             <td class="py-1 px-2">
                 <input type="text" data-field="label" placeholder="e.g. Result Generation" value="${escapeHtml(row.label || '')}"
-                    class="w-full bg-[#06090F] border border-dark-border rounded px-2.5 py-1.5 text-xs text-white">
+                    class="w-full bg-surface border border-dark-border rounded px-2.5 py-1.5 text-xs text-primaryText">
             </td>
             <td class="py-1 px-2">
                 <input type="number" step="any" data-field="baseline" placeholder="e.g. 14" value="${escapeHtml(row.baseline != null ? row.baseline : '')}"
-                    class="w-full bg-[#06090F] border border-dark-border rounded px-2.5 py-1.5 text-xs text-white">
+                    class="w-full bg-surface border border-dark-border rounded px-2.5 py-1.5 text-xs text-primaryText">
             </td>
             <td class="py-1 px-2">
                 <input type="number" step="any" data-field="active" placeholder="e.g. 12" value="${escapeHtml(row.active != null ? row.active : '')}"
-                    class="w-full bg-[#06090F] border border-dark-border rounded px-2.5 py-1.5 text-xs text-white">
+                    class="w-full bg-surface border border-dark-border rounded px-2.5 py-1.5 text-xs text-primaryText">
             </td>
             <td class="py-1 px-2 text-right">
                 <button type="button" onclick="this.closest('.metric-row').remove(); compileChartSpecFromRows();" class="text-red-400 hover:text-red-300">
@@ -603,11 +603,11 @@ function galleryRowHtml(image = {}) {
     return `
         <div class="gallery-row grid grid-cols-1 md:grid-cols-12 gap-2 items-start">
             <input type="url" data-field="remote_url" placeholder="Screenshot / Image URL" value="${escapeHtml(image.remote_url || '')}"
-                class="md:col-span-5 bg-[#06090F] border border-dark-border rounded-lg px-3 py-2 text-white text-xs focus:border-brand-blue">
+                class="md:col-span-5 bg-surface border border-dark-border rounded-lg px-3 py-2 text-primaryText text-xs focus:border-brand-blue">
             <input type="text" data-field="static_path" placeholder="or static/ path" value="${escapeHtml(image.static_path || '')}"
-                class="md:col-span-3 bg-[#06090F] border border-dark-border rounded-lg px-3 py-2 text-white text-xs focus:border-brand-blue">
+                class="md:col-span-3 bg-surface border border-dark-border rounded-lg px-3 py-2 text-primaryText text-xs focus:border-brand-blue">
             <input type="text" data-field="caption" placeholder="Caption" value="${escapeHtml(image.caption || '')}"
-                class="md:col-span-3 bg-[#06090F] border border-dark-border rounded-lg px-3 py-2 text-white text-xs focus:border-brand-blue">
+                class="md:col-span-3 bg-surface border border-dark-border rounded-lg px-3 py-2 text-primaryText text-xs focus:border-brand-blue">
             <button type="button" onclick="this.closest('.gallery-row').remove()"
                 class="md:col-span-1 p-2 text-red-400 hover:bg-red-900/30 rounded-lg text-center"><i class="fas fa-trash text-xs"></i></button>
             <input type="hidden" data-field="full_url" value="${escapeHtml(image.full_url || '')}">
@@ -622,13 +622,13 @@ function featureRowHtml(feature = {}) {
         `<option value="${s}"${(feature.style || 'card') === s ? ' selected' : ''}>${s}</option>`).join('');
     return `
         <div class="feature-row grid grid-cols-1 md:grid-cols-12 gap-2 items-start">
-            <select data-field="style" class="md:col-span-2 bg-[#06090F] border border-dark-border rounded-lg px-2 py-2 text-white text-xs">${options}</select>
+            <select data-field="style" class="md:col-span-2 bg-surface border border-dark-border rounded-lg px-2 py-2 text-primaryText text-xs">${options}</select>
             <input type="text" data-field="icon" placeholder="fas fa-bolt" value="${escapeHtml(feature.icon || 'fas fa-bolt')}"
-                class="md:col-span-2 bg-[#06090F] border border-dark-border rounded-lg px-2 py-2 text-white text-xs">
+                class="md:col-span-2 bg-surface border border-dark-border rounded-lg px-2 py-2 text-primaryText text-xs">
             <input type="text" data-field="label" placeholder="Module Title" value="${escapeHtml(feature.label || '')}"
-                class="md:col-span-3 bg-[#06090F] border border-dark-border rounded-lg px-3 py-2 text-white text-xs">
+                class="md:col-span-3 bg-surface border border-dark-border rounded-lg px-3 py-2 text-primaryText text-xs">
             <input type="text" data-field="text" placeholder="Capabilities description" value="${escapeHtml(feature.text || '')}"
-                class="md:col-span-4 bg-[#06090F] border border-dark-border rounded-lg px-3 py-2 text-white text-xs">
+                class="md:col-span-4 bg-surface border border-dark-border rounded-lg px-3 py-2 text-primaryText text-xs">
             <button type="button" onclick="this.closest('.feature-row').remove()"
                 class="md:col-span-1 p-2 text-red-400 hover:bg-red-900/30 rounded-lg text-center"><i class="fas fa-trash text-xs"></i></button>
         </div>`;

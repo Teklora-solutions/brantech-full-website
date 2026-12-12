@@ -83,17 +83,17 @@
         };
 
         container.innerHTML = configData.providers.map(p => {
-            const meta = providerIcons[p.name] || { icon: 'fa-server', color: 'text-gray-400', badge: 'bg-gray-500/10 text-gray-400 border-gray-500/20' };
+            const meta = providerIcons[p.name] || { icon: 'fa-server', color: 'text-secondaryText', badge: 'bg-gray-500/10 text-secondaryText border-gray-500/20' };
             const isConnected = p.has_credential;
             const isEnabled = p.enabled;
             const statusBadge = isConnected && isEnabled
                 ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Active</span>`
                 : (isConnected
                     ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">Disabled</span>`
-                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-500/10 text-gray-400 border border-gray-500/20">Key Absent</span>`);
+                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-500/10 text-secondaryText border border-gray-500/20">Key Absent</span>`);
 
             return `
-                <div class="clean-card rounded-2xl p-5 border border-borderLight bg-surface relative overflow-hidden flex flex-col justify-between hover:border-purple-500/30 transition-all duration-200">
+                <div class="flat-card rounded-lg p-5 border border-borderLight bg-surface relative overflow-hidden flex flex-col justify-between hover:border-purple-500/30 transition-all duration-200">
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center gap-2.5">

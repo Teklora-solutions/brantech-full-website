@@ -1,7 +1,8 @@
-"""Mobile-friendliness guards (2026-12-11).
+"""Mobile-friendliness guards (2026-12-11; stylesheet moved to the
+compiled app.css in the 2026-12-12 frontend rebuild).
 
 These pin the cheap regressions: a page losing its viewport meta, the
-CSS overflow/reduced-motion/input guards disappearing from redesign.css,
+CSS overflow/reduced-motion/input guards disappearing from app.css,
 below-fold images losing lazy loading again, or the About media going
 back to eager preload.
 """
@@ -12,7 +13,7 @@ from django.test import TestCase
 
 
 def _css_text():
-    path = finders.find('brand/css/redesign.css')
+    path = finders.find('brand/css/app.css')
     return Path(path).read_text()
 
 
@@ -52,13 +53,15 @@ class MobileTemplateTests(TestCase):
                 html = self.client.get(url).content.decode()
                 self.assertIn('name="viewport"', html)
 
-    def test_pages_without_redesign_css_carry_the_guards_inline(self):
+    def test_former_inline_guard_pages_load_app_css(self):
+        # These five templates used to carry the overflow/motion guards
+        # inline because they loaded no shared stylesheet; since the
+        # frontend rebuild every one of them loads app.css instead.
         for name in ['donate.html', 'faq.html', 'privacy.html', 'terms.html',
                      'project_detail.html']:
             with self.subTest(template=name):
                 html = _template(name)
-                self.assertIn('overflow-x: clip', html)
-                self.assertIn('prefers-reduced-motion', html)
+                self.assertIn('brand/css/app.css', html)
 
     def test_below_fold_images_are_lazy(self):
         self.assertIn('loading="lazy"', _template('about.html'))

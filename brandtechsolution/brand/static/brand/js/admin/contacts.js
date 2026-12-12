@@ -16,7 +16,7 @@ const CONTACTS = {
 };
 
 const CONTACT_STATUS_STYLE = {
-    subscribed: 'text-gray-400',
+    subscribed: 'text-secondaryText',
     unsubscribed: 'text-orange-300',
     manual: 'text-orange-300',
     bounced: 'text-red-400',
@@ -116,10 +116,10 @@ function _switchView(view) {
 
 function _viewButton(view, label, count, extra = '') {
     const active = CONTACTS.view === view;
-    return `<div class="group flex items-center rounded-lg ${active ? 'bg-white/[0.07] text-white' : 'text-gray-400 hover:bg-white/[0.03] hover:text-white'}">
+    return `<div class="group flex items-center rounded-lg ${active ? 'bg-white/[0.07] text-primaryText' : 'text-secondaryText hover:bg-white/[0.03] hover:text-primaryText'}">
         <button type="button" data-contact-view="${escapeHtml(view)}" class="flex-1 min-w-0 flex items-center justify-between gap-2 px-3 py-2 text-left">
             <span class="truncate">${escapeHtml(label)}</span>
-            <span class="text-xs ${active ? 'text-gray-300' : 'text-gray-600'}">${(count || 0).toLocaleString()}</span>
+            <span class="text-xs ${active ? 'text-secondaryText' : 'text-gray-600'}">${(count || 0).toLocaleString()}</span>
         </button>${extra}
     </div>`;
 }
@@ -141,7 +141,7 @@ function renderContactViews() {
         ${_viewButton('all', 'All contacts', s.total)}
         ${_viewButton('none', 'Not in a segment', s.unsegmented)}
         ${_viewButton('unsub', 'Not emailed', s.unsubscribed)}
-        ${_heading('Segments', `<button type="button" data-contact-act="new-segment" class="text-gray-500 hover:text-white text-xs px-1.5 py-0.5 rounded hover:bg-white/5" title="New segment" aria-label="New segment"><i class="fas fa-plus"></i></button>`)}
+        ${_heading('Segments', `<button type="button" data-contact-act="new-segment" class="text-gray-500 hover:text-primaryText text-xs px-1.5 py-0.5 rounded hover:bg-white/5" title="New segment" aria-label="New segment"><i class="fas fa-plus"></i></button>`)}
         ${segments}
         ${_heading('Came from')}
         ${s.origins.map(o => _viewButton(`src:${o.key}`, o.label, o.count)).join('')}`;
@@ -179,7 +179,7 @@ function renderContactHeader() {
         if (typeof window.startCampaignForSegment === 'function' && window.can && window.can('manage_campaigns')) {
             actions.push(`<button type="button" data-contact-act="campaign-segment" class="px-3 py-1.5 text-xs rounded-lg bg-brand-green/10 text-brand-green hover:bg-brand-green/20">Email this segment</button>`);
         }
-        actions.push(`<button type="button" data-contact-act="rename-segment" class="px-3 py-1.5 text-xs rounded-lg border border-dark-border text-gray-300 hover:text-white hover:bg-white/5">Rename</button>`);
+        actions.push(`<button type="button" data-contact-act="rename-segment" class="px-3 py-1.5 text-xs rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5">Rename</button>`);
         actions.push(`<button type="button" data-contact-act="delete-segment" class="px-3 py-1.5 text-xs rounded-lg text-gray-500 hover:text-red-400 hover:bg-red-900/10">Delete</button>`);
     }
     document.getElementById('contactViewActions').innerHTML = actions.join('');
@@ -190,7 +190,7 @@ function renderContactHeader() {
 function _segmentChips(ids) {
     const byId = Object.fromEntries(_segments().map(s => [s.id, s.name]));
     return ids.map(id => byId[id]).filter(Boolean)
-        .map(name => `<span class="inline-block text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-gray-300 mr-1 mb-1">${escapeHtml(name)}</span>`)
+        .map(name => `<span class="inline-block text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-secondaryText mr-1 mb-1">${escapeHtml(name)}</span>`)
         .join('');
 }
 
@@ -211,12 +211,12 @@ function renderContactRows() {
             return `<tr data-contact-id="${c.id}" class="cursor-pointer hover:bg-white/[0.03] ${checked ? 'bg-brand-blue/5' : ''}">
                 <td class="pl-5 pr-2 py-3"><input type="checkbox" class="contact-check accent-[#007AFF]" value="${c.id}" ${checked ? 'checked' : ''} aria-label="Select ${escapeHtml(c.email)}"></td>
                 <td class="px-3 py-3 max-w-0 w-full sm:w-auto sm:max-w-none">
-                    <button type="button" data-open-contact class="block max-w-full text-left text-white font-medium truncate sm:max-w-[18rem] rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">${escapeHtml(c.name || c.email)}</button>
+                    <button type="button" data-open-contact class="block max-w-full text-left text-primaryText font-medium truncate sm:max-w-[18rem] rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">${escapeHtml(c.name || c.email)}</button>
                     <div class="text-xs text-gray-500 truncate sm:max-w-[18rem]">${c.name ? escapeHtml(c.email) : ''}${c.company ? `${c.name ? ', ' : ''}${escapeHtml(c.company)}` : ''}</div>
                     ${c.status === 'subscribed' ? '' : `<div class="sm:hidden text-xs mt-0.5 ${CONTACT_STATUS_STYLE[c.status] || 'text-orange-300'}">${escapeHtml(c.status_label)}</div>`}
                 </td>
                 <td class="px-3 py-3 hidden md:table-cell">${_segmentChips(c.segments) || '<span class="text-xs text-gray-600">None</span>'}</td>
-                <td class="px-3 py-3 hidden xl:table-cell text-xs text-gray-400">${escapeHtml(c.source_label)}<div class="text-gray-600">${escapeHtml(_ago(c.created_at))}</div></td>
+                <td class="px-3 py-3 hidden xl:table-cell text-xs text-secondaryText">${escapeHtml(c.source_label)}<div class="text-gray-600">${escapeHtml(_ago(c.created_at))}</div></td>
                 <td class="px-3 py-3 hidden sm:table-cell text-xs whitespace-nowrap ${CONTACT_STATUS_STYLE[c.status] || 'text-orange-300'}">${escapeHtml(c.status_label)}</td>
             </tr>`;
         }).join('');
@@ -246,15 +246,15 @@ function renderContactBulkBar() {
     const addOptions = _segments().filter(s => !seg || s.id !== seg.id)
         .map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
     bar.innerHTML = `
-        <span class="text-white font-medium">${n.toLocaleString()} selected</span>
+        <span class="text-primaryText font-medium">${n.toLocaleString()} selected</span>
         ${offerAll ? `<button type="button" data-contact-act="select-all-matching" class="text-brand-blue hover:underline text-xs">Select all ${CONTACTS.count.toLocaleString()}</button>` : ''}
-        <button type="button" data-contact-act="clear-selection" class="text-gray-500 hover:text-white text-xs">Clear</button>
+        <button type="button" data-contact-act="clear-selection" class="text-gray-500 hover:text-primaryText text-xs">Clear</button>
         <span class="hidden sm:block flex-1"></span>
-        <select id="contactBulkSegment" class="bg-[#06090F] border border-dark-border rounded-lg px-2 py-1.5 text-xs text-gray-200">
+        <select id="contactBulkSegment" class="bg-surface border border-dark-border rounded-lg px-2 py-1.5 text-xs text-gray-200">
             <option value="">Add to segment</option>${addOptions}<option value="__new">New segment...</option>
         </select>
-        ${seg ? `<button type="button" data-contact-act="bulk-remove-segment" class="px-3 py-1.5 text-xs rounded-lg border border-dark-border text-gray-300 hover:text-white hover:bg-white/5">Remove from ${escapeHtml(seg.name)}</button>` : ''}
-        <button type="button" data-contact-act="bulk-unsubscribe" class="px-3 py-1.5 text-xs rounded-lg border border-dark-border text-gray-300 hover:text-white hover:bg-white/5">Stop emailing</button>
+        ${seg ? `<button type="button" data-contact-act="bulk-remove-segment" class="px-3 py-1.5 text-xs rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5">Remove from ${escapeHtml(seg.name)}</button>` : ''}
+        <button type="button" data-contact-act="bulk-unsubscribe" class="px-3 py-1.5 text-xs rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5">Stop emailing</button>
         <button type="button" data-contact-act="bulk-delete" class="px-3 py-1.5 text-xs rounded-lg text-gray-500 hover:text-red-400 hover:bg-red-900/10">Delete</button>`;
 }
 

@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,19 +8,18 @@
     <link rel="icon" href="/static/brand/images/logo.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
         .font-heading { font-family: 'Space Grotesk', sans-serif; }
     </style>
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}" />
 </head>
 {% comment %}
 Django serves this for every PermissionDenied, public site and panel alike, so
 it stands alone: no panel shell, which a signed-out visitor could not use anyway.
 {% endcomment %}
-<body class="bg-[#06090F] text-white min-h-screen flex items-center justify-center p-4 sm:p-6">
-    <main class="w-full max-w-md bg-[#0D121D] border border-white/10 rounded-2xl shadow-2xl p-6 sm:p-8 relative overflow-hidden">
-        <div class="absolute -top-24 -right-24 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+<body class="bg-background text-primaryText min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <main class="flat-card w-full max-w-md p-6 sm:p-8 relative">
 
         <div class="relative">
             <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 flex items-center justify-center text-lg mb-5">
@@ -27,25 +27,25 @@ it stands alone: no panel shell, which a signed-out visitor could not use anyway
             </div>
             <h1 class="text-2xl font-bold font-heading mb-2">You don't have access to this page</h1>
             {% if user.is_authenticated %}
-            <p class="text-sm text-gray-400 mb-6">
-                You are signed in as <span class="text-gray-200 break-all">{{ user.email|default:user.username }}</span>,
+            <p class="text-sm text-secondaryText mb-6">
+                You are signed in as <span class="text-primaryText break-all">{{ user.email|default:user.username }}</span>,
                 but your groups don't include this area. If you need it, ask an administrator to add you to a group in Staff &amp; Groups.
             </p>
             {% else %}
-            <p class="text-sm text-gray-400 mb-6">Sign in with an account that has access to this area.</p>
+            <p class="text-sm text-secondaryText mb-6">Sign in with an account that has access to this area.</p>
             {% endif %}
 
             <div class="flex flex-col sm:flex-row gap-3">
                 {% if user.is_authenticated %}
                     {% if user.is_staff %}
-                    <a href="/admin-panel/" class="flex-1 text-center bg-blue-600 hover:bg-blue-500 font-semibold px-5 py-3 rounded-xl transition-colors text-sm">Back to the panel</a>
+                    <a href="/admin-panel/" class="btn-primary flex-1">Back to the panel</a>
                     {% else %}
-                    <a href="/" class="flex-1 text-center bg-blue-600 hover:bg-blue-500 font-semibold px-5 py-3 rounded-xl transition-colors text-sm">Go to the website</a>
+                    <a href="/" class="btn-primary flex-1">Go to the website</a>
                     {% endif %}
                 {% else %}
-                <a href="/login/?next={{ request.path|urlencode }}" class="flex-1 text-center bg-blue-600 hover:bg-blue-500 font-semibold px-5 py-3 rounded-xl transition-colors text-sm">Sign in</a>
+                <a href="/login/?next={{ request.path|urlencode }}" class="btn-primary flex-1">Sign in</a>
                 {% endif %}
-                <a href="javascript:history.back()" class="flex-1 text-center border border-white/10 text-gray-300 hover:text-white hover:bg-white/5 px-5 py-3 rounded-xl transition-colors text-sm">Go back</a>
+                <a href="javascript:history.back()" class="btn-secondary flex-1">Go back</a>
             </div>
         </div>
     </main>

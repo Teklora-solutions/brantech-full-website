@@ -12,29 +12,29 @@
 <style>
     .ql-toolbar.ql-snow,
     .ql-container.ql-snow {
-        border-color: rgba(255, 255, 255, 0.08);
+        border-color: var(--border-color);
     }
 
     .ql-toolbar.ql-snow .ql-stroke {
-        stroke: #9ca3af;
+        stroke: var(--text-secondary);
     }
 
     .ql-toolbar.ql-snow .ql-fill {
-        fill: #9ca3af;
+        fill: var(--text-secondary);
     }
 
     .ql-toolbar.ql-snow .ql-picker-label {
-        color: #9ca3af;
+        color: var(--text-secondary);
     }
 
     .ql-editor {
-        background: #06090F;
-        color: #e5e7eb;
+        background: var(--bg-primary);
+        color: var(--text-primary);
         min-height: 220px;
     }
 
     .ql-editor.ql-blank::before {
-        color: #6b7280;
+        color: var(--text-tertiary);
     }
 </style>
 {% endblock %}
@@ -42,7 +42,7 @@
 {% block sidebar_modes %}
 <nav id="mailSidebar" class="flex-1 overflow-y-auto py-4 px-3 space-y-1" aria-label="Mail">
     <button type="button" id="mailExit"
-        class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+        class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium rounded-lg text-secondaryText hover:text-primaryText hover:bg-white/5 transition-colors"
         title="Back to the panel">
         <i class="fas fa-arrow-left w-6 text-center mr-3"></i><span class="nav-label">Back to panel</span>
     </button>
@@ -75,7 +75,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
             <!-- Stat Card 1: Total Blogs -->
-            <div class="clean-card rounded-2xl p-5 sm:p-6 relative overflow-hidden group hover:border-brandBlue/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-5 sm:p-6 relative overflow-hidden group hover:border-brandBlue/40 transition-all duration-300">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-secondaryText">Total Blogs</span>
                     <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center text-sm">
@@ -86,7 +86,7 @@
             </div>
 
             <!-- Stat Card 2: Total Blog Views -->
-            <div class="clean-card rounded-2xl p-5 sm:p-6 relative overflow-hidden group hover:border-brandWarm/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-5 sm:p-6 relative overflow-hidden group hover:border-brandWarm/40 transition-all duration-300">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-secondaryText">Blog Views</span>
                     <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm">
@@ -97,7 +97,7 @@
             </div>
 
             <!-- Stat Card 3: Active Projects -->
-            <div class="clean-card rounded-2xl p-5 sm:p-6 relative overflow-hidden group hover:border-indigo-500/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-5 sm:p-6 relative overflow-hidden group hover:border-indigo-500/40 transition-all duration-300">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-secondaryText">Active Projects</span>
                     <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-sm">
@@ -108,7 +108,7 @@
             </div>
 
             <!-- Stat Card 4: Total Events -->
-            <div class="clean-card rounded-2xl p-5 sm:p-6 relative overflow-hidden group hover:border-violet-500/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-5 sm:p-6 relative overflow-hidden group hover:border-violet-500/40 transition-all duration-300">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-secondaryText">Total Events</span>
                     <div class="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-400 flex items-center justify-center text-sm">
@@ -119,7 +119,7 @@
             </div>
 
             <!-- Stat Card 5: Email Templates -->
-            <div class="clean-card rounded-2xl p-5 sm:p-6 relative overflow-hidden group hover:border-blue-500/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-5 sm:p-6 relative overflow-hidden group hover:border-blue-500/40 transition-all duration-300">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-secondaryText">Email Templates</span>
                     <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-sm">
@@ -130,7 +130,7 @@
             </div>
 
             <!-- Stat Card 6: Campaigns -->
-            <div class="clean-card rounded-2xl p-5 sm:p-6 relative overflow-hidden group hover:border-cyan-500/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-5 sm:p-6 relative overflow-hidden group hover:border-cyan-500/40 transition-all duration-300">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-secondaryText">Campaigns</span>
                     <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-sm">
@@ -141,7 +141,7 @@
             </div>
 
             <!-- Stat Card 7: Inquiries -->
-            <div class="clean-card rounded-2xl p-5 sm:p-6 relative overflow-hidden group hover:border-amber-500/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-5 sm:p-6 relative overflow-hidden group hover:border-amber-500/40 transition-all duration-300">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-secondaryText">Inquiries</span>
                     <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-sm">
@@ -152,7 +152,7 @@
             </div>
 
             <!-- Stat Card 8: Appointments -->
-            <div class="clean-card rounded-2xl p-5 sm:p-6 relative overflow-hidden group hover:border-teal-500/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-5 sm:p-6 relative overflow-hidden group hover:border-teal-500/40 transition-all duration-300">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-secondaryText">Appointments</span>
                     <div class="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center text-sm">
@@ -163,7 +163,7 @@
             </div>
 
             <!-- Stat Card 9: Total Likes -->
-            <div class="clean-card rounded-2xl p-5 sm:p-6 relative overflow-hidden group hover:border-rose-500/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-5 sm:p-6 relative overflow-hidden group hover:border-rose-500/40 transition-all duration-300">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-secondaryText">Total Likes</span>
                     <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center text-sm">
@@ -174,7 +174,7 @@
             </div>
 
             <!-- Stat Card 10: Total Comments -->
-            <div class="clean-card rounded-2xl p-5 sm:p-6 relative overflow-hidden group hover:border-emerald-500/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-5 sm:p-6 relative overflow-hidden group hover:border-emerald-500/40 transition-all duration-300">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-semibold uppercase tracking-wider text-secondaryText">Total Comments</span>
                     <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm">
@@ -188,9 +188,8 @@
         <!-- Charts Section -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             <!-- Chart 1: Top Blogs by View Count -->
-            <div class="clean-card rounded-2xl p-6 hover:border-brandBlue/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-6 hover:border-brandBlue/40 transition-all duration-300">
                 <h3 class="text-base font-bold text-primaryText font-heading mb-4 flex items-center gap-2">
-                    <i class="fas fa-chart-bar text-brandBlue"></i>
                     <span>Top Performing Blog Posts</span>
                 </h3>
                 <div class="relative h-64 w-full">
@@ -199,9 +198,8 @@
             </div>
 
             <!-- Chart 2: Appointments by Status -->
-            <div class="clean-card rounded-2xl p-6 hover:border-brandWarm/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-6 hover:border-brandWarm/40 transition-all duration-300">
                 <h3 class="text-base font-bold text-primaryText font-heading mb-4 flex items-center gap-2">
-                    <i class="fas fa-chart-pie text-brandWarm"></i>
                     <span>Appointments Breakdown</span>
                 </h3>
                 <div class="relative h-64 w-full flex items-center justify-center">
@@ -210,9 +208,8 @@
             </div>
 
             <!-- Chart 3: Inquiries by Status -->
-            <div class="clean-card rounded-2xl p-6 hover:border-amber-500/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-6 hover:border-amber-500/40 transition-all duration-300">
                 <h3 class="text-base font-bold text-primaryText font-heading mb-4 flex items-center gap-2">
-                    <i class="fas fa-chart-line text-amber-400"></i>
                     <span>Inquiries by Status</span>
                 </h3>
                 <div class="relative h-64 w-full flex items-center justify-center">
@@ -221,9 +218,8 @@
             </div>
 
             <!-- Chart 4: Campaigns Overview -->
-            <div class="clean-card rounded-2xl p-6 hover:border-cyan-500/40 transition-all duration-300">
+            <div class="flat-card rounded-lg p-6 hover:border-cyan-500/40 transition-all duration-300">
                 <h3 class="text-base font-bold text-primaryText font-heading mb-4 flex items-center gap-2">
-                    <i class="fas fa-envelope text-cyan-400"></i>
                     <span>Campaigns Overview</span>
                 </h3>
                 <div class="relative h-64 w-full flex items-center justify-center">

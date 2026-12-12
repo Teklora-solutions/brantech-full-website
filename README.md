@@ -69,6 +69,12 @@ python manage.py seed_team_invitations
 python manage.py runserver 127.0.0.1:8000
 ```
 
+> **Frontend CSS build (Option B):** `brand/css/app.css` is compiled Tailwind output and is committed, so no Node is needed to run the site. After adding/removing utility classes in templates or static JS, rebuild and commit the result:
+> ```bash
+> cd brandtechsolution/frontend && npm install && npm run build
+> ```
+> Freshness check: `npm run build && git diff --exit-code -- ../brand/static/brand/css/app.css`.
+
 > **Running local Celery workers (outside Docker):**  
 > If testing asynchronous background queues locally, run:  
 > `celery -A brandtechsolution worker -l info` (General worker)  

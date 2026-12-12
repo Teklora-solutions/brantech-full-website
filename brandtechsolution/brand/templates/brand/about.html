@@ -18,31 +18,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        background: 'var(--bg-primary)',
-                        surface: 'var(--bg-card)',
-                        primaryText: 'var(--text-primary)',
-                        secondaryText: 'var(--text-secondary)',
-                        brandBlue: 'var(--brand-blue)',
-                        brandWarm: 'var(--brand-warm)',
-                        borderLight: 'var(--border-color)'
-                    }
-                }
-            }
-        }
-    </script>
 
-    <link rel="stylesheet" href="{% static 'brand/css/redesign.css' %}?v=2.2.9" />
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}" />
     <link rel="stylesheet" href="{% static 'brand/css/chat-assistant.css' %}" />
 
     <style>
@@ -52,41 +29,19 @@
             font-family: var(--font-heading) !important;
         }
 
-        .ambient-glow-about {
-            position: absolute;
-            top: 2%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 900px;
-            max-width: 100vw;
-            height: 550px;
-            background: radial-gradient(circle, rgba(0, 122, 255, 0.16) 0%, rgba(0, 255, 148, 0.1) 50%, transparent 75%);
-            filter: blur(110px);
-            pointer-events: none;
-            z-index: 0;
-        }
 
         .about-section-card {
             scroll-margin-top: 110px;
             transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .about-section-card:hover {
-            border-color: rgba(0, 255, 148, 0.35) !important;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
-        }
 
         .partner-card-vibrant {
             transition: all 0.3s ease;
         }
-        .partner-card-vibrant:hover {
-            border-color: rgba(0, 255, 148, 0.5) !important;
-            transform: translateY(-5px);
-            background: rgba(10, 18, 36, 0.95);
-        }
 
         .img-zoom-container {
             overflow: hidden;
-            border-radius: 20px;
+            border-radius: 10px;
         }
         .img-zoom-container img {
             transition: transform 0.5s ease;
@@ -101,16 +56,14 @@
     <!-- Header Inheritance -->
     {% include 'brand/header.html' %}
 
-    <div class="ambient-glow-about"></div>
 
     <main class="relative z-10 pt-28 sm:pt-36 pb-24 space-y-16 sm:space-y-24">
 
         <!-- HERO SECTION WITH RICH VIBRANT IMAGERY -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div class="text-center space-y-6">
-                <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gray-100 border border-borderLight backdrop-blur-md max-w-[90vw]">
-                    <span class="w-2.5 h-2.5 rounded-full bg-brandWarm animate-pulse shrink-0"></span>
-                    <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brandWarm truncate">Teklora Company & Engineering Culture</span>
+                <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gray-100 border border-borderLight max-w-[90vw]">
+                    <span class="eyebrow text-[11px] sm:text-xs truncate">Teklora Company & Engineering Culture</span>
                 </div>
 
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight about-hero-title max-w-4xl mx-auto">
@@ -125,7 +78,7 @@
 
             <!-- Hero Image Showcase Grid (4-Photo Gallery) -->
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
-                <div class="img-zoom-container border border-borderLight h-64 relative group shadow-2xl">
+                <div class="img-zoom-container border border-borderLight h-64 relative group shadow-sm">
                     <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&auto=format&fit=crop&q=80" alt="Teklora Engineering Team" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                         <span class="text-[11px] font-bold text-brandWarm uppercase tracking-wider">ENGINEERING CULTURE</span>
@@ -133,7 +86,7 @@
                     </div>
                 </div>
 
-                <div class="img-zoom-container border border-borderLight h-64 relative group shadow-2xl">
+                <div class="img-zoom-container border border-borderLight h-64 relative group shadow-sm">
                     <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900&auto=format&fit=crop&q=80" alt="Tech Innovation Lab" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                         <span class="text-[11px] font-bold text-[#007AFF] uppercase tracking-wider">VOLUNTEER & LEARN</span>
@@ -141,7 +94,7 @@
                     </div>
                 </div>
 
-                <div class="img-zoom-container border border-borderLight h-64 relative group shadow-2xl">
+                <div class="img-zoom-container border border-borderLight h-64 relative group shadow-sm">
                     <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=900&auto=format&fit=crop&q=80" alt="Global Digital Systems" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                         <span class="text-[11px] font-bold text-purple-400 uppercase tracking-wider">PARTNERSHIPS</span>
@@ -149,7 +102,7 @@
                     </div>
                 </div>
 
-                <div class="img-zoom-container border border-borderLight h-64 relative group shadow-2xl">
+                <div class="img-zoom-container border border-borderLight h-64 relative group shadow-sm">
                     <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=900&auto=format&fit=crop&q=80" alt="Software Architecture Workshop" class="w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-end">
                         <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">SYSTEM RIGOR</span>
@@ -162,7 +115,7 @@
             <div class="grid lg:grid-cols-12 gap-8 items-center pt-4">
                 
                 <!-- Left: Audio / Video Media Player Card -->
-                <div class="lg:col-span-7 clean-card p-6 rounded-3xl border border-borderLight space-y-6 relative overflow-hidden">
+                <div class="lg:col-span-7 flat-card p-6 rounded-xl border border-borderLight space-y-6 relative overflow-hidden">
                     <div class="flex items-center justify-between pb-4 border-b border-gray-200">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-full bg-brandWarm/10 text-brandWarm flex items-center justify-center text-lg border border-brandWarm/20">
@@ -186,7 +139,7 @@
                     </div>
 
                     <!-- Audio Player Box -->
-                    <div id="media-audio" class="p-4 rounded-2xl bg-surface border border-gray-200 space-y-3">
+                    <div id="media-audio" class="p-4 rounded-lg bg-surface border border-gray-200 space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-semibold text-primaryText">Audio Briefing: Strategy & Tech Alignment</span>
                             <span class="text-xs font-mono text-brandWarm">MP4 AUDIO</span>
@@ -198,7 +151,7 @@
                     </div>
 
                     <!-- Video Player Box -->
-                    <div id="media-video" class="hidden rounded-2xl overflow-hidden border border-borderLight bg-black aspect-video">
+                    <div id="media-video" class="hidden rounded-lg overflow-hidden border border-borderLight bg-black aspect-video">
                         <video controls preload="none" class="w-full h-full object-cover">
                             <source src="{% static 'brand/images/TekLora__From_Idea_to_Impact.mp4' %}" type="video/mp4">
                             Your browser does not support video playback.
@@ -208,25 +161,25 @@
 
                 <!-- Right: Company Metrics Bar -->
                 <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-                    <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-1 shadow-lg">
+                    <div class="p-5 rounded-lg bg-surface border border-borderLight space-y-1 shadow-sm">
                         <div class="text-2xl sm:text-3xl font-bold text-primaryText font-heading">8+</div>
                         <div class="text-xs text-brandWarm font-semibold">Enterprise Systems Deployed</div>
                         <p class="text-xs text-gray-500">SaaS, SMS & WhatsApp Commerce</p>
                     </div>
 
-                    <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-1 shadow-lg">
+                    <div class="p-5 rounded-lg bg-surface border border-borderLight space-y-1 shadow-sm">
                         <div class="text-2xl sm:text-3xl font-bold text-primaryText font-heading">99.999%</div>
                         <div class="text-xs text-[#007AFF] font-semibold">Uptime SLA Target</div>
                         <p class="text-xs text-gray-500">High-concurrency infrastructure</p>
                     </div>
 
-                    <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-1 shadow-lg">
+                    <div class="p-5 rounded-lg bg-surface border border-borderLight space-y-1 shadow-sm">
                         <div class="text-2xl sm:text-3xl font-bold text-primaryText font-heading">100%</div>
                         <div class="text-xs text-purple-400 font-semibold">Hands-on Mentorship</div>
                         <p class="text-xs text-gray-500">Volunteer learning program</p>
                     </div>
 
-                    <div class="p-5 rounded-2xl bg-surface border border-borderLight space-y-1 shadow-lg">
+                    <div class="p-5 rounded-lg bg-surface border border-borderLight space-y-1 shadow-sm">
                         <div class="text-2xl sm:text-3xl font-bold text-primaryText font-heading">Open</div>
                         <div class="text-xs text-emerald-400 font-semibold">Strategic Partnerships</div>
                         <p class="text-xs text-gray-500">Enterprise & institutional co-dev</p>
@@ -240,10 +193,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
 
             <!-- SECTION 1: OUR ORIGIN & HERITAGE (#story) WITH PICTURE GALLERY -->
-            <section id="story" class="about-section-card clean-card p-6 sm:p-10 rounded-3xl border border-borderLight space-y-8">
+            <section id="story" class="about-section-card flat-card p-6 sm:p-10 rounded-xl border border-borderLight space-y-8">
                 <div class="space-y-2 pb-6 border-b border-gray-200">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandWarm/10 text-brandWarm border border-brandWarm/20 text-xs font-bold uppercase tracking-wider">
-                        <i class="fas fa-compass"></i> Company Origins
+                    <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandWarm/10 text-brandWarm border border-brandWarm/20 text-xs font-bold uppercase tracking-wider">
+                        Company Origins
                     </div>
                     <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                         Our Evolution & Journey
@@ -255,7 +208,7 @@
 
                 <!-- Story Photo Gallery Row -->
                 <div class="grid sm:grid-cols-2 gap-6">
-                    <div class="img-zoom-container border border-borderLight h-64 relative group shadow-xl">
+                    <div class="img-zoom-container border border-borderLight h-64 relative group shadow-sm">
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=900&auto=format&fit=crop&q=80" alt="Early Inception Coding Session" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
                             <span class="text-[11px] font-bold text-brandWarm uppercase tracking-wider">HERITAGE PHOTO</span>
@@ -263,7 +216,7 @@
                         </div>
                     </div>
 
-                    <div class="img-zoom-container border border-borderLight h-64 relative group shadow-xl">
+                    <div class="img-zoom-container border border-borderLight h-64 relative group shadow-sm">
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&auto=format&fit=crop&q=80" alt="Scaling Deployed Systems" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
                             <span class="text-[11px] font-bold text-[#007AFF] uppercase tracking-wider">PLATFORM SCALING</span>
@@ -273,7 +226,7 @@
                 </div>
 
                 <div class="grid md:grid-cols-3 gap-6 pt-2">
-                    <div class="p-6 rounded-2xl bg-surface border border-borderLight space-y-3">
+                    <div class="p-6 rounded-lg bg-surface border border-borderLight space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-[#007AFF]/10 text-[#007AFF] flex items-center justify-center font-bold text-sm">01</div>
                         <h3 class="text-lg font-bold text-primaryText font-heading">The Spark & Origin</h3>
                         <p class="text-xs text-secondaryText leading-relaxed">
@@ -281,7 +234,7 @@
                         </p>
                     </div>
 
-                    <div class="p-6 rounded-2xl bg-surface border border-borderLight space-y-3">
+                    <div class="p-6 rounded-lg bg-surface border border-borderLight space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-brandWarm/10 text-brandWarm flex items-center justify-center font-bold text-sm">02</div>
                         <h3 class="text-lg font-bold text-primaryText font-heading">Platform Deployments</h3>
                         <p class="text-xs text-secondaryText leading-relaxed">
@@ -289,7 +242,7 @@
                         </p>
                     </div>
 
-                    <div class="p-6 rounded-2xl bg-surface border border-borderLight space-y-3">
+                    <div class="p-6 rounded-lg bg-surface border border-borderLight space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold text-sm">03</div>
                         <h3 class="text-lg font-bold text-primaryText font-heading">Spatial & AI Frontier</h3>
                         <p class="text-xs text-secondaryText leading-relaxed">
@@ -301,10 +254,10 @@
 
 
             <!-- SECTION 2: MISSION, VISION & CORE VALUES (#mission) WITH PICTURE ACCENTS -->
-            <section id="mission" class="about-section-card clean-card p-6 sm:p-10 rounded-3xl border border-borderLight space-y-8">
+            <section id="mission" class="about-section-card flat-card p-6 sm:p-10 rounded-xl border border-borderLight space-y-8">
                 <div class="space-y-2 pb-6 border-b border-gray-200">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#007AFF]/10 text-[#007AFF] border border-[#007AFF]/20 text-xs font-bold uppercase tracking-wider">
-                        <i class="fas fa-bullseye"></i> Core Pillars
+                    <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#007AFF]/10 text-[#007AFF] border border-[#007AFF]/20 text-xs font-bold uppercase tracking-wider">
+                        Core Pillars
                     </div>
                     <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                         Mission, Vision & Engineering Values
@@ -316,7 +269,7 @@
 
                 <!-- Mission Photo Accent Gallery -->
                 <div class="grid sm:grid-cols-2 gap-6">
-                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
+                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-sm">
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&auto=format&fit=crop&q=80" alt="High-Security Server Infrastructure" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
                             <span class="text-[11px] font-bold text-[#007AFF] uppercase tracking-wider">INFRASTRUCTURE RIGOR</span>
@@ -324,7 +277,7 @@
                         </div>
                     </div>
 
-                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
+                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-sm">
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=900&auto=format&fit=crop&q=80" alt="Human-Centric UX Design" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
                             <span class="text-[11px] font-bold text-brandWarm uppercase tracking-wider">HUMAN-CENTRIC UX</span>
@@ -334,7 +287,7 @@
                 </div>
 
                 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
-                    <div class="p-5 rounded-2xl bg-surface border border-gray-200 space-y-3">
+                    <div class="p-5 rounded-lg bg-surface border border-gray-200 space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-brandWarm/10 text-brandWarm flex items-center justify-center text-lg">
                             <i class="fas fa-lightbulb"></i>
                         </div>
@@ -344,7 +297,7 @@
                         </p>
                     </div>
 
-                    <div class="p-5 rounded-2xl bg-surface border border-gray-200 space-y-3">
+                    <div class="p-5 rounded-lg bg-surface border border-gray-200 space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-[#007AFF]/10 text-[#007AFF] flex items-center justify-center text-lg">
                             <i class="fas fa-shield-alt"></i>
                         </div>
@@ -354,7 +307,7 @@
                         </p>
                     </div>
 
-                    <div class="p-5 rounded-2xl bg-surface border border-gray-200 space-y-3">
+                    <div class="p-5 rounded-lg bg-surface border border-gray-200 space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg">
                             <i class="fas fa-users-gear"></i>
                         </div>
@@ -364,7 +317,7 @@
                         </p>
                     </div>
 
-                    <div class="p-5 rounded-2xl bg-surface border border-gray-200 space-y-3">
+                    <div class="p-5 rounded-lg bg-surface border border-gray-200 space-y-3">
                         <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg">
                             <i class="fas fa-bolt"></i>
                         </div>
@@ -380,12 +333,12 @@
             <!-- ============================================================ -->
             <!-- SECTION 3: STRATEGIC PARTNERSHIPS (#partnerships) -->
             <!-- ============================================================ -->
-            <section id="partnerships" class="about-section-card clean-card p-6 sm:p-10 rounded-3xl border border-borderLight bg-surface space-y-10 shadow-2xl shadow-brandBlue/5">
+            <section id="partnerships" class="about-section-card flat-card p-6 sm:p-10 rounded-xl border border-borderLight bg-surface space-y-10 shadow-sm shadow-brandBlue/5">
                 
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-borderLight">
                     <div class="space-y-2">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brandWarm/15 text-brandWarm border border-borderLight text-xs font-bold uppercase tracking-wider">
-                            <i class="fas fa-handshake"></i> Strategic Partnerships & Growth
+                        <div class="eyebrow inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brandWarm/15 text-brandWarm border border-borderLight text-xs font-bold uppercase tracking-wider">
+                            Strategic Partnerships & Growth
                         </div>
                         <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                             We Are Open to Strategic Partnerships!
@@ -396,7 +349,7 @@
                     </div>
 
                     <!-- Direct Redirect to Contact Page -->
-                    <a href="{% url 'contacts' %}#book" class="btn-premium btn-premium-primary py-3 px-6 text-xs font-bold shrink-0 self-start lg:self-auto flex items-center gap-2">
+                    <a href="{% url 'contacts' %}#book" class="btn-primary py-3 px-6 text-xs font-bold shrink-0 self-start lg:self-auto flex items-center gap-2">
                         <span>Partner With Us</span>
                         <i class="fas fa-arrow-right text-[11px]"></i>
                     </a>
@@ -404,7 +357,7 @@
 
                 <!-- Partnership Visual Photo Row -->
                 <div class="grid sm:grid-cols-2 gap-6">
-                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
+                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-sm">
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&auto=format&fit=crop&q=80" alt="Enterprise Partnership Strategy" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
                             <span class="text-[11px] font-bold text-brandWarm uppercase tracking-wider">ENTERPRISE ALLIANCES</span>
@@ -412,7 +365,7 @@
                         </div>
                     </div>
 
-                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
+                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-sm">
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&auto=format&fit=crop&q=80" alt="Academic & University Collaboration" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
                             <span class="text-[11px] font-bold text-[#007AFF] uppercase tracking-wider">ACADEMIC & ODEL ALLIANCES</span>
@@ -430,7 +383,7 @@
                     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
                         
                         <!-- Way 1 -->
-                        <div class="partner-card-vibrant p-5 rounded-2xl bg-surface border border-borderLight space-y-3">
+                        <div class="partner-card-vibrant p-5 rounded-lg bg-surface border border-borderLight space-y-3">
                             <div class="w-10 h-10 rounded-xl bg-brandWarm/10 text-brandWarm flex items-center justify-center text-lg border border-brandWarm/20">
                                 <i class="fas fa-building-user"></i>
                             </div>
@@ -441,7 +394,7 @@
                         </div>
 
                         <!-- Way 2 -->
-                        <div class="partner-card-vibrant p-5 rounded-2xl bg-surface border border-borderLight space-y-3">
+                        <div class="partner-card-vibrant p-5 rounded-lg bg-surface border border-borderLight space-y-3">
                             <div class="w-10 h-10 rounded-xl bg-[#007AFF]/10 text-[#007AFF] flex items-center justify-center text-lg border border-[#007AFF]/20">
                                 <i class="fas fa-graduation-cap"></i>
                             </div>
@@ -452,7 +405,7 @@
                         </div>
 
                         <!-- Way 3 -->
-                        <div class="partner-card-vibrant p-5 rounded-2xl bg-surface border border-borderLight space-y-3">
+                        <div class="partner-card-vibrant p-5 rounded-lg bg-surface border border-borderLight space-y-3">
                             <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg border border-purple-500/20">
                                 <i class="fas fa-store"></i>
                             </div>
@@ -463,7 +416,7 @@
                         </div>
 
                         <!-- Way 4 -->
-                        <div class="partner-card-vibrant p-5 rounded-2xl bg-surface border border-borderLight space-y-3">
+                        <div class="partner-card-vibrant p-5 rounded-lg bg-surface border border-borderLight space-y-3">
                             <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg border border-amber-500/20">
                                 <i class="fas fa-landmark"></i>
                             </div>
@@ -477,13 +430,13 @@
                 </div>
 
                 <!-- Prominent Partnership Callout Banner -->
-                <div class="p-6 sm:p-8 rounded-2xl bg-gray-50 border border-borderLight flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="p-6 sm:p-8 rounded-lg bg-gray-50 border border-borderLight flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div class="space-y-1 text-left">
                         <h4 class="text-lg font-bold text-primaryText font-heading">Ready to Explore a Strategic Alliance?</h4>
                         <p class="text-xs text-secondaryText">Visit our dedicated Partnerships page to explore open tracks, eligibility, and collaborate with us.</p>
                     </div>
 
-                    <a href="{% url 'partnerships' %}" class="btn-premium btn-premium-primary py-3 px-6 text-xs font-bold shrink-0">
+                    <a href="{% url 'partnerships' %}" class="btn-primary py-3 px-6 text-xs font-bold shrink-0">
                         Explore Partnerships &amp; CSR Hub →
                     </a>
                 </div>
@@ -492,11 +445,11 @@
             <!-- ============================================================ -->
             <!-- SECTION 4: COMMUNITY & CSR (#csr) -->
             <!-- ============================================================ -->
-            <section id="csr" class="about-section-card clean-card p-6 sm:p-10 rounded-3xl border border-amber-500/30 space-y-8 bg-surface mb-16 shadow-lg shadow-amber-500/5">
+            <section id="csr" class="about-section-card flat-card p-6 sm:p-10 rounded-xl border border-amber-500/30 space-y-8 bg-surface mb-16 shadow-sm">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-borderLight">
                     <div class="space-y-2">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 text-xs font-bold uppercase tracking-wider">
-                            <i class="fas fa-hand-holding-heart"></i> Corporate Social Responsibility
+                        <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 text-xs font-bold uppercase tracking-wider">
+                            Corporate Social Responsibility
                         </div>
                         <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                             Impacting Children &amp; Spreading the Gospel
@@ -506,7 +459,7 @@
                         </p>
                     </div>
                     <div class="shrink-0">
-                        <a href="{% url 'partnerships' %}#csr-section" class="btn-premium btn-premium-primary py-2.5 px-5 text-xs font-bold">
+                        <a href="{% url 'partnerships' %}#csr-section" class="btn-primary py-2.5 px-5 text-xs font-bold">
                             Full CSR Initiatives &rarr;
                         </a>
                     </div>
@@ -514,7 +467,7 @@
 
                 <div class="grid sm:grid-cols-2 gap-5">
                     <!-- Initiative 1: Touching Children's Lives -->
-                    <div class="p-5 rounded-2xl bg-gray-50 border border-borderLight space-y-3 hover:shadow-md transition-shadow">
+                    <div class="p-5 rounded-lg bg-gray-50 border border-borderLight space-y-3 hover:shadow-md transition-shadow">
                         <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg">
                             <i class="fas fa-children"></i>
                         </div>
@@ -525,7 +478,7 @@
                     </div>
 
                     <!-- Initiative 2: Spreading the Gospel -->
-                    <div class="p-5 rounded-2xl bg-gray-50 border border-borderLight space-y-3 hover:shadow-md transition-shadow">
+                    <div class="p-5 rounded-lg bg-gray-50 border border-borderLight space-y-3 hover:shadow-md transition-shadow">
                         <div class="w-10 h-10 rounded-xl bg-brandWarm/10 text-brandWarm flex items-center justify-center text-lg">
                             <i class="fas fa-bible"></i>
                         </div>
@@ -540,11 +493,11 @@
             <!-- ============================================================ -->
             <!-- SECTION 5: CAREERS & VOLUNTEER FELLOWSHIP PROGRAM (#careers) -->
             <!-- ============================================================ -->
-            <section id="careers" class="about-section-card clean-card p-6 sm:p-10 rounded-3xl border border-sky-500/30 space-y-8">
+            <section id="careers" class="about-section-card flat-card p-6 sm:p-10 rounded-xl border border-sky-500/30 space-y-8">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-gray-200">
                     <div class="space-y-2">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 text-xs font-bold uppercase tracking-wider">
-                            <i class="fas fa-briefcase"></i> Careers & Fellowship
+                        <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 text-xs font-bold uppercase tracking-wider">
+                            Careers & Fellowship
                         </div>
                         <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                             Build Your Future at Teklora
@@ -555,10 +508,10 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto">
-                        <a href="{% url 'careers' %}" class="btn-premium btn-premium-primary py-3 px-5 text-xs font-bold shadow-lg shadow-brandBlue/20">
+                        <a href="{% url 'careers' %}" class="btn-primary py-3 px-5 text-xs font-bold shadow-sm shadow-brandBlue/20">
                             <i class="fas fa-arrow-up-right-from-square mr-1.5"></i> View Open Roles
                         </a>
-                        <a href="{% url 'contacts' %}" class="btn-premium btn-premium-secondary py-3 px-5 text-xs font-bold">
+                        <a href="{% url 'contacts' %}" class="btn-secondary py-3 px-5 text-xs font-bold">
                             Apply to Volunteer
                         </a>
                     </div>
@@ -566,7 +519,7 @@
 
                 <!-- Volunteer Photo Gallery Row -->
                 <div class="grid sm:grid-cols-2 gap-6">
-                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
+                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-sm">
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531498860502-7c67cf02f657?w=900&auto=format&fit=crop&q=80" alt="Mentorship Coding Session" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
                             <span class="text-[11px] font-bold text-sky-400 uppercase tracking-wider">HANDS-ON MENTORSHIP</span>
@@ -574,7 +527,7 @@
                         </div>
                     </div>
 
-                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-xl">
+                    <div class="img-zoom-container border border-borderLight h-56 relative group shadow-sm">
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&auto=format&fit=crop&q=80" alt="Real-World Product Learning" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 flex flex-col justify-end">
                             <span class="text-[11px] font-bold text-brandWarm uppercase tracking-wider">REAL-WORLD IMPACT</span>
@@ -585,7 +538,7 @@
 
                 <!-- Volunteer Focus Areas Grid -->
                 <div class="grid sm:grid-cols-3 gap-6 pt-2">
-                    <div class="p-6 rounded-2xl bg-surface border border-borderLight space-y-3 text-left">
+                    <div class="p-6 rounded-lg bg-surface border border-borderLight space-y-3 text-left">
                         <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-xl border border-sky-500/20">
                             <i class="fas fa-laptop-code"></i>
                         </div>
@@ -595,7 +548,7 @@
                         </p>
                     </div>
 
-                    <div class="p-6 rounded-2xl bg-surface border border-borderLight space-y-3 text-left">
+                    <div class="p-6 rounded-lg bg-surface border border-borderLight space-y-3 text-left">
                         <div class="w-12 h-12 rounded-xl bg-brandWarm/10 text-brandWarm flex items-center justify-center text-xl border border-brandWarm/20">
                             <i class="fas fa-brain"></i>
                         </div>
@@ -605,7 +558,7 @@
                         </p>
                     </div>
 
-                    <div class="p-6 rounded-2xl bg-surface border border-borderLight space-y-3 text-left">
+                    <div class="p-6 rounded-lg bg-surface border border-borderLight space-y-3 text-left">
                         <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl border border-purple-500/20">
                             <i class="fas fa-palette"></i>
                         </div>

@@ -21,7 +21,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <!-- CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
     <style>
@@ -31,16 +30,16 @@
           *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
         }
         :root {
-            --brantech-blue: #007AFF;
-            --brantech-green: #00FF94;
-            --brantech-bg: #06090F;
-            --brantech-card: rgba(13, 18, 29, 0.4);
+            --brantech-blue: var(--brand-blue);
+            --brantech-green: var(--brand-warm);
+            --brantech-bg: var(--bg-primary);
+            --brantech-card: var(--bg-card);
         }
 
         html,
         body {
             background-color: var(--brantech-bg);
-            color: #ffffff;
+            color: var(--text-primary);
             font-family: 'Inter', sans-serif;
             overflow-x: hidden;
             width: 100%;
@@ -51,30 +50,17 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
-        .text-gradient {
-            background: linear-gradient(90deg, var(--brantech-blue), var(--brantech-green));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
 
         .bento-card {
             background: var(--brantech-card);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
             height: 100%;
             transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
             position: relative;
             overflow: hidden;
         }
 
-        .bento-card:hover {
-            transform: scale(1.02);
-            border-color: var(--brantech-blue);
-            background: rgba(13, 18, 29, 0.6);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
 
         .bento-card::before {
             content: '';
@@ -83,7 +69,7 @@
             left: 0;
             width: 4px;
             height: 0;
-            background: linear-gradient(to bottom, var(--brantech-blue), var(--brantech-green));
+            background: var(--brantech-blue);
             transition: height 0.4s ease;
         }
 
@@ -91,14 +77,6 @@
             height: 100%;
         }
 
-        .glow-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(120px);
-            z-index: -1;
-            opacity: 0.1;
-            pointer-events: none;
-        }
 
         .category-pill {
             display: inline-block;
@@ -132,16 +110,16 @@
         }
 
         .search-wrapper {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
             padding: 8px 20px;
             transition: all 0.3s ease;
         }
 
         .search-wrapper:focus-within {
             border-color: var(--brantech-blue);
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--bg-card-subtle);
         }
 
         /* Animation class */
@@ -150,9 +128,10 @@
             transform: translateY(30px);
         }
     </style>
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}" />
 </head>
 
-<body class="bg-[#06090F] text-primaryText">
+<body class="bg-background text-primaryText">
 
     <!-- Header -->
     {% include 'brand/header.html' %}
@@ -162,15 +141,13 @@
 
     <main class="relative min-h-screen">
         <!-- Floating Elements -->
-        <div class="glow-orb w-[800px] h-[800px] bg-blue-500 top-[-300px] left-[-200px]"></div>
-        <div class="glow-orb w-[600px] h-[600px] bg-green-500 bottom-[-200px] right-[-100px]"></div>
 
         <!-- HERO SECTION -->
         <section class="pt-12 md:pt-20 pb-8 overflow-hidden">
             <div class="container max-w-6xl mx-auto px-6 text-center">
                 <h1
                     class="text-4xl sm:text-5xl md:text-8xl font-bold mb-4 font-jakarta tracking-tight reveal-item break-words">
-                    Knowledge <span class="text-gradient">Hub.</span>
+                    Knowledge <span class="text-brandBlue">Hub.</span>
                 </h1>
                 <p class="text-base md:text-xl text-gray-400 max-w-2xl mx-auto mb-8 reveal-item">
                     Clear insights into how we work and help you build the future.

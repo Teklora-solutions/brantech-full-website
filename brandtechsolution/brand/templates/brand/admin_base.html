@@ -11,7 +11,7 @@
     <link rel="shortcut icon" href="{% static 'brand/images/logo.png' %}" type="image/png">
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -31,8 +31,7 @@
     </script>
 
     <!-- UI/UX CSS -->
-    <link rel="stylesheet" href="{% static 'brand/css/redesign.css' %}?v=2.2.9" />
-    <link rel="stylesheet" href="{% static 'brand/css/panel-light.css' %}?v=1.0.0" />
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}" />
 
     <!-- Toast notifications (replaces native alert/confirm) -->
     <link rel="stylesheet" href="{% static 'brand/css/toast.css' %}" />
@@ -41,49 +40,6 @@
     <!-- Markdown Parser -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        function themed(variable) {
-            return `color-mix(in srgb, var(${variable}) calc(<alpha-value> * 100%), transparent)`;
-        }
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        inter: ['Inter', 'sans-serif'],
-                        heading: ['Space Grotesk', 'sans-serif'],
-                    },
-                    // Each colour is a CSS variable that flips with the theme.
-                    // Wrapped in color-mix so opacity modifiers work: a bare
-                    // var() cannot take one, so bg-brand-blue/10 would draw
-                    // nothing at all.
-                    colors: {
-                        background: themed('--bg-primary'),
-                        surface: themed('--bg-card'),
-                        cardSubtle: themed('--bg-card-subtle'),
-                        primaryText: themed('--text-primary'),
-                        secondaryText: themed('--text-secondary'),
-                        brandBlue: themed('--brand-blue'),
-                        brandWarm: themed('--brand-warm'),
-                        borderLight: themed('--border-color'),
-                        dark: {
-                            bg: themed('--bg-primary'),
-                            card: themed('--bg-card'),
-                            border: themed('--border-color'),
-                        },
-                        brand: {
-                            blue: themed('--brand-blue'),
-                            green: themed('--brand-warm'),
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -91,14 +47,13 @@
             color: var(--text-secondary) !important;
         }
 
-        .glass-panel {
+        .flat-card {
             background: var(--bg-card) !important;
-            backdrop-filter: blur(12px);
             border: 1px solid var(--border-color) !important;
         }
 
         .nav-item.active {
-            background: rgba(56, 189, 248, 0.12) !important;
+            background: color-mix(in srgb, var(--brand-blue) 12%, transparent) !important;
             border-left: 3px solid var(--brand-blue) !important;
             color: var(--text-primary) !important;
         }
@@ -197,7 +152,7 @@
         <!-- Nav -->
         <nav id="mainNav" class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
             <a href="/admin-panel/?section=dashboard" id="nav-dashboard"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-tachometer-alt w-6 text-center mr-3"></i><span class="nav-label">Dashboard</span>
             </a>
             {% comment %}
@@ -211,12 +166,12 @@
             open the board, so it carries no gate. See _tasks.html.
             {% endcomment %}
             {% if request.user.is_staff %}
-            <a href="{% url 'library:index' %}" id="nav-library" class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+            <a href="{% url 'library:index' %}" id="nav-library" class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-book w-6 text-center mr-3"></i><span class="nav-label">Knowledge Library</span>
             </a>
             {% endif %}
             <a href="/admin-panel/?section=tasks" id="nav-tasks"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-list-check w-6 text-center mr-3"></i><span class="nav-label">Tasks</span>
                 {% comment %}
                 nav-label so the badge collapses with the other text. The
@@ -232,13 +187,13 @@
             {% endif %}
             {% if can.manage_blog %}
             <a href="/admin-panel/?section=blogs" id="nav-blogs"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-pen-nib w-6 text-center mr-3"></i><span class="nav-label">Blog Posts</span>
             </a>
             {% endif %}
             {% if can.manage_projects %}
             <a href="/admin-panel/?section=projects" id="nav-projects"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-diagram-project w-6 text-center mr-3"></i><span class="nav-label">Projects</span>
             </a>
             {% comment %}
@@ -247,36 +202,36 @@
             {% endif %}
             {% if can.manage_appointments %}
             <a href="/appointments/" id="nav-appointments"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors hover:text-white hover:bg-white/5">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors hover:text-primaryText hover:bg-white/5">
                 <i class="fas fa-calendar-check w-6 text-center mr-3"></i><span class="nav-label">Appointments</span>
             </a>
             {% endif %}
             {% if can.manage_blog %}
             <a href="/editorial/dashboard/" id="nav-editorial"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors hover:text-white hover:bg-white/5">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors hover:text-primaryText hover:bg-white/5">
                 <i class="fas fa-robot w-6 text-center mr-3"></i><span class="nav-label">AI Editorial</span>
             </a>
             {% endif %}
             <div class="pt-4 pb-2 px-4 text-xs font-semibold text-gray-600 uppercase tracking-wider sidebar-header">Communications</div>
             <a href="/admin-panel/?section=inbox" id="nav-inbox"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-inbox w-6 text-center mr-3"></i><span class="nav-label">Mail</span>
             </a>
             {% if can.manage_recipients %}
             <a href="/admin-panel/?section=contacts" id="nav-contacts"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-address-book w-6 text-center mr-3"></i><span class="nav-label">Contacts</span>
             </a>
             {% endif %}
             {% if can.manage_templates %}
             <a href="/admin-panel/?section=templates" id="nav-templates"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-file-lines w-6 text-center mr-3"></i><span class="nav-label">Templates</span>
             </a>
             {% endif %}
             {% if can.manage_campaigns %}
             <a href="/admin-panel/?section=campaigns" id="nav-campaigns"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-paper-plane w-6 text-center mr-3"></i><span class="nav-label">Campaigns</span>
             </a>
             {% endif %}
@@ -284,25 +239,25 @@
             <div class="pt-4 pb-2 px-4 text-xs font-semibold text-gray-600 uppercase tracking-wider sidebar-header">Administration</div>
             {% if can.manage_staff %}
             <a href="/admin-panel/?section=ai" id="nav-ai"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-microchip w-6 text-center mr-3 text-purple-400"></i><span class="nav-label">AI Configuration</span>
             </a>
             <a href="/admin-panel/?section=staff" id="nav-staff"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-users-gear w-6 text-center mr-3"></i><span class="nav-label">Staff &amp; Groups</span>
             </a>
             <a href="{% url 'admin-site-content' %}" id="nav-site-content"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-pen-to-square w-6 text-center mr-3"></i><span class="nav-label">Website Content</span>
             </a>
             <a href="{% url 'admin-partnerships' %}" id="nav-partnerships"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-handshake w-6 text-center mr-3"></i><span class="nav-label">Partnerships &amp; People</span>
             </a>
             {% endif %}
             {% if can.generate_api_keys %}
             <a href="/admin-panel/?section=developer" id="nav-developer"
-                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 transition-colors">
+                class="nav-item flex items-center px-4 py-3 text-sm font-medium rounded-lg text-secondaryText transition-colors">
                 <i class="fas fa-terminal w-6 text-center mr-3 text-emerald-400"></i><span class="nav-label">Developer &amp; Agents</span>
             </a>
             {% endif %}
@@ -318,7 +273,7 @@
         <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
 
         <!-- Sticky Top Navbar -->
-        <header class="sticky top-0 z-30 h-16 flex items-center justify-between px-6 bg-surface/80 backdrop-blur-md border-b border-borderLight">
+        <header class="sticky top-0 z-30 h-16 flex items-center justify-between px-6 bg-surface/80 border-b border-borderLight">
             <div class="flex items-center gap-4">
                 <!-- Collapse Toggle Button (lg only) -->
                 <button id="sidebarCollapseBtn" class="hidden lg:flex items-center justify-center p-2 rounded-lg text-secondaryText hover:text-primaryText hover:bg-white/5 transition-colors" title="Toggle Sidebar">
@@ -343,7 +298,7 @@
                 </button>
                 
                 <!-- Dropdown Menu -->
-                <div id="userDropdownMenu" class="hidden absolute right-0 top-12 w-56 bg-surface border border-borderLight rounded-2xl shadow-2xl py-2 z-50 animate-fade-in">
+                <div id="userDropdownMenu" class="hidden absolute right-0 top-12 w-56 bg-surface border border-borderLight rounded-lg shadow-sm py-2 z-50 animate-fade-in">
                     <div class="px-4 py-2.5 border-b border-borderLight">
                         <p class="text-xs text-secondaryText">Signed in as</p>
                         <p class="text-sm font-bold text-primaryText truncate">{{ request.user.username }}{% if "@" not in request.user.username %}@{{ mailbox_domain }}{% endif %}</p>
@@ -373,7 +328,7 @@
     opens from is on every admin page. profile.js fills and submits it.
     {% endcomment %}
     <div id="profileModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
-        <div class="bg-surface border border-borderLight rounded-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+        <div class="bg-surface border border-borderLight rounded-lg w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-sm">
             <div class="flex justify-between items-center mb-6">
                 <h3 class="text-lg font-bold text-primaryText font-heading">My profile</h3>
                 <button type="button" data-profile-close class="text-secondaryText hover:text-primaryText transition-colors p-1">
@@ -446,7 +401,7 @@
                         class="w-full bg-background border border-borderLight rounded-xl px-4 py-2.5 text-primaryText focus:outline-none focus:border-brandBlue focus:ring-1 focus:ring-brandBlue text-sm transition-all">
                 </div>
                 <button type="submit"
-                    class="w-full bg-brandBlue hover:bg-sky-500 text-white font-semibold px-5 py-3 rounded-xl shadow-lg shadow-brandBlue/20 transition-all disabled:opacity-50 text-sm">Save profile</button>
+                    class="w-full bg-brandBlue hover:bg-sky-500 text-white font-semibold px-5 py-3 rounded-xl shadow-sm shadow-brandBlue/20 transition-all disabled:opacity-50 text-sm">Save profile</button>
             </form>
 
             <form id="passwordForm" class="space-y-4 mt-8 pt-6 border-t border-borderLight">

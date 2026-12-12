@@ -7,7 +7,7 @@ detail replaces the list while a campaign is open.
 <div id="campaigns" class="section hidden">
     <div class="flex flex-wrap justify-between items-end mb-6 gap-4">
         <div>
-            <h2 class="text-2xl font-bold text-white">Campaigns</h2>
+            <h2 class="text-2xl font-bold text-primaryText">Campaigns</h2>
             <p class="text-gray-500 text-sm mt-1">Pick a template, choose who receives it, and send it now or later.</p>
         </div>
         <div class="flex items-center gap-4 w-full sm:w-auto">
@@ -40,30 +40,30 @@ detail replaces the list while a campaign is open.
     <div id="campaignNewModal" class="hidden fixed inset-0 z-50 bg-black/70 p-4 overflow-y-auto">
         <form id="addCampaignForm" class="max-w-lg mx-auto my-12 bg-dark-card border border-dark-border rounded-xl">
             <div class="flex justify-between items-center px-6 py-4 border-b border-dark-border">
-                <h3 class="text-lg font-bold text-white">New campaign</h3>
-                <button type="button" data-close-new class="text-gray-400 hover:text-white px-2 py-1 rounded hover:bg-white/5" aria-label="Close"><i class="fas fa-times"></i></button>
+                <h3 class="text-lg font-bold text-primaryText">New campaign</h3>
+                <button type="button" data-close-new class="text-secondaryText hover:text-primaryText px-2 py-1 rounded hover:bg-white/5" aria-label="Close"><i class="fas fa-times"></i></button>
             </div>
             <div class="px-6 py-5 space-y-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-400 mb-2" for="campaignName">Name</label>
+                    <label class="block text-sm font-medium text-secondaryText mb-2" for="campaignName">Name</label>
                     <input type="text" id="campaignName" name="name" required placeholder="For your team, e.g. October newsletter"
-                        class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-brand-blue">
+                        class="w-full bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-primaryText focus:outline-none focus:border-brand-blue">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-400 mb-2" for="campaignTemplate">Template</label>
+                    <label class="block text-sm font-medium text-secondaryText mb-2" for="campaignTemplate">Template</label>
                     <select id="campaignTemplate" name="template" required
-                        class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-brand-blue"></select>
+                        class="w-full bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-primaryText focus:outline-none focus:border-brand-blue"></select>
                     <div id="campaignNoTemplates" class="hidden text-xs text-yellow-300 mt-2">There are no templates yet. Write the email under Templates first.</div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-400 mb-2" for="campaignFrom">Send from</label>
+                    <label class="block text-sm font-medium text-secondaryText mb-2" for="campaignFrom">Send from</label>
                     <select id="campaignFrom" name="from_mailbox"
-                        class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-brand-blue"></select>
+                        class="w-full bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-primaryText focus:outline-none focus:border-brand-blue"></select>
                     <p class="text-xs text-gray-500 mt-2">Replies arrive in this mailbox in Mail.</p>
                 </div>
             </div>
             <div class="flex justify-end gap-3 px-6 py-4 border-t border-dark-border">
-                <button type="button" data-close-new class="px-5 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/5">Cancel</button>
+                <button type="button" data-close-new class="px-5 py-2 rounded-lg text-sm text-secondaryText hover:text-primaryText hover:bg-white/5">Cancel</button>
                 <button type="submit" class="bg-brand-green hover:bg-green-500 text-black px-5 py-2 rounded-lg text-sm font-semibold disabled:opacity-50">Create draft</button>
             </div>
         </form>
@@ -73,41 +73,41 @@ detail replaces the list while a campaign is open.
         <div class="max-w-3xl mx-auto my-8 bg-dark-card border border-dark-border rounded-xl">
             <div class="flex justify-between items-center px-6 py-4 border-b border-dark-border">
                 <div>
-                    <h3 class="text-lg font-bold text-white">Recipients</h3>
+                    <h3 class="text-lg font-bold text-primaryText">Recipients</h3>
                     <p id="recipientsSubtitle" class="text-xs text-gray-500"></p>
                 </div>
                 <button type="button" onclick="closeRecipients()"
-                    class="text-gray-400 hover:text-white px-2 py-1 rounded hover:bg-white/5"
+                    class="text-secondaryText hover:text-primaryText px-2 py-1 rounded hover:bg-white/5"
                     aria-label="Close recipients"><i class="fas fa-times"></i></button>
             </div>
 
             <div class="px-6 py-4 space-y-4">
                 <div class="flex flex-wrap gap-2 items-center">
                     <input type="search" id="recipientsSearch" placeholder="Search email or name"
-                        class="flex-1 min-w-[12rem] bg-[#06090F] border border-dark-border rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-blue">
+                        class="flex-1 min-w-[12rem] bg-surface border border-dark-border rounded px-3 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue">
                     <button type="button" onclick="checkRecipientDomains()"
-                        class="px-3 py-2 text-xs rounded border border-dark-border text-gray-300 hover:text-white hover:bg-white/5">Check domains</button>
+                        class="px-3 py-2 text-xs rounded border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5">Check domains</button>
                     <button type="button" onclick="removeInvalidRecipients()"
                         class="px-3 py-2 text-xs rounded border border-red-900/60 text-red-400 hover:bg-red-900/20">Remove all invalid</button>
                 </div>
 
-                <div id="recipientsSummary" class="hidden text-xs text-gray-400 bg-white/5 border border-dark-border rounded px-3 py-2"></div>
+                <div id="recipientsSummary" class="hidden text-xs text-secondaryText bg-white/5 border border-dark-border rounded px-3 py-2"></div>
 
                 <div id="recipientsList" class="divide-y divide-dark-border border border-dark-border rounded"></div>
 
                 <div class="flex justify-between items-center">
                     <button type="button" id="recipientsPrev" onclick="recipientsPage(-1)"
-                        class="px-3 py-1.5 text-xs rounded border border-dark-border text-gray-300 hover:text-white hover:bg-white/5">Previous</button>
+                        class="px-3 py-1.5 text-xs rounded border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5">Previous</button>
                     <span id="recipientsPageInfo" class="text-xs text-gray-500"></span>
                     <button type="button" id="recipientsNext" onclick="recipientsPage(1)"
-                        class="px-3 py-1.5 text-xs rounded border border-dark-border text-gray-300 hover:text-white hover:bg-white/5">Next</button>
+                        class="px-3 py-1.5 text-xs rounded border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5">Next</button>
                 </div>
 
                 <form id="addRecipientForm" class="flex flex-wrap gap-2 pt-4 border-t border-dark-border">
                     <input type="email" name="email" required placeholder="add an address"
-                        class="flex-1 min-w-[12rem] bg-[#06090F] border border-dark-border rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-blue">
+                        class="flex-1 min-w-[12rem] bg-surface border border-dark-border rounded px-3 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue">
                     <input type="text" name="name" placeholder="name (optional)"
-                        class="flex-1 min-w-[9rem] bg-[#06090F] border border-dark-border rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-blue">
+                        class="flex-1 min-w-[9rem] bg-surface border border-dark-border rounded px-3 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue">
                     <button type="submit"
                         class="bg-brand-green hover:bg-green-500 text-black text-xs font-semibold px-4 py-2 rounded">Add</button>
                 </form>

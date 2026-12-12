@@ -152,7 +152,6 @@
   display: none;
   flex-direction: column;
   overflow: hidden;
-  backdrop-filter: blur(10px);
   animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -173,7 +172,7 @@
 
 /* Chat Header */
 .chat-header {
-  background: linear-gradient(135deg, var(--chat-primary), var(--chat-secondary));
+  background: var(--chat-primary);
   color: white;
   padding: 16px 20px;
   display: flex;
@@ -196,7 +195,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(10px);
 }
 
 .chat-avatar svg {
@@ -284,7 +282,7 @@
 .welcome-avatar {
   width: 32px;
   height: 32px;
-  background: linear-gradient(135deg, var(--chat-primary), var(--chat-secondary));
+  background: var(--chat-primary);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -359,11 +357,11 @@
 }
 
 .message.user .message-avatar {
-  background: linear-gradient(135deg, var(--chat-primary), var(--chat-secondary));
+  background: var(--chat-primary);
 }
 
 .message.assistant .message-avatar {
-  background: linear-gradient(135deg, var(--chat-secondary), var(--chat-primary));
+  background: var(--chat-secondary);
 }
 
 .message-avatar svg {
@@ -382,7 +380,7 @@
 }
 
 .message.user .message-content {
-  background: linear-gradient(135deg, var(--chat-primary), var(--chat-secondary));
+  background: var(--chat-primary);
   color: white;
   border-bottom-right-radius: 4px;
 }

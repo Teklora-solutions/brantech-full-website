@@ -1,7 +1,7 @@
             <div id="blogs" class="section hidden">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
                     <div>
-                        <h2 class="text-2xl font-bold text-white">Blog Posts</h2>
+                        <h2 class="text-2xl font-bold text-primaryText">Blog Posts</h2>
                         <p class="text-gray-500 text-sm">Manage your news and articles</p>
                     </div>
                     <button onclick="showAddForm('blog')"
@@ -12,19 +12,19 @@
 
                 <!-- Add/Edit Form -->
                 <div id="blogForm" class="bg-dark-card border border-dark-border rounded-xl p-6 mb-8 hidden">
-                    <h3 class="text-lg font-bold text-white mb-6 border-b border-dark-border pb-4">New Blog Post</h3>
+                    <h3 class="text-lg font-bold text-primaryText mb-6 border-b border-dark-border pb-4">New Blog Post</h3>
                     <form id="addBlogForm" class="space-y-6" enctype="multipart/form-data">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <label class="block text-sm font-medium text-gray-400 mb-2">Title</label>
+                                <label class="block text-sm font-medium text-secondaryText mb-2">Title</label>
                                 <input type="text" name="title"
-                                    class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-colors"
+                                    class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue transition-colors"
                                     placeholder="e.g. The Future of AI" required>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-400 mb-2">Category</label>
+                                <label class="block text-sm font-medium text-secondaryText mb-2">Category</label>
                                 <select name="category"
-                                    class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-colors"
+                                    class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue transition-colors"
                                     required>
                                     <option value="">Select Category</option>
                                     <option value="Web Development">Web Development</option>
@@ -36,35 +36,35 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-400 mb-2">Excerpt</label>
+                            <label class="block text-sm font-medium text-secondaryText mb-2">Excerpt</label>
                             <textarea name="excerpt" rows="2"
-                                class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-colors"
+                                class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue transition-colors"
                                 placeholder="Brief summary..." required></textarea>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-400 mb-2">Content</label>
+                            <label class="block text-sm font-medium text-secondaryText mb-2">Content</label>
                             <textarea name="content" rows="6"
-                                class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-colors"
+                                class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue transition-colors"
                                 placeholder="Full article content..." required></textarea>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <label class="block text-sm font-medium text-gray-400 mb-2">Cover Image</label>
+                                <label class="block text-sm font-medium text-secondaryText mb-2">Cover Image</label>
                                 <input type="file" name="image" accept="image/*"
-                                    class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2 text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-blue/10 file:text-brand-blue hover:file:bg-brand-blue/20">
+                                    class="w-full bg-surface border border-dark-border rounded-lg px-4 py-2 text-secondaryText file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-blue/10 file:text-brand-blue hover:file:bg-brand-blue/20">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-400 mb-2">Tags</label>
+                                <label class="block text-sm font-medium text-secondaryText mb-2">Tags</label>
                                 <input type="text" name="tags"
-                                    class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-colors"
+                                    class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue transition-colors"
                                     placeholder="tech, ai, coding">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-400 mb-2">Status</label>
+                            <label class="block text-sm font-medium text-secondaryText mb-2">Status</label>
                             {# A disabled control is omitted from FormData, so a user without    #}
                             {# publish_blog never sends a status key and their ordinary edits    #}
                             {# never trip the server's publish check. Gating here is cosmetic;   #}
@@ -77,7 +77,7 @@
                             {# action that was going to fail. The superuser arm was redundant -  #}
                             {# has_perm() already returns True for them.                        #}
                             <select name="status" {% if not can.publish_blog %}disabled{% endif %}
-                                class="w-full md:w-1/2 bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                class="w-full md:w-1/2 bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                                 {# Draft first and nothing preselected: posts are created as    #}
                                 {# drafts (brand.0010_blogpost_status). v2 marked Published as   #}
                                 {# selected, which published every new post by default.         #}
@@ -91,13 +91,13 @@
 
                         <div class="flex items-center">
                             <input type="checkbox" name="featured" id="blogFeatured"
-                                class="w-5 h-5 bg-[#06090F] border-dark-border rounded text-brand-blue focus:ring-offset-gray-900">
-                            <label for="blogFeatured" class="ml-2 text-sm text-gray-300">Mark as Featured Post</label>
+                                class="w-5 h-5 bg-surface border-dark-border rounded text-brand-blue focus:ring-offset-gray-900">
+                            <label for="blogFeatured" class="ml-2 text-sm text-secondaryText">Mark as Featured Post</label>
                         </div>
 
                         <div class="flex justify-end gap-3 pt-4 border-t border-dark-border">
                             <button type="button" onclick="hideAddForm('blog')"
-                                class="px-6 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Cancel</button>
+                                class="px-6 py-2.5 rounded-lg text-secondaryText hover:text-primaryText hover:bg-white/5 transition-colors">Cancel</button>
                             <button type="submit"
                                 class="bg-brand-blue hover:bg-blue-600 text-white px-6 py-2.5 rounded-lg transition-colors font-medium">Save
                                 Post</button>

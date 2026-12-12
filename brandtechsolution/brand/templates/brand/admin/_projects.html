@@ -1,8 +1,8 @@
             <div id="projects" class="section hidden">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
                     <div>
-                        <h2 class="text-2xl font-bold text-white tracking-tight">Projects &amp; Products</h2>
-                        <p class="text-gray-400 text-sm mt-1">Manage public portfolio showcases, connected GitHub repositories, and dynamic data stories.</p>
+                        <h2 class="text-2xl font-bold text-primaryText tracking-tight">Projects &amp; Products</h2>
+                        <p class="text-secondaryText text-sm mt-1">Manage public portfolio showcases, connected GitHub repositories, and dynamic data stories.</p>
                     </div>
                     <div class="flex items-center gap-3">
                         <button onclick="newProject()"
@@ -18,25 +18,25 @@
                         <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
                         <input type="text" id="projectSearchInput" oninput="filterProjectsList()"
                             placeholder="Search projects by title, description, or GitHub repo..."
-                            class="w-full bg-[#06090F] border border-dark-border rounded-lg pl-9 pr-4 py-2 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                            class="w-full bg-surface border border-dark-border rounded-lg pl-9 pr-4 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                     </div>
                     <div class="flex items-center gap-1.5 overflow-x-auto text-xs font-semibold">
-                        <button onclick="setProjectFilter('all')" id="pFilter-all" class="px-3 py-1.5 rounded-lg bg-white/10 text-white transition-colors">All</button>
-                        <button onclick="setProjectFilter('github')" id="pFilter-github" class="px-3 py-1.5 rounded-lg text-gray-400 hover:text-white transition-colors flex items-center gap-1.5"><i class="fab fa-github"></i>GitHub Synced</button>
-                        <button onclick="setProjectFilter('standalone')" id="pFilter-standalone" class="px-3 py-1.5 rounded-lg text-gray-400 hover:text-white transition-colors">Standalone</button>
-                        <button onclick="setProjectFilter('showcase')" id="pFilter-showcase" class="px-3 py-1.5 rounded-lg text-gray-400 hover:text-white transition-colors">Showcase</button>
+                        <button onclick="setProjectFilter('all')" id="pFilter-all" class="px-3 py-1.5 rounded-lg bg-white/10 text-primaryText transition-colors">All</button>
+                        <button onclick="setProjectFilter('github')" id="pFilter-github" class="px-3 py-1.5 rounded-lg text-secondaryText hover:text-primaryText transition-colors flex items-center gap-1.5"><i class="fab fa-github"></i>GitHub Synced</button>
+                        <button onclick="setProjectFilter('standalone')" id="pFilter-standalone" class="px-3 py-1.5 rounded-lg text-secondaryText hover:text-primaryText transition-colors">Standalone</button>
+                        <button onclick="setProjectFilter('showcase')" id="pFilter-showcase" class="px-3 py-1.5 rounded-lg text-secondaryText hover:text-primaryText transition-colors">Showcase</button>
                     </div>
                 </div>
 
                 <!-- Add/Edit Project Modal Dialog -->
-                <div id="projectForm" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fade-in" role="dialog" aria-modal="true">
-                    <div class="bg-[#0A101D] border border-white/10 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden my-auto">
-                        <div class="flex items-center justify-between p-5 sm:p-6 border-b border-white/10 bg-[#06090F]/80 sticky top-0 z-10 backdrop-blur">
+                <div id="projectForm" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fade-in" role="dialog" aria-modal="true">
+                    <div class="bg-surface border border-white/10 rounded-lg w-full max-w-4xl max-h-[90vh] flex flex-col shadow-sm overflow-hidden my-auto">
+                        <div class="flex items-center justify-between p-5 sm:p-6 border-b border-white/10 bg-surface/80 sticky top-0 z-10 ">
                             <div>
-                                <h3 id="projectModalTitle" class="text-lg font-bold text-white font-heading">New Project Details</h3>
-                                <p class="text-xs text-gray-400 mt-0.5">Configure showcase settings, connected repository, and media assets.</p>
+                                <h3 id="projectModalTitle" class="text-lg font-bold text-primaryText font-heading">New Project Details</h3>
+                                <p class="text-xs text-secondaryText mt-0.5">Configure showcase settings, connected repository, and media assets.</p>
                             </div>
-                            <button type="button" onclick="hideAddForm('project')" class="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-white/5 transition-colors">
+                            <button type="button" onclick="hideAddForm('project')" class="text-secondaryText hover:text-primaryText p-2 rounded-lg hover:bg-white/5 transition-colors">
                                 <i class="fas fa-xmark text-lg"></i>
                             </button>
                         </div>
@@ -47,21 +47,21 @@
                                 <input type="hidden" name="github_repo_id" id="projectGithubRepoId" value="">
 
                                 <!-- Source Section: GitHub Connection -->
-                                <div class="p-4 rounded-xl bg-[#06090F] border border-white/5 space-y-3">
+                                <div class="p-4 rounded-xl bg-surface border border-white/5 space-y-3">
                                     <div class="flex items-center justify-between">
-                                        <label class="block text-sm font-semibold text-white flex items-center gap-2">
+                                        <label class="block text-sm font-semibold text-primaryText flex items-center gap-2">
                                             <i class="fab fa-github text-brand-blue"></i>
                                             Connected GitHub Repository
                                         </label>
-                                        <span id="githubStatusBadge" class="text-xs text-gray-400">Standalone (No Git)</span>
+                                        <span id="githubStatusBadge" class="text-xs text-secondaryText">Standalone (No Git)</span>
                                     </div>
                                     <div class="flex flex-col sm:flex-row gap-3">
                                         <select id="repoSelector" onchange="onSelectGitHubRepo(this.value)"
-                                            class="flex-1 bg-dark-card border border-dark-border rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                            class="flex-1 bg-dark-card border border-dark-border rounded-lg px-4 py-2.5 text-sm text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                             <option value="">-- No Repository / Standalone Project --</option>
                                         </select>
                                         <button type="button" onclick="populateRepoDropdown(true)"
-                                            class="px-3 py-2 bg-white/5 hover:bg-white/10 text-gray-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 justify-center transition-colors">
+                                            class="px-3 py-2 bg-white/5 hover:bg-white/10 text-secondaryText rounded-lg text-xs font-semibold flex items-center gap-1.5 justify-center transition-colors">
                                             <i class="fas fa-rotate text-[10px]"></i>Refresh Repos
                                         </button>
                                     </div>
@@ -73,20 +73,20 @@
                                 <!-- Basic Information -->
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div class="md:col-span-2">
-                                        <label class="block text-sm font-medium text-gray-400 mb-2">Project Title</label>
+                                        <label class="block text-sm font-medium text-secondaryText mb-2">Project Title</label>
                                         <input type="text" name="title" required
-                                            class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                            class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                     </div>
                                     <div class="md:col-span-2">
-                                        <label class="block text-sm font-medium text-gray-400 mb-2">Short Description</label>
+                                        <label class="block text-sm font-medium text-secondaryText mb-2">Short Description</label>
                                         <textarea name="short_description" rows="2"
-                                            class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-colors"
+                                            class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue transition-colors"
                                             placeholder="Brief elevator pitch (up to 500 characters)..."></textarea>
                                     </div>
                                     <div class="md:col-span-2">
-                                        <label class="block text-sm font-medium text-gray-400 mb-2">Full Description</label>
+                                        <label class="block text-sm font-medium text-secondaryText mb-2">Full Description</label>
                                         <textarea name="description" rows="4" required
-                                            class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-colors"
+                                            class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue transition-colors"
                                             placeholder="Detailed architecture, scope, and technical achievements..."></textarea>
                                     </div>
                                 </div>
@@ -94,47 +94,47 @@
                                 <!-- Links & Visibility -->
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-400 mb-2">Live Demo / Production URL</label>
+                                        <label class="block text-sm font-medium text-secondaryText mb-2">Live Demo / Production URL</label>
                                         <input type="url" name="project_url" placeholder="https://example.com"
-                                            class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                            class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-400 mb-2">GitHub Public URL</label>
+                                        <label class="block text-sm font-medium text-secondaryText mb-2">GitHub Public URL</label>
                                         <input type="url" name="github_url" id="projectGithubUrlInput" placeholder="https://github.com/org/repo"
-                                            class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                            class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                     </div>
                                 </div>
 
                                 <!-- Media Attachments & Dynamic Palette Section -->
                                 <div class="border-t border-dark-border pt-6 space-y-4">
-                                    <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                    <h4 class="text-sm font-bold text-primaryText uppercase tracking-wider flex items-center gap-2">
                                         <i class="fas fa-photo-film text-brand-green"></i>
                                         Media Attachments &amp; Dynamic Theme
                                     </h4>
 
                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>
-                                            <label class="block text-sm font-medium text-gray-400 mb-2">Cover / Hero Image</label>
+                                            <label class="block text-sm font-medium text-secondaryText mb-2">Cover / Hero Image</label>
                                             <input type="file" name="image" id="projectCoverImageInput" accept="image/*" onchange="handleCoverImageUpload(this)"
-                                                class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-xs text-gray-400 focus:outline-none focus:border-brand-blue transition-colors">
+                                                class="w-full bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-xs text-secondaryText focus:outline-none focus:border-brand-blue transition-colors">
                                             <p class="text-[11px] text-gray-500 mt-1">Uploading an image will automatically sample and suggest a dynamic color palette below.</p>
                                         </div>
                                         <div>
-                                            <label class="block text-sm font-medium text-gray-400 mb-2">Video Demo URL</label>
+                                            <label class="block text-sm font-medium text-secondaryText mb-2">Video Demo URL</label>
                                             <input type="url" name="video_url" placeholder="YouTube, Vimeo, Loom, or direct MP4 URL"
-                                                class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                class="w-full bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-sm text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                             <div class="mt-2">
-                                                <label class="block text-[11px] text-gray-400 mb-1">Or direct video file upload (.mp4, .webm)</label>
+                                                <label class="block text-[11px] text-secondaryText mb-1">Or direct video file upload (.mp4, .webm)</label>
                                                 <input type="file" name="video_file" accept="video/mp4,video/webm"
-                                                    class="w-full bg-[#06090F] border border-dark-border rounded-lg px-3 py-1.5 text-xs text-gray-400 focus:outline-none focus:border-brand-blue transition-colors">
+                                                    class="w-full bg-surface border border-dark-border rounded-lg px-3 py-1.5 text-xs text-secondaryText focus:outline-none focus:border-brand-blue transition-colors">
                                             </div>
                                         </div>
                                     </div>
 
                                     <!-- Extracted Palette Swatches & Accent Customization -->
-                                    <div class="p-4 rounded-xl bg-[#06090F] border border-white/5 space-y-3">
+                                    <div class="p-4 rounded-xl bg-surface border border-white/5 space-y-3">
                                         <div class="flex items-center justify-between">
-                                            <span class="text-xs font-semibold text-gray-300">Theme Color (Accent &amp; Glow)</span>
+                                            <span class="text-xs font-semibold text-secondaryText">Theme Color (Accent &amp; Glow)</span>
                                             <div id="paletteSwatches" class="flex items-center gap-1.5">
                                                 <span class="text-[11px] text-gray-500 mr-1">Presets:</span>
                                                 <button type="button" onclick="setAccentTheme('#007AFF', '#0056B3')" class="w-5 h-5 rounded-full bg-[#007AFF] border border-white/20" title="Tech Blue"></button>
@@ -147,10 +147,10 @@
                                             <div class="flex items-center gap-2">
                                                 <input type="color" name="accent" id="accentColorInput" value="#00FF94" oninput="updateLiveThemePreview()"
                                                     class="h-10 w-12 bg-transparent border-0 rounded cursor-pointer">
-                                                <span class="text-xs font-mono text-gray-400" id="accentColorHex">#00FF94</span>
+                                                <span class="text-xs font-mono text-secondaryText" id="accentColorHex">#00FF94</span>
                                             </div>
                                             <input type="text" name="accent_deep" id="accentDeepInput" placeholder="Deep shade (auto-calculated if blank)"
-                                                class="flex-1 bg-dark-card border border-dark-border rounded-lg px-4 py-2 text-xs text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                class="flex-1 bg-dark-card border border-dark-border rounded-lg px-4 py-2 text-xs text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                         </div>
                                     </div>
                                 </div>
@@ -160,9 +160,9 @@
                                     <div class="flex items-start gap-3">
                                         <input type="checkbox" id="projectShowcase"
                                             onchange="toggleShowcaseFields(this.checked)"
-                                            class="w-5 h-5 mt-0.5 bg-[#06090F] border-dark-border rounded text-brand-green focus:ring-offset-gray-900">
-                                        <label for="projectShowcase" class="text-sm text-gray-300">
-                                            <span class="font-semibold text-white">Feature as Full Article on /products/</span>
+                                            class="w-5 h-5 mt-0.5 bg-surface border-dark-border rounded text-brand-green focus:ring-offset-gray-900">
+                                        <label for="projectShowcase" class="text-sm text-secondaryText">
+                                            <span class="font-semibold text-primaryText">Feature as Full Article on /products/</span>
                                             <span class="block text-xs text-gray-500 mt-0.5">
                                                 Renders this project with interactive capabilities, gallery lightbox, and the Data Story Chart.
                                             </span>
@@ -172,23 +172,23 @@
                                     <div id="showcaseFields" class="space-y-6 hidden">
                                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                             <div>
-                                                <label class="block text-sm font-medium text-gray-400 mb-2">Phase</label>
+                                                <label class="block text-sm font-medium text-secondaryText mb-2">Phase</label>
                                                 <select name="phase"
-                                                    class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                    class="w-full bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-sm text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                                     <option value="completed">Completed &amp; Live</option>
                                                     <option value="active">Active Development</option>
                                                     <option value="future">Future Vision</option>
                                                 </select>
                                             </div>
                                             <div>
-                                                <label class="block text-sm font-medium text-gray-400 mb-2">Order in phase</label>
+                                                <label class="block text-sm font-medium text-secondaryText mb-2">Order in phase</label>
                                                 <input type="number" name="display_order" min="0" value="0"
-                                                    class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                    class="w-full bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-sm text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                             </div>
                                             <div>
-                                                <label class="block text-sm font-medium text-gray-400 mb-2">Card Style</label>
+                                                <label class="block text-sm font-medium text-secondaryText mb-2">Card Style</label>
                                                 <select name="card_variant"
-                                                    class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                    class="w-full bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-sm text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                                     <option value="default">Standard</option>
                                                     <option value="spotlight">Spotlight (Gradient &amp; Outer Glow)</option>
                                                 </select>
@@ -197,21 +197,21 @@
 
                                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <div>
-                                                <label class="block text-sm font-medium text-gray-400 mb-2">Status Badge</label>
+                                                <label class="block text-sm font-medium text-secondaryText mb-2">Status Badge</label>
                                                 <div class="flex gap-2">
                                                     <input type="text" name="badge_icon" placeholder="fas fa-check-circle"
-                                                        class="w-36 bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                        class="w-36 bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-xs text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                                     <input type="text" name="badge_label" placeholder="Deployed Platform"
-                                                        class="flex-1 bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                        class="flex-1 bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-sm text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                                 </div>
                                             </div>
                                             <div>
-                                                <label class="block text-sm font-medium text-gray-400 mb-2">CTA Button</label>
+                                                <label class="block text-sm font-medium text-secondaryText mb-2">CTA Button</label>
                                                 <div class="flex gap-2">
                                                     <input type="text" name="cta_label" placeholder="Visit Platform"
-                                                        class="flex-1 bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                        class="flex-1 bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-sm text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                                     <input type="text" name="cta_icon" placeholder="fas fa-arrow-up-right-from-square"
-                                                        class="w-36 bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                        class="w-36 bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-xs text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                                 </div>
                                             </div>
                                         </div>
@@ -219,7 +219,7 @@
                                         <!-- Screenshots Gallery -->
                                         <div class="space-y-3">
                                             <div class="flex items-center justify-between">
-                                                <label class="block text-sm font-medium text-gray-400">Screenshots &amp; Interface Gallery</label>
+                                                <label class="block text-sm font-medium text-secondaryText">Screenshots &amp; Interface Gallery</label>
                                                 <button type="button" onclick="addGalleryRow()"
                                                     class="text-xs text-brand-blue hover:underline"><i class="fas fa-plus mr-1"></i>Add Screenshot</button>
                                             </div>
@@ -227,10 +227,10 @@
                                         </div>
 
                                         <!-- Dynamic System Modules & Features (Left half of showcase) -->
-                                        <div class="space-y-3 p-4 rounded-xl bg-[#06090F] border border-white/5">
+                                        <div class="space-y-3 p-4 rounded-xl bg-surface border border-white/5">
                                             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                                                 <div>
-                                                    <label class="block text-sm font-bold text-white">System Modules &amp; Features</label>
+                                                    <label class="block text-sm font-bold text-primaryText">System Modules &amp; Features</label>
                                                     <p class="text-xs text-gray-500">Feature highlights shown on the left of the showcase card.</p>
                                                 </div>
                                                 <div class="flex items-center gap-2">
@@ -245,15 +245,15 @@
                                                 </div>
                                             </div>
                                             <input type="text" name="features_heading" placeholder="Section Heading (e.g. System Modules & Features)"
-                                                class="w-full bg-dark-card border border-dark-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                class="w-full bg-dark-card border border-dark-border rounded-lg px-3 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                             <div id="featureRows" class="space-y-3 mt-3"></div>
                                         </div>
 
                                         <!-- Dynamic Data Story & Chart Studio (Right half of showcase) -->
-                                        <div class="space-y-4 p-4 rounded-xl bg-[#06090F] border border-white/5">
+                                        <div class="space-y-4 p-4 rounded-xl bg-surface border border-white/5">
                                             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                                                 <div>
-                                                    <label class="block text-sm font-bold text-white flex items-center gap-2">
+                                                    <label class="block text-sm font-bold text-primaryText flex items-center gap-2">
                                                         <i class="fas fa-chart-line text-amber-400"></i>
                                                         Data Story &amp; Metrics Studio
                                                     </label>
@@ -261,7 +261,7 @@
                                                 </div>
                                                 <div class="flex items-center gap-2">
                                                     <select id="chartPresetSelector" onchange="applyChartPreset(this.value)"
-                                                        class="bg-dark-card border border-dark-border rounded px-2.5 py-1 text-xs text-gray-300 focus:outline-none">
+                                                        class="bg-dark-card border border-dark-border rounded px-2.5 py-1 text-xs text-secondaryText focus:outline-none">
                                                         <option value="custom">Presets: Custom Business Story</option>
                                                         <option value="school_sms">Preset: School SMS Speed (Days vs Secs)</option>
                                                         <option value="lead_growth">Preset: Inbound Lead Growth (Timeline)</option>
@@ -273,21 +273,21 @@
 
                                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                                 <div>
-                                                    <label class="block text-xs font-medium text-gray-400 mb-1">Chart Heading</label>
+                                                    <label class="block text-xs font-medium text-secondaryText mb-1">Chart Heading</label>
                                                     <input type="text" name="chart_heading" id="chartHeadingInput" placeholder="Data Story: Result Generation Speed"
-                                                        class="w-full bg-dark-card border border-dark-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                        class="w-full bg-dark-card border border-dark-border rounded-lg px-3 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                                 </div>
                                                 <div>
-                                                    <label class="block text-xs font-medium text-gray-400 mb-1">Chart Icon</label>
+                                                    <label class="block text-xs font-medium text-secondaryText mb-1">Chart Icon</label>
                                                     <input type="text" name="chart_icon" placeholder="fas fa-chart-bar"
-                                                        class="w-full bg-dark-card border border-dark-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                                                        class="w-full bg-dark-card border border-dark-border rounded-lg px-3 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue transition-colors">
                                                 </div>
                                             </div>
 
                                             <!-- Visual Metric Rows Editor -->
                                             <div id="chartBuilderSection" class="space-y-2 pt-2 border-t border-white/5">
                                                 <div class="flex items-center justify-between">
-                                                    <span class="text-xs font-semibold text-gray-300">Metric Datasets</span>
+                                                    <span class="text-xs font-semibold text-secondaryText">Metric Datasets</span>
                                                     <button type="button" onclick="addChartMetricRow()" class="text-xs text-brand-green hover:underline">
                                                         <i class="fas fa-plus mr-1"></i>Add Row
                                                     </button>
@@ -310,9 +310,9 @@
                                             <!-- Chart Spec Raw Editor (Collapsible) -->
                                             <div>
                                                 <details class="text-xs text-gray-500 cursor-pointer">
-                                                    <summary class="hover:text-gray-300">Advanced: Raw Chart.js JSON Specification</summary>
+                                                    <summary class="hover:text-secondaryText">Advanced: Raw Chart.js JSON Specification</summary>
                                                     <textarea name="chart_spec" id="chartSpecJsonInput" rows="5" spellcheck="false"
-                                                        class="w-full mt-2 bg-[#06090F] border border-dark-border rounded-lg p-3 text-white font-mono text-[11px] focus:outline-none focus:border-brand-blue transition-colors"
+                                                        class="w-full mt-2 bg-surface border border-dark-border rounded-lg p-3 text-primaryText font-mono text-[11px] focus:outline-none focus:border-brand-blue transition-colors"
                                                         placeholder='{"type": "bar", "data": {"labels": [], "datasets": []}}'></textarea>
                                                 </details>
                                             </div>
@@ -322,7 +322,7 @@
 
                                 <div class="flex justify-end gap-3 border-t border-dark-border pt-5">
                                     <button type="button" onclick="hideAddForm('project')"
-                                        class="px-5 py-2.5 rounded-lg border border-dark-border text-gray-400 hover:text-white transition-colors text-sm">
+                                        class="px-5 py-2.5 rounded-lg border border-dark-border text-secondaryText hover:text-primaryText transition-colors text-sm">
                                         Cancel
                                     </button>
                                     <button type="submit"
@@ -344,18 +344,18 @@
                 </div>
 
                 <!-- README Inspector Modal -->
-                <div id="projectReadmeModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden animate-fade-in">
-                    <div class="bg-[#0B132B] border border-white/10 rounded-2xl w-full max-w-4xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+                <div id="projectReadmeModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 hidden animate-fade-in">
+                    <div class="bg-surface border border-white/10 rounded-lg w-full max-w-4xl max-h-[85vh] flex flex-col shadow-sm overflow-hidden">
                         <div class="flex items-center justify-between p-5 border-b border-white/10">
                             <div class="flex items-center gap-2">
                                 <i class="fab fa-github text-brand-blue text-lg"></i>
-                                <h3 id="modalReadmeTitle" class="text-base font-bold text-white">Repository README</h3>
+                                <h3 id="modalReadmeTitle" class="text-base font-bold text-primaryText">Repository README</h3>
                             </div>
-                            <button type="button" onclick="closeProjectReadmeModal()" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors">
+                            <button type="button" onclick="closeProjectReadmeModal()" class="text-secondaryText hover:text-primaryText p-1.5 rounded-lg hover:bg-white/5 transition-colors">
                                 <i class="fas fa-xmark text-base"></i>
                             </button>
                         </div>
-                        <div id="modalReadmeContent" class="p-6 overflow-y-auto text-sm text-gray-300 font-mono whitespace-pre-wrap leading-relaxed"></div>
+                        <div id="modalReadmeContent" class="p-6 overflow-y-auto text-sm text-secondaryText font-mono whitespace-pre-wrap leading-relaxed"></div>
                     </div>
                 </div>
             </div>

@@ -92,7 +92,7 @@ function taskPriority(task) {
 }
 
 function taskStatusBadge(task) {
-    const tone = TASK_STATUS_BADGE[task.status] || 'text-gray-300 bg-white/5';
+    const tone = TASK_STATUS_BADGE[task.status] || 'text-secondaryText bg-white/5';
     return `<span class="text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wide ${tone}">
         ${escapeHtml(task.status_display)}
     </span>`;
@@ -127,7 +127,7 @@ function taskAvatars(task) {
             class="relative w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold
                 ring-2 ring-dark-card ${a.done
                     ? 'bg-brand-green/20 border border-green-500/40 text-brand-green'
-                    : 'bg-white/5 border border-white/10 text-gray-400'}">
+                    : 'bg-white/5 border border-white/10 text-secondaryText'}">
             ${escapeHtml((a.username || '?').charAt(0).toUpperCase())}
         </span>`).join('')}</div>`;
 }
@@ -159,16 +159,16 @@ function taskProgressBar(task) {
 function taskCard(task) {
     const priority = taskPriority(task);
     return `
-    <div class="bg-dark-card border border-dark-border border-l-4 ${priority.edge} p-6 rounded-xl shadow-lg
+    <div class="bg-dark-card border border-dark-border border-l-4 ${priority.edge} p-6 rounded-xl shadow-sm
         hover:border-brand-blue/30 transition-all duration-300 cursor-pointer group"
         data-action="open-task" data-id="${escapeHtml(task.id)}">
 
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-white/5">
             <div class="min-w-0">
-                <h3 class="text-lg font-bold text-white truncate group-hover:text-brand-blue transition-colors">
+                <h3 class="text-lg font-bold text-primaryText truncate group-hover:text-brand-blue transition-colors">
                     ${escapeHtml(task.title)}
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-400 mt-1">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-secondaryText mt-1">
                     <span class="font-semibold ${priority.text}">${escapeHtml(priority.label)}</span>
                     <span>#${escapeHtml(task.id)}</span>
                     ${task.repository_name ? `<span>${escapeHtml(task.repository_name)} · ${escapeHtml(task.source_display)}</span>` : ''}
@@ -198,8 +198,8 @@ function taskStatCard(label, value, colour, icon) {
             <i class="fas ${icon} text-5xl ${colour.text}"></i>
         </div>
         <div class="relative z-10">
-            <p class="text-xs font-medium text-gray-400 mb-1 uppercase tracking-wider">${escapeHtml(label)}</p>
-            <h3 class="text-3xl font-bold text-white">${escapeHtml(value)}</h3>
+            <p class="text-xs font-medium text-secondaryText mb-1 uppercase tracking-wider">${escapeHtml(label)}</p>
+            <h3 class="text-3xl font-bold text-primaryText">${escapeHtml(value)}</h3>
         </div>
     </div>`;
 }
@@ -381,10 +381,10 @@ function taskActivityRow(entry) {
                 text-xs font-bold flex items-center justify-center shrink-0">${initial}</span>
             <div class="min-w-0 flex-1">
                 <div class="flex items-baseline gap-2 mb-1">
-                    <span class="text-sm font-semibold text-white">${escapeHtml(entry.actor_name)}</span>
+                    <span class="text-sm font-semibold text-primaryText">${escapeHtml(entry.actor_name)}</span>
                     <span class="text-xs text-gray-600">${escapeHtml(when)}</span>
                 </div>
-                <div class="p-3 rounded-lg bg-[#06090F]/90 border border-white/5 text-gray-200 text-sm leading-relaxed github-readme-body break-words">
+                <div class="p-3 rounded-lg bg-surface/90 border border-white/5 text-gray-200 text-sm leading-relaxed github-readme-body break-words">
                     ${renderTaskMarkdown(entry.body)}
                 </div>
             </div>
@@ -397,7 +397,7 @@ function taskActivityRow(entry) {
             <i class="fas ${icon} text-xs"></i>
         </span>
         <div class="min-w-0 pt-1.5">
-            <span class="text-sm text-gray-300 break-words">${escapeHtml(entry.body || entry.kind_display)}</span>
+            <span class="text-sm text-secondaryText break-words">${escapeHtml(entry.body || entry.kind_display)}</span>
             <span class="text-xs text-gray-600 ml-2 whitespace-nowrap">${escapeHtml(entry.actor_name)} &middot; ${escapeHtml(when)}</span>
         </div>
     </div>`;
@@ -417,11 +417,11 @@ function taskDetailBody(task, activity, submissions = []) {
                     <span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0
                         ${a.done
                             ? 'bg-brand-green/20 border border-green-500/40 text-brand-green'
-                            : 'bg-white/5 border border-white/10 text-gray-400'}">
+                            : 'bg-white/5 border border-white/10 text-secondaryText'}">
                         ${escapeHtml((a.username || '?').charAt(0).toUpperCase())}
                     </span>
                     <div class="min-w-0">
-                        <div class="text-sm text-white truncate">${escapeHtml(a.username)}</div>
+                        <div class="text-sm text-primaryText truncate">${escapeHtml(a.username)}</div>
                         <div class="text-xs ${a.done ? 'text-brand-green' : 'text-gray-500'}">
                             ${a.done ? 'Finished their part' : 'Still working'}
                         </div>
@@ -441,11 +441,11 @@ function taskDetailBody(task, activity, submissions = []) {
         <div class="flex flex-wrap items-center gap-3 text-xs">
             ${taskStatusBadge(task)}
             <span class="font-semibold ${priority.text}">${escapeHtml(priority.label)} priority</span>
-            <span class="text-gray-400">${taskDueLabel(task)}</span>
+            <span class="text-secondaryText">${taskDueLabel(task)}</span>
         </div>
 
         ${task.description
-            ? `<div class="p-4 rounded-lg bg-[#06090F]/90 border border-white/5 text-gray-200 text-sm leading-relaxed github-readme-body break-words">
+            ? `<div class="p-4 rounded-lg bg-surface/90 border border-white/5 text-gray-200 text-sm leading-relaxed github-readme-body break-words">
                 ${renderTaskMarkdown(task.description)}
             </div>`
             : '<p class="text-sm text-gray-600 italic">No description.</p>'}
@@ -464,7 +464,7 @@ function taskDetailBody(task, activity, submissions = []) {
                 <button type="button" data-action="${mine.done ? 'uncomplete' : 'complete'}"
                     data-id="${escapeHtml(task.id)}"
                     class="${mine.done
-                        ? 'border border-dark-border text-gray-300 hover:text-white'
+                        ? 'border border-dark-border text-secondaryText hover:text-primaryText'
                         : 'bg-brand-green hover:bg-green-500 text-black font-semibold'} px-4 py-2 rounded-lg text-sm transition-colors">
                     ${mine.done
                         ? '<i class="fas fa-rotate-left mr-2"></i>Reopen my part'
@@ -482,7 +482,7 @@ function taskDetailBody(task, activity, submissions = []) {
                 </button>` : ''}
             ${TASK_CAN_MANAGE ? `
                 <button type="button" data-action="edit-task" data-id="${escapeHtml(task.id)}"
-                    class="border border-dark-border text-gray-300 hover:text-white px-4 py-2 rounded-lg text-sm transition-colors">
+                    class="border border-dark-border text-secondaryText hover:text-primaryText px-4 py-2 rounded-lg text-sm transition-colors">
                     Edit
                 </button>
                 <button type="button" data-action="delete-task" data-id="${escapeHtml(task.id)}"
@@ -498,9 +498,9 @@ function taskDetailBody(task, activity, submissions = []) {
 
         <div class="pt-2">
             <textarea id="taskCommentBody" rows="2" placeholder="Add a comment"
-                class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue transition-colors resize-y"></textarea>
+                class="w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-sm text-primaryText placeholder-gray-600 focus:outline-none focus:border-brand-blue transition-colors resize-y"></textarea>
             <button type="button" data-action="comment" data-id="${escapeHtml(task.id)}"
-                class="mt-2 px-4 py-2 text-sm rounded-lg border border-dark-border text-gray-300 hover:text-white hover:bg-white/5 transition-colors">
+                class="mt-2 px-4 py-2 text-sm rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5 transition-colors">
                 Comment
             </button>
         </div>
@@ -531,15 +531,15 @@ function taskFormBody(task) {
             <label class="flex items-center gap-3 p-2 rounded-lg cursor-pointer hover:bg-white/5 transition-colors">
                 <input type="checkbox" class="task-assignee accent-brand-blue w-4 h-4" value="${escapeHtml(p.id)}"
                     ${selected.has(p.id) ? 'checked' : ''}>
-                <span class="w-8 h-8 rounded-full bg-white/5 border border-white/10 text-gray-400
+                <span class="w-8 h-8 rounded-full bg-white/5 border border-white/10 text-secondaryText
                     text-xs font-bold flex items-center justify-center shrink-0">
                     ${escapeHtml((p.username || '?').charAt(0).toUpperCase())}
                 </span>
-                <span class="text-sm text-gray-300 truncate">${escapeHtml(p.username)}</span>
+                <span class="text-sm text-secondaryText truncate">${escapeHtml(p.username)}</span>
             </label>`).join('')
         : '<p class="text-sm text-gray-600 italic p-2">No staff accounts to assign yet.</p>';
 
-    const field = 'w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue transition-colors';
+    const field = 'w-full bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-sm text-primaryText placeholder-gray-600 focus:outline-none focus:border-brand-blue transition-colors';
     const label = 'block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2';
 
     return `
@@ -578,7 +578,7 @@ function taskFormBody(task) {
         </div>
         <div>
             <label class="${label}">Assign to</label>
-            <div class="max-h-52 overflow-y-auto bg-[#06090F] border border-dark-border rounded-lg p-2 space-y-0.5">
+            <div class="max-h-52 overflow-y-auto bg-surface border border-dark-border rounded-lg p-2 space-y-0.5">
                 ${people}
             </div>
         </div>
@@ -588,7 +588,7 @@ function taskFormBody(task) {
                 ${task ? 'Save changes' : 'Create task'}
             </button>
             <button type="button" data-action="cancel-task"
-                class="border border-dark-border text-gray-300 hover:text-white px-5 py-2.5 rounded-lg text-sm transition-colors">
+                class="border border-dark-border text-secondaryText hover:text-primaryText px-5 py-2.5 rounded-lg text-sm transition-colors">
                 Cancel
             </button>
         </div>
@@ -678,9 +678,9 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.task-tab').forEach(button => {
                 const on = button === tab;
                 button.classList.toggle('bg-brand-blue/15', on);
-                button.classList.toggle('text-white', on);
-                button.classList.toggle('text-gray-400', !on);
-                button.classList.toggle('hover:text-white', !on);
+                button.classList.toggle('text-primaryText', on);
+                button.classList.toggle('text-secondaryText', !on);
+                button.classList.toggle('hover:text-primaryText', !on);
             });
             await loadTasks();
             return;
@@ -764,9 +764,9 @@ function taskGithubLink(url, label) {
 }
 
 function taskCommitDetails(task) {
-    return `<div class="text-sm text-gray-400">
+    return `<div class="text-sm text-secondaryText">
         <p>Task #${escapeHtml(task.id)}${task.repository_name ? ` · ${escapeHtml(task.repository_name)} · ${escapeHtml(task.source_display)}` : ''}</p>
-        <h4 class="font-semibold text-white mt-3">Commits</h4>
+        <h4 class="font-semibold text-primaryText mt-3">Commits</h4>
         ${(task.commits || []).length ? task.commits.map(c => `<div class="py-2 border-b border-white/5">
             ${taskGithubLink(c.url, c.short_sha)} ${escapeHtml(c.title)}
             <p class="text-xs">${escapeHtml(c.author_name)} · ${c.on_default_branch ? 'On default branch' : 'Not merged yet'}${c.finishes ? ' · Submitted for review' : ''}</p>
@@ -781,9 +781,9 @@ function taskBacklogRow(task) {
     return `<div class="flex flex-col sm:flex-row sm:items-center gap-4 px-5 py-4 hover:bg-white/[0.02] transition-colors">
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-1.5">
-                <span class="font-mono">#${escapeHtml(task.id)}</span><span aria-hidden="true">/</span><span>${escapeHtml(project)}</span>${task.source === 'documentation' ? '<span class="text-amber-300 bg-amber-500/10 rounded px-2 py-0.5">Documentation</span>' : '<span class="text-gray-400 bg-white/5 rounded px-2 py-0.5">Roadmap</span>'}
+                <span class="font-mono">#${escapeHtml(task.id)}</span><span aria-hidden="true">/</span><span>${escapeHtml(project)}</span>${task.source === 'documentation' ? '<span class="text-amber-300 bg-amber-500/10 rounded px-2 py-0.5">Documentation</span>' : '<span class="text-secondaryText bg-white/5 rounded px-2 py-0.5">Roadmap</span>'}
             </div>
-            <button type="button" data-action="open-task" data-id="${escapeHtml(task.id)}" class="text-left text-sm font-semibold text-white hover:text-brand-blue break-words">${escapeHtml(task.title)}</button>
+            <button type="button" data-action="open-task" data-id="${escapeHtml(task.id)}" class="text-left text-sm font-semibold text-primaryText hover:text-brand-blue break-words">${escapeHtml(task.title)}</button>
             <p class="text-xs text-gray-500 mt-1.5 truncate" title="${escapeHtml(task.roadmap_context)}">${escapeHtml(task.roadmap_context)}</p>
         </div>
         <div class="flex items-center justify-between sm:justify-end gap-5 shrink-0">
@@ -804,7 +804,7 @@ function taskWorkspace(workspace) {
         button.setAttribute('aria-pressed', String(active));
         button.classList.toggle('border-brand-blue', active);
         button.classList.toggle('border-transparent', !active);
-        button.classList.toggle('text-white', active);
+        button.classList.toggle('text-primaryText', active);
         button.classList.toggle('text-gray-500', !active);
     });
     document.getElementById('taskStats').classList.toggle('hidden', backlog);
@@ -839,12 +839,12 @@ async function openTaskAssignment(id) {
         }
         const people = await taskApi('/assignable/');
         openTaskModal('Assign backlog item', `<div class="space-y-5">
-            <div><p class="text-xs text-gray-500 mb-2">${escapeHtml(task.project_title || task.repository_name)} · #${escapeHtml(task.id)}</p><h4 class="text-white font-semibold">${escapeHtml(task.title)}</h4></div>
-            <fieldset><legend class="text-sm text-gray-300 mb-3">Who will take this on?</legend>
-                <div class="max-h-64 overflow-y-auto divide-y divide-white/5">${people.length ? people.map(person => `<label class="flex items-center gap-3 py-3 cursor-pointer"><input type="checkbox" class="task-backlog-assignee accent-brand-blue w-4 h-4" value="${escapeHtml(person.id)}"><span class="text-sm text-white">${escapeHtml(person.username)}</span></label>`).join('') : '<p class="text-sm text-gray-500">No active staff are available. Add staff before assigning work.</p>'}</div>
+            <div><p class="text-xs text-gray-500 mb-2">${escapeHtml(task.project_title || task.repository_name)} · #${escapeHtml(task.id)}</p><h4 class="text-primaryText font-semibold">${escapeHtml(task.title)}</h4></div>
+            <fieldset><legend class="text-sm text-secondaryText mb-3">Who will take this on?</legend>
+                <div class="max-h-64 overflow-y-auto divide-y divide-white/5">${people.length ? people.map(person => `<label class="flex items-center gap-3 py-3 cursor-pointer"><input type="checkbox" class="task-backlog-assignee accent-brand-blue w-4 h-4" value="${escapeHtml(person.id)}"><span class="text-sm text-primaryText">${escapeHtml(person.username)}</span></label>`).join('') : '<p class="text-sm text-gray-500">No active staff are available. Add staff before assigning work.</p>'}</div>
             </fieldset>
             <p id="taskAssignError" role="alert" class="text-sm text-red-400"></p>
-            <div class="flex justify-end gap-3 border-t border-white/5 pt-4"><button type="button" data-action="cancel-task" class="text-gray-400 text-sm px-4 py-2">Cancel</button><button type="button" id="taskAssignSave" class="bg-brand-blue hover:bg-blue-500 text-white text-sm font-semibold rounded-lg px-5 py-2.5" ${people.length ? '' : 'disabled'}>Assign task</button></div>
+            <div class="flex justify-end gap-3 border-t border-white/5 pt-4"><button type="button" data-action="cancel-task" class="text-secondaryText text-sm px-4 py-2">Cancel</button><button type="button" id="taskAssignSave" class="bg-brand-blue hover:bg-blue-500 text-white text-sm font-semibold rounded-lg px-5 py-2.5" ${people.length ? '' : 'disabled'}>Assign task</button></div>
         </div>`);
         document.getElementById('taskAssignSave').addEventListener('click', async event => {
             const assigneeIds = Array.from(document.querySelectorAll('.task-backlog-assignee:checked')).map(input => Number(input.value));

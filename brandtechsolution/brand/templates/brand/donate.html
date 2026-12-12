@@ -21,7 +21,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <!-- CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* mobile guards: no sideways scroll, honour reduced-motion */
         html, body { overflow-x: hidden; overflow-x: clip; }
@@ -29,62 +28,31 @@
           *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
         }
         :root {
-            --brantech-blue: #007AFF;
-            --brantech-green: #00FF94;
-            --brantech-bg: #06090F;
-            --brantech-card: rgba(13, 18, 29, 0.7);
+            --brantech-blue: var(--brand-blue);
+            --brantech-green: var(--brand-warm);
+            --brantech-bg: var(--bg-primary);
+            --brantech-card: var(--bg-card);
         }
 
         body {
             background-color: var(--brantech-bg);
-            color: #ffffff;
+            color: var(--text-primary);
             font-family: 'Inter', sans-serif;
             overflow-x: hidden;
         }
 
-        .text-gradient {
-            background: linear-gradient(90deg, var(--brantech-blue), var(--brantech-green));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
 
-        .clean-card {
-            background: var(--brantech-card);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
-        }
 
-        .clean-card:hover {
-            border-color: var(--brantech-blue);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.1);
-        }
 
         .hero-bg {
-            background: linear-gradient(rgba(6, 9, 15, 0.8), rgba(6, 9, 15, 0.9)),
-            url("{% static 'brand/images/donate_hero.png' %}");
+            background-image: url("{% static 'brand/images/donate_hero.png' %}");
+            background-color: rgba(6, 9, 15, 0.82);
+            background-blend-mode: multiply;
             background-size: cover;
             background-position: center;
         }
 
-        .btn-donate {
-            background: linear-gradient(90deg, var(--brantech-blue), var(--brantech-green));
-            color: white;
-            padding: 12px 30px;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
 
-        .btn-donate:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(0, 255, 148, 0.4);
-        }
 
         /* Animations */
         @keyframes fadeInUp {
@@ -149,82 +117,47 @@
         .magical-box {
             position: relative;
             overflow: hidden;
-            background: rgba(13, 18, 29, 0.4);
-            border-radius: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--bg-card);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .magical-box:hover {
             border-color: var(--brantech-green);
-            box-shadow: 0 0 50px rgba(0, 255, 148, 0.15);
         }
 
-        .glow-sphere {
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(0, 255, 148, 0.2) 0%, transparent 70%);
-            border-radius: 50%;
-            filter: blur(40px);
-            z-index: 0;
-            pointer-events: none;
-            animation: move-sphere 10s infinite alternate;
-        }
 
-        @keyframes move-sphere {
-            0% {
-                transform: translate(-50%, -50%);
-            }
-
-            100% {
-                transform: translate(50%, 50%);
-            }
-        }
 
         .magical-image {
             width: 100%;
             max-width: 400px;
-            border-radius: 30px;
+            border-radius: 10px;
             position: relative;
             z-index: 1;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            animation: breathe 4s ease-in-out infinite;
+            border: 1px solid var(--border-color);
         }
 
-        @keyframes breathe {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.02);
-            }
-        }
 
         .skill-tag {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
             padding: 8px 16px;
             border-radius: 12px;
             font-size: 0.85rem;
-            color: #94A3B8;
+            color: var(--text-secondary);
             transition: all 0.3s ease;
         }
 
         .skill-tag:hover {
-            background: rgba(0, 122, 255, 0.1);
             border-color: var(--brantech-blue);
-            color: white;
-            transform: scale(1.05);
+            color: var(--text-primary);
         }
     </style>
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}" />
 </head>
 
-<body class="bg-[#06090F] text-primaryText font-inter">
+<body class="bg-background text-primaryText font-inter">
 
     <!-- Header Inheritance -->
     {% include 'brand/header.html' %}
@@ -234,14 +167,14 @@
         <canvas id="particleCanvas" class="particle-canvas"></canvas>
         <div class="container max-w-6xl mx-auto px-6 relative z-10 text-center">
             <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight animate-fadeInUp">
-                Leaving a <span class="text-gradient">Legacy.</span>
+                Leaving a <span class="text-brandBlue">Legacy.</span>
             </h1>
             <p class="text-xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed animate-fadeInUp delay-1">
                 We are problem solvers at heart. Our mission is to make Africa and the world a better place through
                 innovative technology. Support our vision or join us in making an impact.
             </p>
             <div class="flex flex-wrap justify-center gap-4 animate-fadeInUp delay-2">
-                <a href="#payment-options" class="btn-donate">
+                <a href="#payment-options" class="btn-primary">
                     Support Our Mission <i class="fas fa-heart"></i>
                 </a>
                 <a href="#marketer-space"
@@ -253,17 +186,17 @@
     </section>
 
     <!-- PURPOSE SECTION -->
-    <section class="py-12 bg-[#0D121D] relative">
+    <section class="py-12 bg-surface border-y border-borderLight relative">
         <div class="container max-w-6xl mx-auto px-6">
             <div class="text-center mb-8">
-                <h2 class="text-4xl font-bold mb-4">Our <span class="text-gradient">Core Purpose</span></h2>
+                <h2 class="text-4xl font-bold mb-4">Our <span class="text-brandBlue">Core Purpose</span></h2>
                 <p class="text-gray-400 max-w-2xl mx-auto">We offer our service to the community, open to discussions
                     that make the world a better place via technology.</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Problem Solvers -->
-                <div class="p-6 clean-card rounded-3xl purpose-card animate-on-scroll">
+                <div class="p-6 flat-card rounded-xl purpose-card animate-on-scroll">
                     <img loading="lazy" decoding="async" src="{% static 'brand/images/purpose_1.png' %}" alt="Problem Solving">
                     <div
                         class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500 mb-4">
@@ -275,7 +208,7 @@
                 </div>
 
                 <!-- Community First -->
-                <div class="p-6 clean-card rounded-3xl purpose-card animate-on-scroll delay-1">
+                <div class="p-6 flat-card rounded-xl purpose-card animate-on-scroll delay-1">
                     <img loading="lazy" decoding="async" src="{% static 'brand/images/purpose_2.png' %}" alt="Community Impact">
                     <div
                         class="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center text-green-500 mb-4">
@@ -287,7 +220,7 @@
                 </div>
 
                 <!-- Timeless Legacy -->
-                <div class="p-6 clean-card rounded-3xl purpose-card animate-on-scroll delay-2">
+                <div class="p-6 flat-card rounded-xl purpose-card animate-on-scroll delay-2">
                     <img loading="lazy" decoding="async" src="{% static 'brand/images/purpose_3.png' %}" alt="Technological Legacy">
                     <div
                         class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-500 mb-4">
@@ -302,22 +235,14 @@
     </section>
 
     <!-- MAGICAL MARKETER SECTION -->
-    <section id="marketer-space" class="py-12 bg-[#06090F] relative">
+    <section id="marketer-space" class="py-12 bg-background relative">
         <div class="container max-w-6xl mx-auto px-6">
             <div class="magical-box p-8 md:p-16">
-                <!-- Glowing effect -->
-                <div class="glow-sphere" style="top: 20%; left: 10%;"></div>
-                <div class="glow-sphere"
-                    style="bottom: 10%; right: 10%; background: radial-gradient(circle, rgba(0, 122, 255, 0.2) 0%, transparent 70%);">
-                </div>
 
                 <div class="grid md:grid-cols-2 gap-12 items-center relative z-10">
                     <!-- Visual Side -->
                     <div class="order-2 md:order-1 flex justify-center">
                         <div class="relative group">
-                            <div
-                                class="absolute -inset-4 bg-gradient-to-r from-blue-500/20 to-green-500/20 rounded-[40px] blur-2xl group-hover:opacity-100 transition duration-1000">
-                            </div>
                             <img loading="lazy" decoding="async" src="{% static 'brand/images/magical_marketer.png' %}" alt="Magical Marketing"
                                 class="magical-image">
                         </div>
@@ -327,7 +252,7 @@
                     <div class="order-1 md:order-2">
                         <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
                             Elevate Our <br>
-                            <span class="text-gradient">Digital Story.</span>
+                            <span class="text-brandBlue">Digital Story.</span>
                         </h2>
                         <p class="text-xl text-gray-300 mb-8 leading-relaxed">
                             We are seeking a visionary <strong>Marketer</strong> to join our inner circle. Someone who
@@ -342,7 +267,7 @@
                             <span class="skill-tag">Social ROI</span>
                         </div>
 
-                        <a href="{% url 'contacts' %}" class="btn-donate group">
+                        <a href="{% url 'contacts' %}" class="btn-primary group">
                             Let's Create Magic <i class="fas fa-magic group-hover:rotate-12 transition-transform"></i>
                         </a>
                     </div>
@@ -352,13 +277,13 @@
     </section>
 
     <!-- DONATION OPTIONS -->
-    <section id="payment-options" class="py-10 bg-gradient-to-b from-[#06090F] to-[#0D121D]">
+    <section id="payment-options" class="py-10 bg-surface border-y border-borderLight">
         <div class="container max-w-5xl mx-auto px-6 text-center">
-            <h2 class="text-3xl font-bold mb-8">Ways to <span class="text-gradient">Support Us</span></h2>
+            <h2 class="text-3xl font-bold mb-8">Ways to <span class="text-brandBlue">Support Us</span></h2>
 
             <div class="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
                 <!-- PayPal -->
-                <div class="p-6 rounded-2xl clean-card flex flex-col items-center">
+                <div class="p-6 rounded-lg flat-card flex flex-col items-center">
                     <div
                         class="w-14 h-14 bg-blue-500/10 rounded-full flex items-center justify-center text-2xl text-blue-500 mb-4">
                         <i class="fab fa-paypal"></i>
@@ -373,7 +298,7 @@
                 </div>
 
                 <!-- M-Pesa -->
-                <div class="p-6 rounded-2xl clean-card flex flex-col items-center border border-green-500/10">
+                <div class="p-6 rounded-lg flat-card flex flex-col items-center border border-green-500/10">
                     <div
                         class="w-14 h-14 bg-green-500/10 rounded-full flex items-center justify-center text-2xl text-green-500 mb-4">
                         <i class="fas fa-mobile-alt"></i>

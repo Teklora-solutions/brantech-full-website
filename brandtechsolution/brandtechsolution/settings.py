@@ -191,9 +191,10 @@ LIBRARY_PREVIEW_CONVERTER_URL = config.library_preview_converter_url
 
 # WhiteNoise compressed storage for collected static files.
 # NOTE: the strict ManifestStaticFilesStorage variant is intentionally NOT used:
-# brand/css/styles2.css references a missing asset (brand/css/images/bg.jpg),
-# which makes the manifest backend hard-fail collectstatic. CompressedStaticFilesStorage
-# still gzip/brotli-compresses static files but tolerates unresolved url() references.
+# the compiled app.css @imports Google Fonts and older component sheets carry
+# unresolved url() references, which make the manifest backend hard-fail
+# collectstatic. CompressedStaticFilesStorage still gzip/brotli-compresses
+# static files but tolerates unresolved url() references.
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",

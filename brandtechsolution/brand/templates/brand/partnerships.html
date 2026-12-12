@@ -16,32 +16,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        background: 'var(--bg-primary)',
-                        surface: 'var(--bg-card)',
-                        primaryText: 'var(--text-primary)',
-                        secondaryText: 'var(--text-secondary)',
-                        brandBlue: 'var(--brand-blue)',
-                        brandWarm: 'var(--brand-warm)',
-                        borderLight: 'var(--border-color)'
-                    }
-                }
-            }
-        }
-    </script>
 
     <!-- UI/UX CSS -->
-    <link rel="stylesheet" href="{% static 'brand/css/redesign.css' %}?v=2.3.0" />
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}" />
 </head>
 <body class="bg-background text-secondaryText font-sans antialiased selection:bg-brandBlue selection:text-white pt-24 min-h-screen flex flex-col">
 
@@ -51,24 +28,16 @@
     <!-- HERO SECTION -->
     <section class="relative py-20 lg:py-28 overflow-hidden bg-background border-b border-borderLight/40">
         <!-- Ambient decorative glow -->
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-sky-500/15 via-blue-600/10 to-teal-500/10 blur-[120px] rounded-full pointer-events-none -z-10"></div>
-        <div class="absolute -top-12 right-10 w-80 h-80 bg-brandWarm/10 blur-[100px] rounded-full pointer-events-none -z-10"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <!-- Badge with Exact SVG -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-400 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-6 backdrop-blur-md">
-                <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                    <circle cx="9" cy="7" r="4"/>
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-                <span>Strategic Ecosystem &amp; Social Impact</span>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-400 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-6">
+                <span class="eyebrow">Strategic Ecosystem &amp; Social Impact</span>
             </div>
 
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primaryText font-heading tracking-tight max-w-4xl mx-auto leading-[1.15]">
                 Partner With Us to Engineer <br class="hidden sm:inline" />
-                <span class="text-gradient">Lasting African Impact.</span>
+                <span class="text-brandBlue">Lasting African Impact.</span>
             </h1>
 
             <p class="mt-6 text-lg sm:text-xl text-secondaryText max-w-2xl mx-auto leading-relaxed">
@@ -76,13 +45,13 @@
             </p>
 
             <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-                <a href="#open-tracks" class="btn-premium btn-premium-primary px-7 py-3.5 rounded-xl font-bold inline-flex items-center gap-2.5 shadow-lg shadow-sky-500/15">
+                <a href="#open-tracks" class="btn-primary px-7 py-3.5 rounded-xl font-bold inline-flex items-center gap-2.5 shadow-sm">
                     <span>Explore Open Tracks</span>
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 5v14M19 12l-7 7-7-7"/>
                     </svg>
                 </a>
-                <a href="#csr-section" class="btn-premium px-7 py-3.5 rounded-xl font-semibold border border-borderLight hover:border-brandBlue/50 text-primaryText inline-flex items-center gap-2.5 bg-surface/60 backdrop-blur-md transition-all">
+                <a href="#csr-section" class="px-7 py-3.5 rounded-xl font-semibold border border-borderLight hover:border-brandBlue/50 text-primaryText inline-flex items-center gap-2.5 bg-surface/60 transition-all">
                     <svg class="w-4 h-4 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                     </svg>
@@ -116,7 +85,7 @@
     <section class="py-20 bg-surface/30 border-b border-borderLight/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-bold uppercase tracking-wider text-brandBlue">Structured Framework</span>
+                <span class="eyebrow text-xs font-bold uppercase tracking-wider text-brandBlue">Structured Framework</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-primaryText font-heading mt-2">
                     How We Collaborate
                 </h2>
@@ -127,7 +96,7 @@
 
             <div class="grid md:grid-cols-4 gap-6 relative">
                 <!-- Step 1 -->
-                <div class="clean-card p-6 rounded-2xl relative border border-borderLight flex flex-col justify-between group hover:border-sky-500/50 transition-all duration-300">
+                <div class="flat-card p-6 rounded-lg relative border border-borderLight flex flex-col justify-between group hover:border-sky-500/50 transition-all duration-300">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center text-lg font-bold font-heading mb-5">
                             01
@@ -147,7 +116,7 @@
                 </div>
 
                 <!-- Step 2 -->
-                <div class="clean-card p-6 rounded-2xl relative border border-borderLight flex flex-col justify-between group hover:border-brandWarm/50 transition-all duration-300">
+                <div class="flat-card p-6 rounded-lg relative border border-borderLight flex flex-col justify-between group hover:border-brandWarm/50 transition-all duration-300">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg font-bold font-heading mb-5">
                             02
@@ -169,7 +138,7 @@
                 </div>
 
                 <!-- Step 3 -->
-                <div class="clean-card p-6 rounded-2xl relative border border-borderLight flex flex-col justify-between group hover:border-purple-500/50 transition-all duration-300">
+                <div class="flat-card p-6 rounded-lg relative border border-borderLight flex flex-col justify-between group hover:border-purple-500/50 transition-all duration-300">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-lg font-bold font-heading mb-5">
                             03
@@ -191,7 +160,7 @@
                 </div>
 
                 <!-- Step 4 -->
-                <div class="clean-card p-6 rounded-2xl relative border border-borderLight flex flex-col justify-between group hover:border-amber-500/50 transition-all duration-300">
+                <div class="flat-card p-6 rounded-lg relative border border-borderLight flex flex-col justify-between group hover:border-amber-500/50 transition-all duration-300">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-lg font-bold font-heading mb-5">
                             04
@@ -218,7 +187,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Current Openings</span>
+                    <span class="eyebrow text-xs font-bold uppercase tracking-wider text-sky-400">Current Openings</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-primaryText font-heading mt-2">
                         Active Partnership Tracks
                     </h2>
@@ -228,7 +197,6 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span>Accepting Applications</span>
                     </span>
                 </div>
@@ -237,11 +205,11 @@
             {% if open_types %}
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {% for track in open_types %}
-                <div class="clean-card rounded-2xl p-7 border border-borderLight flex flex-col justify-between hover:border-sky-500/40 transition-all duration-300 shadow-xl bg-surface/70 group">
+                <div class="flat-card rounded-lg p-7 border border-borderLight flex flex-col justify-between hover:border-sky-500/40 transition-all duration-300 shadow-sm bg-surface/70 group">
                     <div>
                         <!-- Icon and colour are chosen per track in Partnerships & People -->
                         <div class="flex items-start justify-between mb-5">
-                            <div class="w-14 h-14 rounded-2xl bg-{{ track.accent }}-500/10 border border-{{ track.accent }}-500/20 text-{{ track.accent }}-500 flex items-center justify-center text-2xl group-hover:scale-110 group-hover:bg-{{ track.accent }}-500/20 transition-all">
+                            <div class="w-14 h-14 rounded-lg bg-{{ track.accent }}-500/10 border border-{{ track.accent }}-500/20 text-{{ track.accent }}-500 flex items-center justify-center text-2xl group-hover:scale-110 group-hover:bg-{{ track.accent }}-500/20 transition-all">
                                 <i class="{{ track.icon }}" aria-hidden="true"></i>
                             </div>
                             <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -310,7 +278,7 @@
                     <div class="pt-6 border-t border-borderLight/40 flex items-center justify-between gap-3">
                         <button type="button" 
                                 onclick="openApplyModal('{{ track.title|escapejs }}')" 
-                                class="btn-premium btn-premium-primary w-full py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+                                class="btn-primary w-full py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
                             <span>Apply for Track</span>
                             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -324,10 +292,10 @@
             <!-- Fallback Default Open Tracks if none yet in DB -->
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Track 1: EduShare Zero-Rating Alliance -->
-                <div class="clean-card rounded-2xl p-7 border border-borderLight flex flex-col justify-between shadow-xl bg-surface/70">
+                <div class="flat-card rounded-lg p-7 border border-borderLight flex flex-col justify-between shadow-sm bg-surface/70">
                     <div>
                         <div class="flex items-start justify-between mb-5">
-                            <div class="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center">
                                 <svg class="w-7 h-7 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="m2 7 10-5 10 5-10 5z"/>
                                     <path d="M12 22V12"/>
@@ -358,17 +326,17 @@
                             </ul>
                         </div>
                     </div>
-                    <button type="button" onclick="openApplyModal('EduShare Zero-Rating Alliance')" class="btn-premium btn-premium-primary w-full py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+                    <button type="button" onclick="openApplyModal('EduShare Zero-Rating Alliance')" class="btn-primary w-full py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
                         <span>Partner to Zero-Rate EduShare</span>
                         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </button>
                 </div>
 
                 <!-- Track 2: Gospel Outreach & Faith Ministries -->
-                <div class="clean-card rounded-2xl p-7 border border-borderLight flex flex-col justify-between shadow-xl bg-surface/70">
+                <div class="flat-card rounded-lg p-7 border border-borderLight flex flex-col justify-between shadow-sm bg-surface/70">
                     <div>
                         <div class="flex items-start justify-between mb-5">
-                            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
                                 <svg class="w-7 h-7 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
                                     <path d="M6 6h10"/>
@@ -398,17 +366,17 @@
                             </ul>
                         </div>
                     </div>
-                    <button type="button" onclick="openApplyModal('Gospel Outreach & Faith Ministries')" class="btn-premium btn-premium-primary w-full py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+                    <button type="button" onclick="openApplyModal('Gospel Outreach & Faith Ministries')" class="btn-primary w-full py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
                         <span>Apply as Gospel Partner</span>
                         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </button>
                 </div>
 
                 <!-- Track 3: Touching the Lives of Children -->
-                <div class="clean-card rounded-2xl p-7 border border-borderLight flex flex-col justify-between shadow-xl bg-surface/70">
+                <div class="flat-card rounded-lg p-7 border border-borderLight flex flex-col justify-between shadow-sm bg-surface/70">
                     <div>
                         <div class="flex items-start justify-between mb-5">
-                            <div class="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center">
                                 <svg class="w-7 h-7 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                                     <circle cx="12" cy="7" r="2.5"/>
@@ -437,7 +405,7 @@
                             </ul>
                         </div>
                     </div>
-                    <button type="button" onclick="openApplyModal('Touching the Lives of Children')" class="btn-premium btn-premium-primary w-full py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+                    <button type="button" onclick="openApplyModal('Touching the Lives of Children')" class="btn-primary w-full py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
                         <span>Apply for Child Welfare Track</span>
                         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </button>
@@ -483,8 +451,6 @@
     <!-- CORPORATE SOCIAL RESPONSIBILITY (CSR) SECTION -->
     <section id="csr-section" class="py-20 lg:py-28 bg-surface/40 border-y border-borderLight/40 scroll-mt-28 lg:scroll-mt-32 relative overflow-hidden">
         <!-- Subtle background accent glow -->
-        <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-rose-500/10 blur-[130px] rounded-full pointer-events-none -z-10"></div>
-        <div class="absolute top-10 right-10 w-96 h-96 bg-brandBlue/10 blur-[130px] rounded-full pointer-events-none -z-10"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
@@ -506,7 +472,7 @@
             <!-- CSR Pillars Grid with Exact SVGs -->
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
                 <!-- CSR 1: Touching Children's Lives -->
-                <div class="clean-card p-6 rounded-2xl border border-borderLight/60 bg-surface/80 flex flex-col justify-between hover:border-rose-500/40 transition-all duration-300">
+                <div class="flat-card p-6 rounded-lg border border-borderLight/60 bg-surface/80 flex flex-col justify-between hover:border-rose-500/40 transition-all duration-300">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center mb-5">
                             <svg class="w-6 h-6 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -527,7 +493,7 @@
                 </div>
 
                 <!-- CSR 2: Spreading the Gospel -->
-                <div class="clean-card p-6 rounded-2xl border border-borderLight/60 bg-surface/80 flex flex-col justify-between hover:border-amber-500/40 transition-all duration-300">
+                <div class="flat-card p-6 rounded-lg border border-borderLight/60 bg-surface/80 flex flex-col justify-between hover:border-amber-500/40 transition-all duration-300">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-5">
                             <svg class="w-6 h-6 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -549,7 +515,7 @@
                 </div>
 
                 <!-- CSR 3: EduShare Zero-Rating Alliance -->
-                <div class="clean-card p-6 rounded-2xl border border-borderLight/60 bg-surface/80 flex flex-col justify-between hover:border-sky-500/40 transition-all duration-300">
+                <div class="flat-card p-6 rounded-lg border border-borderLight/60 bg-surface/80 flex flex-col justify-between hover:border-sky-500/40 transition-all duration-300">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 flex items-center justify-center mb-5">
                             <svg class="w-6 h-6 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -572,7 +538,7 @@
                 </div>
 
                 <!-- CSR 4: Child Safety & Digital Inclusion -->
-                <div class="clean-card p-6 rounded-2xl border border-borderLight/60 bg-surface/80 flex flex-col justify-between hover:border-emerald-500/40 transition-all duration-300">
+                <div class="flat-card p-6 rounded-lg border border-borderLight/60 bg-surface/80 flex flex-col justify-between hover:border-emerald-500/40 transition-all duration-300">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-5">
                             <svg class="w-6 h-6 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -594,7 +560,7 @@
             </div>
 
             <!-- CSR Co-Sponsorship Banner with Exact SVG -->
-            <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-sky-950/40 via-surface to-blue-950/40 border border-sky-500/30 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="p-8 sm:p-10 rounded-xl bg-surface border border-borderLight flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="space-y-2 text-center md:text-left">
                     <h3 class="text-2xl font-bold text-primaryText font-heading">
                         Partner to Touch Children's Lives, Spread the Gospel, or Zero-Rate EduShare
@@ -606,7 +572,7 @@
                 <div class="flex-shrink-0">
                     <button type="button" 
                             onclick="openApplyModal('CSR Collaboration (Children, Gospel, or EduShare)')" 
-                            class="btn-premium btn-premium-primary px-6 py-3 rounded-xl font-bold inline-flex items-center gap-2.5 whitespace-nowrap">
+                            class="btn-primary px-6 py-3 rounded-xl font-bold inline-flex items-center gap-2.5 whitespace-nowrap">
                         <svg class="w-4 h-4 text-rose-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                         </svg>
@@ -621,7 +587,7 @@
     <section class="py-20 bg-background border-b border-borderLight/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-wider text-brandWarm">Network &amp; Collaborators</span>
+                <span class="eyebrow text-xs font-bold uppercase tracking-wider text-brandWarm">Network &amp; Collaborators</span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-primaryText font-heading mt-1">
                     Featured Partners &amp; Ecosystem Allies
                 </h2>
@@ -634,7 +600,7 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 items-center">
                 {% for partner in featured_partners %}
                 <a href="{{ partner.website|default:'#' }}" target="_blank" rel="noopener noreferrer" 
-                   class="clean-card p-5 rounded-2xl flex flex-col items-center justify-center text-center group hover:border-sky-500/40 transition-all">
+                   class="flat-card p-5 rounded-lg flex flex-col items-center justify-center text-center group hover:border-sky-500/40 transition-all">
                     {% if partner.get_logo %}
                     <img src="{{ partner.get_logo }}" alt="{{ partner.name }}" class="h-12 max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all mb-2" />
                     {% else %}
@@ -652,7 +618,7 @@
             {% else %}
             <!-- Curated default ecosystem badges with Exact SVGs -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 items-center">
-                <div class="clean-card p-6 rounded-2xl text-center border border-borderLight/40 bg-surface/40 flex flex-col items-center">
+                <div class="flat-card p-6 rounded-lg text-center border border-borderLight/40 bg-surface/40 flex flex-col items-center">
                     <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center mb-3">
                         <svg class="w-6 h-6 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m2 7 10-5 10 5-10 5z"/>
@@ -665,7 +631,7 @@
                     <div class="text-xs text-secondaryText mt-1">University Innovation Labs</div>
                 </div>
 
-                <div class="clean-card p-6 rounded-2xl text-center border border-borderLight/40 bg-surface/40 flex flex-col items-center">
+                <div class="flat-card p-6 rounded-lg text-center border border-borderLight/40 bg-surface/40 flex flex-col items-center">
                     <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3">
                         <svg class="w-6 h-6 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect width="20" height="8" x="2" y="2" rx="2" ry="2"/>
@@ -678,7 +644,7 @@
                     <div class="text-xs text-secondaryText mt-1">CDN &amp; Data Centers</div>
                 </div>
 
-                <div class="clean-card p-6 rounded-2xl text-center border border-borderLight/40 bg-surface/40 flex flex-col items-center">
+                <div class="flat-card p-6 rounded-lg text-center border border-borderLight/40 bg-surface/40 flex flex-col items-center">
                     <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3">
                         <svg class="w-6 h-6 text-purple-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="10"/>
@@ -690,7 +656,7 @@
                     <div class="text-xs text-secondaryText mt-1">Community Digital Inclusion</div>
                 </div>
 
-                <div class="clean-card p-6 rounded-2xl text-center border border-borderLight/40 bg-surface/40 flex flex-col items-center">
+                <div class="flat-card p-6 rounded-lg text-center border border-borderLight/40 bg-surface/40 flex flex-col items-center">
                     <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-3">
                         <svg class="w-6 h-6 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="16" y="16" width="6" height="6" rx="1"/>
@@ -720,8 +686,8 @@
     </section>
 
     <!-- INQUIRY & APPLICATION MODAL -->
-    <div id="applyModal" style="z-index: 2000;" class="fixed inset-0 z-[2000] flex items-center justify-center p-3 sm:p-4 pt-20 sm:pt-24 pb-8 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 overflow-y-auto" role="dialog" aria-modal="true">
-        <div class="clean-card w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-surface border border-sky-500/30 shadow-2xl relative transform scale-95 transition-all duration-300 my-auto" id="applyModalCard">
+    <div id="applyModal" style="z-index: 2000;" class="fixed inset-0 z-[2000] flex items-center justify-center p-3 sm:p-4 pt-20 sm:pt-24 pb-8 bg-black/85 opacity-0 pointer-events-none transition-all duration-300 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="flat-card w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-lg sm:rounded-xl p-5 sm:p-6 bg-surface border border-sky-500/30 shadow-sm relative transform scale-95 transition-all duration-300 my-auto" id="applyModalCard">
             <!-- Close Button with Exact SVG -->
             <button type="button" onclick="closeApplyModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition-colors" aria-label="Close modal">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -781,7 +747,7 @@
                 </div>
 
                 <div class="pt-1.5 flex flex-col sm:flex-row gap-2.5">
-                    <button type="submit" class="btn-premium btn-premium-primary flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                    <button type="submit" class="btn-primary flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
                         <span>Submit Partnership Dossier</span>
                         <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="22" y1="2" x2="11" y2="13"/>

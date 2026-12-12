@@ -261,14 +261,14 @@ function renderGithubRepoCard(repo) {
     const langColor = getLanguageColor(lang);
 
     return `
-        <div class="bg-[#0A101D] border ${isSynced ? 'border-emerald-500/30' : 'border-white/10'} hover:border-brand-blue/40 rounded-xl p-5 transition-all group flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-sm">
+        <div class="bg-surface border ${isSynced ? 'border-emerald-500/30' : 'border-white/10'} hover:border-brand-blue/40 rounded-xl p-5 transition-all group flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-sm">
             
             <!-- Left & Details Area -->
             <div class="flex items-start gap-4 flex-1 min-w-0">
                 <!-- Checkbox for batch sync -->
                 <div class="pt-1">
                     <input type="checkbox" value="${Number(repo.id)}" data-synced="${isSynced ? 'true' : 'false'}"
-                        class="github-repo-check w-5 h-5 bg-[#06090F] border-white/20 rounded text-brand-blue cursor-pointer focus:ring-0 focus:ring-offset-0"
+                        class="github-repo-check w-5 h-5 bg-surface border-white/20 rounded text-brand-blue cursor-pointer focus:ring-0 focus:ring-offset-0"
                         onchange="updateSelectedCount()">
                 </div>
 
@@ -276,25 +276,25 @@ function renderGithubRepoCard(repo) {
                     <!-- Badges Row -->
                     <div class="flex items-center gap-2 mb-2 flex-wrap text-xs">
                         ${isOwner ? `
-                            <span class="font-bold px-2 py-0.5 rounded bg-blue-900/20 text-brand-blue border border-blue-500/20 uppercase">
+                            <span class="font-bold px-2 py-0.5 rounded bg-brandBlue/10 text-brand-blue border border-brandBlue/20 uppercase">
                                 OWNER
                             </span>
                         ` : (isOrg ? `
-                            <span class="font-bold px-2 py-0.5 rounded bg-emerald-900/20 text-emerald-300 border border-emerald-500/20 uppercase flex items-center gap-1" title="${escapeHtml(repo.owner_login || 'Organization')}">
+                            <span class="font-bold px-2 py-0.5 rounded bg-brandWarm/10 text-brandWarm border border-brandWarm/20 uppercase flex items-center gap-1" title="${escapeHtml(repo.owner_login || 'Organization')}">
                                 <i class="fas fa-building text-[10px]"></i>ORGANIZATION
                             </span>
                         ` : (isStaff ? `
-                            <span class="font-bold px-2 py-0.5 rounded bg-purple-900/30 text-purple-300 border border-purple-500/30 uppercase flex items-center gap-1">
+                            <span class="font-bold px-2 py-0.5 rounded bg-brandBlue/10 text-brandBlue border border-brandBlue/30 uppercase flex items-center gap-1">
                                 <i class="fas fa-user-group text-[10px]"></i>STAFF
                             </span>
                         ` : `
-                            <span class="font-bold px-2 py-0.5 rounded bg-gray-800 text-gray-300 uppercase">
+                            <span class="font-bold px-2 py-0.5 rounded bg-gray-800 text-secondaryText uppercase">
                                 COLLABORATOR
                             </span>
                         `)}
 
                         ${repo.staff_member ? `
-                            <span class="font-medium px-2 py-0.5 rounded bg-purple-950/40 text-purple-300 border border-purple-500/20 flex items-center gap-1" title="Staff member: ${escapeHtml(repo.staff_member.staff_name || '')}">
+                            <span class="font-medium px-2 py-0.5 rounded bg-brandBlue/10 text-brandBlue border border-brandBlue/20 flex items-center gap-1" title="Staff member: ${escapeHtml(repo.staff_member.staff_name || '')}">
                                 <i class="fab fa-github text-[10px]"></i>@${escapeHtml(repo.staff_member.username)}
                             </span>
                         ` : ''}
@@ -304,24 +304,24 @@ function renderGithubRepoCard(repo) {
                                 <i class="fas fa-lock mr-1 text-[10px]"></i>Private
                             </span>
                         ` : `
-                            <span class="font-bold px-2 py-0.5 rounded bg-sky-900/20 text-sky-400 border border-sky-500/20">
+                            <span class="font-bold px-2 py-0.5 rounded bg-brandBlue/10 text-brandBlue border border-brandBlue/20">
                                 <i class="fas fa-globe mr-1 text-[10px]"></i>Public
                             </span>
                         `}
 
                         ${isSynced ? `
-                            <span class="font-bold px-2.5 py-0.5 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5 shadow-sm shadow-emerald-500/10">
+                            <span class="font-bold px-2.5 py-0.5 rounded-full bg-brandWarm/10 text-brandWarm border border-brandWarm/30 flex items-center gap-1.5 shadow-sm shadow-emerald-500/10">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                                 Synced Project
                             </span>
                         ` : `
-                            <span class="font-medium px-2 py-0.5 rounded bg-gray-800 text-gray-400">
+                            <span class="font-medium px-2 py-0.5 rounded bg-gray-800 text-secondaryText">
                                 Not Synced
                             </span>
                         `}
 
                         ${lang ? `
-                            <span class="font-medium px-2 py-0.5 rounded bg-[#111827] text-gray-300 border border-white/5 flex items-center gap-1.5">
+                            <span class="font-medium px-2 py-0.5 rounded bg-surface text-secondaryText border border-white/5 flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full" style="background-color: ${langColor};"></span>
                                 ${escapeHtml(lang)}
                             </span>
@@ -336,32 +336,32 @@ function renderGithubRepoCard(repo) {
                         ` : ''}
 
                         ${repo.stargazers_count > 0 ? `
-                            <span class="text-gray-400"><i class="fas fa-star text-amber-400 mr-1"></i>${repo.stargazers_count}</span>
+                            <span class="text-secondaryText"><i class="fas fa-star text-amber-400 mr-1"></i>${repo.stargazers_count}</span>
                         ` : ''}
                     </div>
 
                     <!-- Repository Name & External Link -->
                     <div class="flex items-center gap-2.5 flex-wrap">
-                        <h3 class="text-lg font-bold ${isSynced ? 'text-emerald-400' : 'text-white'} group-hover:text-brand-blue transition-colors">
+                        <h3 class="text-lg font-bold ${isSynced ? 'text-emerald-400' : 'text-primaryText'} group-hover:text-brand-blue transition-colors">
                             ${escapeHtml(repo.name)}
                         </h3>
                         <a href="${escapeHtml(safeUrl(repo.html_url))}" target="_blank" rel="noopener noreferrer"
-                            class="text-xs text-gray-500 hover:text-white transition-colors" title="View on GitHub">
+                            class="text-xs text-gray-500 hover:text-primaryText transition-colors" title="View on GitHub">
                             <i class="fas fa-arrow-up-right-from-square"></i>
                         </a>
                     </div>
 
                     <!-- Description -->
-                    <p class="text-sm text-gray-400 mt-1 line-clamp-2 leading-relaxed">
+                    <p class="text-sm text-secondaryText mt-1 line-clamp-2 leading-relaxed">
                         ${escapeHtml(repo.description || 'No description provided on GitHub.')}
                     </p>
 
                     <!-- Connected Project Info Footer (if Synced) -->
                     ${isSynced && project ? `
-                        <div class="mt-3 pt-3 border-t border-white/5 flex flex-wrap items-center gap-4 text-xs text-gray-400">
-                            <span class="text-gray-300 flex items-center gap-1.5">
+                        <div class="mt-3 pt-3 border-t border-white/5 flex flex-wrap items-center gap-4 text-xs text-secondaryText">
+                            <span class="text-secondaryText flex items-center gap-1.5">
                                 <i class="fas fa-folder text-brand-blue"></i>
-                                Portfolio Title: <strong class="text-white">${escapeHtml(project.title)}</strong>
+                                Portfolio Title: <strong class="text-primaryText">${escapeHtml(project.title)}</strong>
                             </span>
                             <span class="flex items-center gap-1.5">
                                 <i class="fas fa-code-commit text-purple-400"></i>
@@ -388,14 +388,14 @@ function renderGithubRepoCard(repo) {
             <div class="flex items-center gap-2 self-end md:self-center shrink-0 flex-wrap">
                 <!-- Inspector Drawer Button -->
                 <button onclick="openGithubInspector(${repo.id})"
-                    class="bg-[#111827] hover:bg-[#1f2937] text-gray-200 hover:text-white border border-white/10 px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-colors">
+                    class="bg-surface hover:bg-cardSubtle text-gray-200 hover:text-primaryText border border-white/10 px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-colors">
                     <i class="fab fa-readme text-brand-blue"></i>
                     <span>README & Details</span>
                 </button>
 
                 <!-- Single Sync / Re-sync Button -->
                 <button onclick="syncSingleRepo(${repo.id}, this)"
-                    class="${isSynced ? 'bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-500/30' : 'bg-brand-blue hover:bg-blue-600 text-white'} px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all">
+                    class="${isSynced ? 'bg-brandWarm/10 hover:bg-brandWarm/10 text-brandWarm border border-brandWarm/30' : 'bg-brand-blue hover:bg-blue-600 text-white'} px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all">
                     <i class="fas fa-sync-alt text-xs"></i>
                     <span>${isSynced ? 'Re-sync' : 'Sync'}</span>
                 </button>
@@ -403,7 +403,7 @@ function renderGithubRepoCard(repo) {
                 <!-- Edit Project Button (if Synced) -->
                 ${isSynced && project ? `
                     <button onclick="editProjectFromGithub(${project.id})"
-                        class="p-2 text-gray-400 hover:text-emerald-400 hover:bg-emerald-950/30 rounded-lg transition-colors border border-transparent hover:border-emerald-500/20"
+                        class="p-2 text-secondaryText hover:text-brandWarm hover:bg-brandWarm/10 rounded-lg transition-colors border border-transparent hover:border-brandWarm/20"
                         title="Edit Project in Portfolio CMS">
                         <i class="fas fa-pen-to-square"></i>
                     </button>
@@ -420,12 +420,12 @@ function renderGithubRepoCard(repo) {
 function setGithubFilter(filterType, element) {
     currentGithubFilter = filterType;
     document.querySelectorAll('.github-filter-tab').forEach(btn => {
-        btn.classList.remove('text-white', 'bg-white/10');
-        btn.classList.add('text-gray-400');
+        btn.classList.remove('text-primaryText', 'bg-white/10');
+        btn.classList.add('text-secondaryText');
     });
     if (element) {
-        element.classList.remove('text-gray-400');
-        element.classList.add('text-white', 'bg-white/10');
+        element.classList.remove('text-secondaryText');
+        element.classList.add('text-primaryText', 'bg-white/10');
     }
     filterGithubRepos();
 }
@@ -635,7 +635,7 @@ async function openGithubInspector(repoId, initialTab = 'readme') {
             : `Not Synced`;
         syncBadge.className = repo.is_synced
             ? `text-xs font-bold px-2 py-0.5 rounded bg-emerald-900/20 text-emerald-400 border border-emerald-500/20`
-            : `text-xs font-medium px-2 py-0.5 rounded bg-gray-800 text-gray-400`;
+            : `text-xs font-medium px-2 py-0.5 rounded bg-gray-800 text-secondaryText`;
     }
 
     const langBadge = document.getElementById('inspectorLangBadge');
@@ -709,12 +709,12 @@ async function switchInspectorTab(tabName, clickedBtn = null) {
     // Update tab button styles
     document.querySelectorAll('.inspector-tab-btn').forEach(b => {
         b.classList.remove('text-brand-blue', 'border-brand-blue');
-        b.classList.add('text-gray-400', 'border-transparent');
+        b.classList.add('text-secondaryText', 'border-transparent');
     });
 
     const targetBtn = clickedBtn || document.getElementById(`tabBtn${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`);
     if (targetBtn) {
-        targetBtn.classList.remove('text-gray-400', 'border-transparent');
+        targetBtn.classList.remove('text-secondaryText', 'border-transparent');
         targetBtn.classList.add('text-brand-blue', 'border-brand-blue');
     }
 
@@ -768,7 +768,7 @@ async function loadInspectorReadme(repo) {
     try {
         const data = await fetchJson(`${API_BASE}/github/repos/${repo.id}/readme/`);
         if (data && data.pending) {
-            container.innerHTML = '<p class="text-sm text-gray-400">The README is being prepared in the background. Saved data will appear shortly.</p>';
+            container.innerHTML = '<p class="text-sm text-secondaryText">The README is being prepared in the background. Saved data will appear shortly.</p>';
             repo._readmePolls = (repo._readmePolls || 0) + 1;
             if (repo._readmePolls < 15) setTimeout(() => {
                 if (activeInspectorRepo && activeInspectorRepo.id === repo.id) loadInspectorReadme(repo);
@@ -799,7 +799,7 @@ function renderMarkdown(rawText) {
     if (typeof marked !== 'undefined' && typeof marked.parse === 'function') {
         return marked.parse(rawText);
     }
-    return `<pre class="whitespace-pre-wrap font-mono text-xs text-gray-300">${escapeHtml(rawText)}</pre>`;
+    return `<pre class="whitespace-pre-wrap font-mono text-xs text-secondaryText">${escapeHtml(rawText)}</pre>`;
 }
 
 /**
@@ -827,14 +827,14 @@ function renderInspectorCommits(repo) {
     if (empty) empty.classList.add('hidden');
 
     container.innerHTML = commits.map(c => `
-        <div class="bg-[#0A101D] border border-white/5 rounded-lg p-3.5 hover:border-brand-blue/30 transition-colors">
+        <div class="bg-surface border border-white/5 rounded-lg p-3.5 hover:border-brand-blue/30 transition-colors">
             <div class="flex items-start justify-between gap-3">
                 <div class="flex-1 min-w-0">
-                    <p class="text-sm font-medium text-white break-words">
+                    <p class="text-sm font-medium text-primaryText break-words">
                         ${escapeHtml(c.message || 'No commit message')}
                     </p>
-                    <div class="flex items-center gap-3 mt-2 text-xs text-gray-400 flex-wrap">
-                        <span class="text-gray-300 font-medium flex items-center gap-1">
+                    <div class="flex items-center gap-3 mt-2 text-xs text-secondaryText flex-wrap">
+                        <span class="text-secondaryText font-medium flex items-center gap-1">
                             <i class="fas fa-user-circle text-brand-blue"></i>
                             ${escapeHtml(c.author || 'Unknown')}
                         </span>
@@ -850,7 +850,7 @@ function renderInspectorCommits(repo) {
                     </div>
                 </div>
                 <a href="${escapeHtml(safeUrl(`${repo.html_url}/commit/${c.sha}`))}" target="_blank" rel="noopener noreferrer"
-                    class="font-mono text-xs text-brand-blue hover:underline px-2 py-1 bg-blue-900/20 border border-blue-500/20 rounded shrink-0"
+                    class="font-mono text-xs text-brand-blue hover:underline px-2 py-1 bg-brandBlue/10 border border-brandBlue/20 rounded shrink-0"
                     title="View commit on GitHub">
                     ${escapeHtml((c.sha || '').substring(0, 7))}
                 </a>
@@ -916,11 +916,11 @@ function renderInspectorProjectDetails(repo) {
     const p = repo.project;
 
     detailsBox.innerHTML = `
-        <div class="bg-[#0A101D] border border-white/10 rounded-xl p-5 space-y-4">
+        <div class="bg-surface border border-white/10 rounded-xl p-5 space-y-4">
             <div class="flex justify-between items-start">
                 <div>
                     <span class="text-xs font-bold text-brand-blue uppercase">Portfolio Project #${p.id}</span>
-                    <h4 class="text-lg font-bold text-white mt-1">${escapeHtml(p.title)}</h4>
+                    <h4 class="text-lg font-bold text-primaryText mt-1">${escapeHtml(p.title)}</h4>
                 </div>
                 <button onclick="editProjectFromGithub(${p.id})"
                     class="bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
@@ -930,20 +930,20 @@ function renderInspectorProjectDetails(repo) {
 
             <div>
                 <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Short Description</label>
-                <p class="text-sm text-gray-300 bg-[#06090F] p-3 rounded-lg border border-white/5 leading-relaxed">
+                <p class="text-sm text-secondaryText bg-surface p-3 rounded-lg border border-white/5 leading-relaxed">
                     ${escapeHtml(p.short_description || 'None set.')}
                 </p>
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Full Description</label>
-                <div class="text-sm text-gray-300 bg-[#06090F] p-3 rounded-lg border border-white/5 max-h-48 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+                <div class="text-sm text-secondaryText bg-surface p-3 rounded-lg border border-white/5 max-h-48 overflow-y-auto leading-relaxed whitespace-pre-wrap">
                     ${escapeHtml(p.description || 'None set.')}
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2">
-                <div class="bg-[#06090F] p-3 rounded-lg border border-white/5">
+                <div class="bg-surface p-3 rounded-lg border border-white/5">
                     <span class="text-gray-500 block mb-1">Live Demo URL</span>
                     ${p.project_url ? `
                         <a href="${escapeHtml(safeUrl(p.project_url))}" target="_blank" rel="noopener noreferrer" class="text-brand-blue hover:underline font-medium break-all">
@@ -1038,7 +1038,7 @@ function renderInspectorDocs(repo) {
 
     if (!docs || docs.status === 'unknown') {
         box.innerHTML = `
-            <div class="rounded-xl border border-white/10 bg-[#0A101D] p-5 text-sm text-gray-400">
+            <div class="rounded-xl border border-white/10 bg-surface p-5 text-sm text-secondaryText">
                 <i class="fas fa-circle-question text-gray-500 mr-2"></i>
                 ${escapeHtml((docs && docs.error) || 'The documents of this repository have not been checked.')}
                 Use Reload to try again.
@@ -1061,11 +1061,11 @@ function renderInspectorDocs(repo) {
                 : '<i class="fas fa-circle-xmark text-red-400"></i>');
         const label = state === 'ok' ? 'OK' : (state === 'flawed' ? 'Needs fixing' : 'Missing');
         return `
-            <div class="rounded-xl border ${state === 'ok' ? 'border-emerald-500/20' : (state === 'flawed' ? 'border-amber-500/30' : 'border-red-500/30')} bg-[#0A101D] p-4">
+            <div class="rounded-xl border ${state === 'ok' ? 'border-emerald-500/20' : (state === 'flawed' ? 'border-amber-500/30' : 'border-red-500/30')} bg-surface p-4">
                 <div class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5 min-w-0">
                         ${icon}
-                        <span class="font-semibold text-white">${escapeHtml(name)}</span>
+                        <span class="font-semibold text-primaryText">${escapeHtml(name)}</span>
                         ${path && path !== name ? `<span class="text-xs text-gray-500 truncate">found as ${escapeHtml(path)}</span>` : ''}
                     </div>
                     <span class="text-xs font-semibold ${state === 'ok' ? 'text-emerald-400' : (state === 'flawed' ? 'text-amber-300' : 'text-red-400')}">${label}</span>
@@ -1073,17 +1073,17 @@ function renderInspectorDocs(repo) {
                 ${issues.map(p => `
                     <div class="mt-3 pl-6 border-l border-white/10 text-sm">
                         <p class="text-gray-200">${escapeHtml(p.message)}</p>
-                        <p class="text-gray-500 text-xs mt-1"><span class="text-gray-400 font-medium">Fix:</span> ${escapeHtml(p.fix)}</p>
+                        <p class="text-gray-500 text-xs mt-1"><span class="text-secondaryText font-medium">Fix:</span> ${escapeHtml(p.fix)}</p>
                     </div>`).join('')}
             </div>`;
     }).join('');
 
     const roadmap = docs.roadmap;
     const summary = roadmap
-        ? `<p class="text-xs text-gray-500">Roadmap: ${roadmap.milestones} milestone(s), <strong class="text-gray-300">${roadmap.open_tasks}</strong> open task(s) ready to assign, ${roadmap.done_tasks} done.</p>`
+        ? `<p class="text-xs text-gray-500">Roadmap: ${roadmap.milestones} milestone(s), <strong class="text-secondaryText">${roadmap.open_tasks}</strong> open task(s) ready to assign, ${roadmap.done_tasks} done.</p>`
         : '';
     const head = docs.ok
-        ? `<div class="rounded-xl border border-emerald-500/20 bg-emerald-950/20 p-4 text-sm text-emerald-300"><i class="fas fa-circle-check mr-2"></i>All four documents are present and follow the standard.</div>`
+        ? `<div class="rounded-xl border border-brandWarm/20 bg-brandWarm/10 p-4 text-sm text-brandWarm"><i class="fas fa-circle-check mr-2"></i>All four documents are present and follow the standard.</div>`
         : `<div class="rounded-xl border border-amber-500/30 bg-amber-950/20 p-4 text-sm text-amber-200"><i class="fas fa-triangle-exclamation mr-2"></i>${docs.empty_repo ? 'This repository is empty. ' : ''}${docs.problems.length} ${docs.problems.length === 1 ? 'problem' : 'problems'} found. The format is defined in docs/specs/2026-10-20-repo-docs-standard-spec.md.</div>`;
 
     box.innerHTML = head + rows + summary;
@@ -1109,10 +1109,10 @@ async function loadGithubAccount() {
         const mismatch = a.username_matches ? '' : `
             <p class="mt-2 text-amber-300 text-xs"><i class="fas fa-triangle-exclamation mr-1.5"></i>GITHUB_USERNAME is set to ${escapeHtml(a.configured_username)}, but the token belongs to ${escapeHtml(a.login)}.</p>`;
         banner.innerHTML = `
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-gray-400">
-                <i class="fab fa-github text-gray-300"></i>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-secondaryText">
+                <i class="fab fa-github text-secondaryText"></i>
                 <span>The key is a ${escapeHtml(a.token_kind)} for ${kind}:
-                    <strong class="text-white">${escapeHtml(a.login)}</strong>.</span>
+                    <strong class="text-primaryText">${escapeHtml(a.login)}</strong>.</span>
                 <span>${orgs}</span>
             </div>
             <p class="mt-1 text-xs text-gray-500">A personal access token always belongs to a person's account, even when it reaches an organisation's repositories. For an organisation-owned key use a fine-grained token with the organisation as resource owner, or a GitHub App.</p>

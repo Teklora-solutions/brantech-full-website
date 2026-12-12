@@ -2,7 +2,7 @@
 <!-- AI Configuration & Touchpoint Governance Hub -->
 <div id="ai" class="section hidden space-y-8">
     <!-- Header Banner -->
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-gradient-to-r from-purple-900/30 via-surface to-surface border border-purple-500/20 rounded-2xl p-6 backdrop-blur-md">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-surface border border-borderLight rounded-lg p-6">
         <div>
             <div class="flex items-center gap-3 mb-1">
                 <span class="p-2.5 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
@@ -19,7 +19,7 @@
                 <i class="fas fa-arrows-rotate text-purple-400"></i>
                 <span>Refresh Catalogue</span>
             </button>
-            <button id="openCodexModalBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:opacity-95 transition-all text-sm font-semibold shadow-lg shadow-emerald-900/30">
+            <button id="openCodexModalBtn" type="button" class="btn-primary gap-2 text-sm">
                 <i class="fas fa-plug-circle-bolt"></i>
                 <span>Connect Codex Subscription</span>
             </button>
@@ -30,25 +30,23 @@
     <div>
         <div class="flex items-center justify-between mb-4">
             <h2 class="text-lg font-bold font-heading text-primaryText flex items-center gap-2">
-                <i class="fas fa-server text-brandBlue"></i>
                 <span>Model Providers Status</span>
             </h2>
             <span class="text-xs text-secondaryText">Credentials loaded via <code class="text-sky-400 bg-white/5 px-1.5 py-0.5 rounded">.env</code> &amp; OAuth</span>
         </div>
         <div id="aiProvidersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <!-- Dynamically populated provider cards -->
-            <div class="p-6 rounded-2xl bg-surface border border-borderLight animate-pulse flex items-center justify-center min-h-[160px]">
+            <div class="p-6 rounded-lg bg-surface border border-borderLight animate-pulse flex items-center justify-center min-h-[160px]">
                 <span class="text-sm text-secondaryText">Loading provider statuses...</span>
             </div>
         </div>
     </div>
 
     <!-- Touchpoints Governance Table -->
-    <div class="clean-card rounded-2xl border border-borderLight bg-surface overflow-hidden shadow-sm">
+    <div class="flat-card rounded-lg border border-borderLight bg-surface overflow-hidden shadow-sm">
         <div class="p-6 border-b border-borderLight flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
                 <h2 class="text-lg font-bold font-heading text-primaryText flex items-center gap-2">
-                    <i class="fas fa-network-wired text-purple-400"></i>
                     <span>System Touchpoints Registry</span>
                 </h2>
                 <p class="text-xs text-secondaryText mt-1">
@@ -88,11 +86,10 @@
     </div>
 
     <!-- Model Catalogue Explorer -->
-    <div class="clean-card rounded-2xl border border-borderLight bg-surface p-6 shadow-sm">
+    <div class="flat-card rounded-lg border border-borderLight bg-surface p-6 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
             <div>
                 <h2 class="text-lg font-bold font-heading text-primaryText flex items-center gap-2">
-                    <i class="fas fa-book-bookmark text-amber-400"></i>
                     <span>Model Catalogue &amp; Pricing Index</span>
                 </h2>
                 <p class="text-xs text-secondaryText mt-1">
@@ -122,8 +119,8 @@
 <!-- ============================================================ -->
 <!-- MODAL: Codex Device Code Authorization Flow -->
 <!-- ============================================================ -->
-<div id="codexAuthModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-    <div class="bg-surface border border-emerald-500/30 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+<div id="codexAuthModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+    <div class="bg-surface border border-emerald-500/30 rounded-lg max-w-lg w-full p-6 shadow-sm relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <!-- Close Button -->
         <button id="closeCodexModalBtn" type="button" class="absolute top-4 right-4 text-secondaryText hover:text-primaryText p-2 rounded-lg hover:bg-white/5 transition-colors">
             <i class="fas fa-xmark text-lg"></i>
@@ -150,7 +147,7 @@
                 </div>
                 <p>Consumes subscription allowances rather than per-token credits. Verified and maintained securely via session tokens.</p>
             </div>
-            <button id="startCodexFlowBtn" type="button" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-900/30 flex items-center justify-center gap-2 transition-all">
+            <button id="startCodexFlowBtn" type="button" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-sm shadow-emerald-900/30 flex items-center justify-center gap-2 transition-all">
                 <i class="fas fa-key"></i>
                 <span>Generate One-Time Device Code</span>
             </button>
@@ -169,7 +166,7 @@
                 </div>
             </div>
 
-            <div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/20 text-xs text-secondaryText space-y-3">
+            <div class="p-4 rounded-xl bg-brandWarm/10 border border-brandWarm/20 text-xs text-secondaryText space-y-3">
                 <div class="flex items-start gap-2.5">
                     <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center shrink-0">1</span>
                     <p class="pt-0.5">Click the link below to open OpenAI verification in your browser:</p>

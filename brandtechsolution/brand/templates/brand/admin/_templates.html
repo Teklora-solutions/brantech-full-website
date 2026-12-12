@@ -8,7 +8,7 @@ switches between the gallery and the editor.
     <div id="templateGalleryView">
         <div class="flex flex-wrap justify-between items-end mb-6 gap-4">
             <div>
-                <h2 class="text-2xl font-bold text-white">Templates</h2>
+                <h2 class="text-2xl font-bold text-primaryText">Templates</h2>
                 <p class="text-gray-500 text-sm mt-1">Write the email here. Campaigns decide who receives it and when.</p>
             </div>
             <button type="button" id="templateNewBtn" class="bg-brand-blue hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg flex items-center text-sm font-medium"><i class="fas fa-plus mr-2"></i>New template</button>
@@ -19,11 +19,11 @@ switches between the gallery and the editor.
     <div id="templateForm" class="hidden">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div class="flex items-center gap-3 min-w-0">
-                <button type="button" id="templateBackBtn" class="text-sm text-gray-400 hover:text-white px-2 py-1 rounded hover:bg-white/5"><i class="fas fa-arrow-left mr-1.5"></i>All templates</button>
-                <h2 id="templateFormTitle" class="text-xl font-bold text-white truncate">New template</h2>
+                <button type="button" id="templateBackBtn" class="text-sm text-secondaryText hover:text-primaryText px-2 py-1 rounded hover:bg-white/5"><i class="fas fa-arrow-left mr-1.5"></i>All templates</button>
+                <h2 id="templateFormTitle" class="text-xl font-bold text-primaryText truncate">New template</h2>
             </div>
             <div class="flex gap-2">
-                <button type="button" id="templateCancelBtn" class="px-4 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/5">Cancel</button>
+                <button type="button" id="templateCancelBtn" class="px-4 py-2 rounded-lg text-sm text-secondaryText hover:text-primaryText hover:bg-white/5">Cancel</button>
                 <button type="submit" form="addTemplateForm" class="bg-brand-blue hover:bg-blue-600 text-white px-5 py-2 rounded-lg text-sm font-medium disabled:opacity-50">Save template</button>
             </div>
         </div>
@@ -31,33 +31,33 @@ switches between the gallery and the editor.
             <form id="addTemplateForm" class="bg-dark-card border border-dark-border rounded-xl p-5 space-y-4">
                 <input type="hidden" name="id">
                 <div>
-                    <label class="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                    <label class="block text-sm font-medium text-secondaryText mb-2">Name</label>
                     <input type="text" name="name" required placeholder="For your team, e.g. Monthly newsletter"
-                        class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-brand-blue">
+                        class="w-full bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-primaryText focus:outline-none focus:border-brand-blue">
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-2 gap-2">
-                        <label class="block text-sm font-medium text-gray-400">Subject</label>
+                        <label class="block text-sm font-medium text-secondaryText">Subject</label>
                         <select id="templateSubjectPlaceholderMenu"
-                            class="bg-[#06090F] border border-dark-border rounded px-2 py-1 text-xs text-gray-300"></select>
+                            class="bg-surface border border-dark-border rounded px-2 py-1 text-xs text-secondaryText"></select>
                     </div>
                     <input type="text" name="subject" id="templateSubjectInput" required placeholder="What recipients see in their inbox"
-                        class="w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-brand-blue">
+                        class="w-full bg-surface border border-dark-border rounded-lg px-4 py-2.5 text-primaryText focus:outline-none focus:border-brand-blue">
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-2 gap-2">
-                        <label class="block text-sm font-medium text-gray-400">Body</label>
+                        <label class="block text-sm font-medium text-secondaryText">Body</label>
                         <div class="flex items-center gap-2">
                             <select id="templatePlaceholderMenu"
-                                class="bg-[#06090F] border border-dark-border rounded px-2 py-1 text-xs text-gray-300"></select>
+                                class="bg-surface border border-dark-border rounded px-2 py-1 text-xs text-secondaryText"></select>
                             <button type="button" id="templateSourceToggle"
-                                class="px-3 py-1 text-xs rounded border border-dark-border text-gray-300 hover:text-white hover:bg-white/5">Source</button>
+                                class="px-3 py-1 text-xs rounded border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5">Source</button>
                         </div>
                     </div>
                     <div id="templateEditorWrap">
                         <div id="templateEditorContainer"></div>
                         <textarea id="templateSourceTextarea" rows="16"
-                            class="hidden w-full bg-[#06090F] border border-dark-border rounded-lg px-4 py-3 text-white font-mono text-sm focus:outline-none focus:border-brand-blue"></textarea>
+                            class="hidden w-full bg-surface border border-dark-border rounded-lg px-4 py-3 text-primaryText font-mono text-sm focus:outline-none focus:border-brand-blue"></textarea>
                     </div>
                     <div id="templateUnknownWarning"
                         class="hidden mt-2 text-xs text-yellow-400 bg-yellow-900/20 border border-yellow-900/40 rounded px-3 py-2"></div>
@@ -67,7 +67,7 @@ switches between the gallery and the editor.
             <div class="bg-dark-card border border-dark-border rounded-xl overflow-hidden xl:sticky xl:top-4">
                 <div class="flex items-center justify-between px-4 py-2.5 border-b border-dark-border">
                     <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Preview</span>
-                    <button type="button" id="templatePreviewBtn" class="text-xs text-gray-400 hover:text-white">Refresh</button>
+                    <button type="button" id="templatePreviewBtn" class="text-xs text-secondaryText hover:text-primaryText">Refresh</button>
                 </div>
                 <iframe id="templatePreviewFrame" title="Email preview" sandbox=""
                     class="w-full h-[60vh] min-h-[360px] bg-white block"></iframe>

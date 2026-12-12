@@ -6,13 +6,13 @@ let RECIPIENTS_SEARCH_TIMER = null;
 
 const VALIDITY_BADGE = {
     valid: { label: 'valid', cls: 'text-brand-green bg-green-900/20' },
-    unknown: { label: 'unchecked', cls: 'text-gray-400 bg-white/5' },
+    unknown: { label: 'unchecked', cls: 'text-secondaryText bg-white/5' },
     invalid_syntax: { label: 'malformed', cls: 'text-red-400 bg-red-900/20' },
     invalid_domain: { label: 'dead domain', cls: 'text-red-400 bg-red-900/20' },
 };
 
 const SEND_BADGE = {
-    pending: 'text-gray-400 bg-white/5',
+    pending: 'text-secondaryText bg-white/5',
     sending: 'text-yellow-400 bg-yellow-900/20',
     sent: 'text-brand-green bg-green-900/20',
     failed: 'text-red-400 bg-red-900/20',
@@ -70,11 +70,11 @@ async function loadRecipients(isRetry = false) {
 
     container.innerHTML = data.results.length ? data.results.map(r => {
         const validity = VALIDITY_BADGE[r.validation_status] || VALIDITY_BADGE.unknown;
-        const sendCls = SEND_BADGE[r.status] || 'text-gray-400 bg-white/5';
+        const sendCls = SEND_BADGE[r.status] || 'text-secondaryText bg-white/5';
         return `
         <div class="flex items-center justify-between gap-3 px-3 py-2">
             <div class="min-w-0">
-                <p class="text-sm text-white truncate">${escapeHtml(r.email)}</p>
+                <p class="text-sm text-primaryText truncate">${escapeHtml(r.email)}</p>
                 ${r.name ? `<p class="text-xs text-gray-500 truncate">${escapeHtml(r.name)}</p>` : ''}
             </div>
             <div class="flex items-center gap-2 shrink-0">

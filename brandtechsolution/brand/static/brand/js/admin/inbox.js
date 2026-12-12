@@ -47,11 +47,11 @@
         const files = filesOf(form);
         list.classList.toggle('hidden', !files.length);
         list.innerHTML = files.map((f, i) => `
-            <span class="inline-flex items-center gap-2 max-w-full text-xs pl-2 pr-1 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-300">
+            <span class="inline-flex items-center gap-2 max-w-full text-xs pl-2 pr-1 py-1 rounded-lg bg-white/5 border border-white/10 text-secondaryText">
                 <i class="fas fa-paperclip text-gray-500"></i>
                 <span class="truncate max-w-[12rem] sm:max-w-[16rem]" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
                 <span class="text-gray-500 shrink-0">${fileSize(f.size)}</span>
-                <button type="button" data-attach-remove="${i}" class="w-5 h-5 rounded text-gray-500 hover:text-white hover:bg-white/10" aria-label="Remove ${escapeHtml(f.name)}"><i class="fas fa-times text-[10px]"></i></button>
+                <button type="button" data-attach-remove="${i}" class="w-5 h-5 rounded text-gray-500 hover:text-primaryText hover:bg-white/10" aria-label="Remove ${escapeHtml(f.name)}"><i class="fas fa-times text-[10px]"></i></button>
             </span>`).join('');
     }
 
@@ -179,7 +179,7 @@
             const active = e.key === state.box;
             return `${header}
                 <button type="button" data-box="${escapeHtml(e.key)}" title="${escapeHtml(e.title || e.label)}"
-                    class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium rounded-lg text-left transition-colors ${active ? 'active' : 'text-gray-400 hover:text-white hover:bg-white/5'}">
+                    class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium rounded-lg text-left transition-colors ${active ? 'active' : 'text-secondaryText hover:text-primaryText hover:bg-white/5'}">
                     <i class="fas ${e.icon} w-6 text-center mr-3"></i>
                     <span class="nav-label flex-1 truncate">${escapeHtml(e.label)}</span>
                     ${e.unread ? `<span class="nav-label text-[11px] font-semibold ml-2 ${active ? '' : 'text-brand-blue'}">${e.unread}</span>` : ''}
@@ -254,15 +254,15 @@
             return `
                 <tr>
                     <td class="px-5 py-3">
-                        <p class="text-white">${escapeHtml(p.name)}</p>
+                        <p class="text-primaryText">${escapeHtml(p.name)}</p>
                         <p class="text-xs text-gray-500">${escapeHtml(p.address || 'No work address yet')}</p>
                     </td>
-                    <td class="px-5 py-3 text-gray-300 whitespace-nowrap">${p.used_today} of ${p.effective}${chip}</td>
+                    <td class="px-5 py-3 text-secondaryText whitespace-nowrap">${p.used_today} of ${p.effective}${chip}</td>
                     <td class="px-5 py-3">
                         <input type="number" min="0" max="100000" data-limit-person="${p.id}"
                             value="${p.limit === null ? '' : p.limit}" placeholder="Default (${data.default_daily_limit})"
                             aria-label="Daily limit for ${escapeHtml(p.name)}"
-                            class="w-36 bg-[#06090F] border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue/60">
+                            class="w-36 bg-surface border border-white/10 rounded-lg px-3 py-1.5 text-sm text-primaryText placeholder-gray-600 focus:outline-none focus:border-brand-blue/60">
                     </td>
                 </tr>`;
         }).join('');
@@ -352,7 +352,7 @@
         $('mailFilters').querySelectorAll('.mail-filter').forEach((btn) => {
             const active = btn.dataset.filter === state.filter;
             btn.classList.toggle('hidden', isSent);
-            btn.className = `mail-filter px-3 py-1 rounded-md text-xs font-medium ${isSent ? 'hidden' : ''} ${active ? 'bg-white/10 text-white' : 'text-gray-500 hover:text-white'}`;
+            btn.className = `mail-filter px-3 py-1 rounded-md text-xs font-medium ${isSent ? 'hidden' : ''} ${active ? 'bg-white/10 text-primaryText' : 'text-gray-500 hover:text-primaryText'}`;
         });
     }
 
@@ -360,7 +360,7 @@
         const active = t.id === state.openId;
         const who = t.counterpart_name || t.counterpart_email || '(unknown)';
         const mailboxChip = state.box === 'all'
-            ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-gray-400 truncate max-w-[9rem]">${escapeHtml(t.owner ? t.owner : `${t.mailbox}@`)}</span>`
+            ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-secondaryText truncate max-w-[9rem]">${escapeHtml(t.owner ? t.owner : `${t.mailbox}@`)}</span>`
                 + (t.deleted ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-red-500/10 text-red-400">Deleted</span>' : '')
             : '';
         return `
@@ -370,12 +370,12 @@
                     <span class="w-9 h-9 shrink-0 rounded-full bg-brand-blue/15 text-brand-blue font-semibold text-sm flex items-center justify-center">${initial(who)}</span>
                     <span class="flex-1 min-w-0">
                         <span class="flex items-baseline gap-2">
-                            <span class="flex-1 truncate text-sm ${t.unread ? 'font-semibold text-white' : 'text-gray-300'}">${escapeHtml(who)}</span>
+                            <span class="flex-1 truncate text-sm ${t.unread ? 'font-semibold text-primaryText' : 'text-secondaryText'}">${escapeHtml(who)}</span>
                             <span class="text-[11px] shrink-0 ${t.unread ? 'text-brand-blue font-semibold' : 'text-gray-500'}">${escapeHtml(when(t.last_message_at))}</span>
                         </span>
                         <span class="flex items-center gap-2 mt-0.5">
                             ${t.unread ? '<span class="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0"></span>' : ''}
-                            <span class="flex-1 truncate text-[13px] ${t.unread ? 'text-gray-100' : 'text-gray-400'}">${escapeHtml(t.subject || '(no subject)')}</span>
+                            <span class="flex-1 truncate text-[13px] ${t.unread ? 'text-gray-100' : 'text-secondaryText'}">${escapeHtml(t.subject || '(no subject)')}</span>
                             ${t.message_count > 1 ? `<span class="text-[11px] text-gray-500 shrink-0">${t.message_count}</span>` : ''}
                             ${t.has_sent ? '<i class="fas fa-reply text-[10px] text-gray-600 shrink-0" title="Replied"></i>' : ''}
                         </span>
@@ -487,11 +487,11 @@
         let body;
         if (hasHtml) {
             body = `<div class="rounded-lg overflow-hidden bg-white"><iframe data-body="${index}" title="Message body" class="w-full block min-h-[80px]" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
-                <button type="button" data-quoted-html="${index}" class="mt-2 text-xs text-gray-500 hover:text-white"><i class="fas fa-ellipsis"></i> Show quoted text</button>`;
+                <button type="button" data-quoted-html="${index}" class="mt-2 text-xs text-gray-500 hover:text-primaryText"><i class="fas fa-ellipsis"></i> Show quoted text</button>`;
         } else {
             const [main, quoted] = splitQuoted(m.body_text);
             body = `<div class="text-sm text-gray-200 whitespace-pre-wrap break-words leading-relaxed">${linkify(escapeHtml(main))}</div>`
-                + (quoted ? `<button type="button" data-quoted="${index}" class="mt-2 px-2 rounded bg-white/5 text-gray-400 hover:text-white text-xs" title="Show quoted text">•••</button>
+                + (quoted ? `<button type="button" data-quoted="${index}" class="mt-2 px-2 rounded bg-white/5 text-secondaryText hover:text-primaryText text-xs" title="Show quoted text">•••</button>
                     <div data-quoted-body="${index}" class="hidden mt-2 pl-3 border-l-2 border-white/10 text-sm text-gray-500 whitespace-pre-wrap break-words">${linkify(escapeHtml(quoted))}</div>` : '');
         }
         const attachments = (m.attachments || []).length
@@ -503,11 +503,11 @@
             : '';
         const failed = m.status === 'failed' ? '<span class="text-xs text-red-400 ml-2">Not delivered</span>' : '';
         return `
-            <article class="rounded-xl border ${outgoing ? 'border-brand-blue/20 bg-brand-blue/[0.04]' : 'border-white/5 bg-[#06090F]/60'} p-4">
+            <article class="rounded-xl border ${outgoing ? 'border-brand-blue/20 bg-brand-blue/[0.04]' : 'border-white/5 bg-surface/60'} p-4">
                 <header class="flex items-start gap-3 mb-3">
                     <span class="w-9 h-9 shrink-0 rounded-full ${outgoing ? 'bg-brand-blue text-white' : 'bg-white/10 text-gray-200'} font-semibold text-sm flex items-center justify-center">${initial(who)}</span>
                     <div class="flex-1 min-w-0">
-                        <p class="text-sm text-white truncate"><span class="font-semibold">${escapeHtml(who)}</span>
+                        <p class="text-sm text-primaryText truncate"><span class="font-semibold">${escapeHtml(who)}</span>
                             ${m.from_name ? `<span class="text-gray-500 text-xs">&lt;${escapeHtml(m.from_email)}&gt;</span>` : ''}${failed}</p>
                         <p class="text-xs text-gray-500 truncate">to ${addressLine(m.to) || 'you'}${m.cc && m.cc.length ? ` · cc ${addressLine(m.cc)}` : ''}${outgoing && m.sent_by ? ` · sent by ${escapeHtml(m.sent_by)}` : ''}</p>
                     </div>
@@ -516,7 +516,7 @@
                 ${body}
                 ${attachments}
                 ${canSend() ? `<div class="mt-3 flex justify-end">
-                    <button type="button" data-forward="${index}" class="px-3 py-1.5 rounded-lg text-xs text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 flex items-center gap-2"><i class="fas fa-share"></i> Forward</button>
+                    <button type="button" data-forward="${index}" class="px-3 py-1.5 rounded-lg text-xs text-secondaryText hover:text-primaryText bg-white/5 hover:bg-white/10 flex items-center gap-2"><i class="fas fa-share"></i> Forward</button>
                 </div>` : ''}
             </article>`;
     }
@@ -715,7 +715,7 @@
             ['Subject', m.subject || '(no subject)'],
             ['To', (m.to || []).join(', ')],
         ];
-        $('mailForwardMeta').innerHTML = '<span class="block text-gray-400">Forwarded message</span>'
+        $('mailForwardMeta').innerHTML = '<span class="block text-secondaryText">Forwarded message</span>'
             + meta.map(([k, v]) => `<span class="block">${k}: ${escapeHtml(v)}</span>`).join('');
         $('mailForwardText').textContent = plainText(m);
         form.elements.subject.value = /^(fwd?|fw):/i.test(m.subject || '') ? m.subject : `Fwd: ${m.subject || ''}`.trim();
@@ -723,7 +723,7 @@
         const stored = (m.attachments || []).filter((a) => a.url);
         $('mailForwardFiles').classList.toggle('hidden', !stored.length);
         $('mailForwardBlock').querySelector('[data-forward-files]').innerHTML = stored.map((a) => `
-            <label class="inline-flex items-center gap-2 max-w-full text-xs pl-2 pr-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-300 cursor-pointer has-[:checked]:border-brand-blue/40">
+            <label class="inline-flex items-center gap-2 max-w-full text-xs pl-2 pr-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-secondaryText cursor-pointer has-[:checked]:border-brand-blue/40">
                 <input type="checkbox" data-keep="${a.id}" checked class="accent-[#3B82F6]">
                 <span class="truncate max-w-[12rem] sm:max-w-[16rem]" title="${escapeHtml(a.name)}">${escapeHtml(a.name)}</span>
                 <span class="text-gray-500 shrink-0">${fileSize(a.size)}</span>

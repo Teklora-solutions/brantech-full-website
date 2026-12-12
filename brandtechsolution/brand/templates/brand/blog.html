@@ -12,28 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            background: 'var(--bg-primary)',
-            surface: 'var(--bg-card)',
-            primaryText: 'var(--text-primary)',
-            secondaryText: 'var(--text-secondary)',
-            brandBlue: 'var(--brand-blue)',
-            brandWarm: 'var(--brand-warm)',
-            borderLight: 'var(--border-color)'
-          }
-        }
-      }
-    }
-  </script>
   
-  <link rel="stylesheet" href="{% static 'brand/css/redesign.css' %}?v=2.2.9">
+  <link rel="stylesheet" href="{% static 'brand/css/app.css' %}">
 </head>
 <body class="bg-background text-secondaryText font-sans antialiased selection:bg-brandBlue/30 relative overflow-x-hidden">
 
@@ -66,7 +46,7 @@
       {% if posts %}
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {% for post in posts %}
-            <article class="clean-card p-0 overflow-hidden flex flex-col hover:border-brandBlue/40 transition-all duration-300">
+            <article class="flat-card p-0 overflow-hidden flex flex-col hover:border-brandBlue/40 transition-all duration-300">
               {% if post.image %}
                 <div class="aspect-[16/9] w-full overflow-hidden bg-surface/50 border-b border-borderLight">
                   <img loading="lazy" decoding="async" src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">

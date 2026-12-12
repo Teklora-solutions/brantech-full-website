@@ -4,24 +4,24 @@
                 <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4 pb-6 border-b border-white/5">
                     <div>
                         <div class="flex items-center gap-3">
-                            <h2 class="text-2xl font-bold text-white tracking-tight">GitHub Manager</h2>
+                            <h2 class="text-2xl font-bold text-primaryText tracking-tight">GitHub Manager</h2>
                             <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-blue/10 text-brand-blue border border-brand-blue/20">
                                 <i class="fab fa-github mr-1.5"></i>Sync Hub
                             </span>
                         </div>
-                        <p class="text-gray-400 text-sm mt-1">
+                        <p class="text-secondaryText text-sm mt-1">
                             Import repositories as live projects, track commits, view READMEs, and automate portfolio synchronization.
                         </p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3">
                         <button onclick="loadGithubRepos(true)" id="githubRefreshBtn"
-                            class="bg-[#111827] hover:bg-[#1f2937] text-gray-300 hover:text-white border border-white/10 font-medium px-4 py-2.5 rounded-lg flex items-center transition-colors text-sm"
+                            class="bg-surface hover:bg-cardSubtle text-secondaryText hover:text-primaryText border border-white/10 font-medium px-4 py-2.5 rounded-lg flex items-center transition-colors text-sm"
                             title="Request a background update; saved repositories stay available">
                             <i class="fas fa-rotate mr-2 text-xs"></i>Refresh
                         </button>
                         <button onclick="syncAllTrackedRepos()" id="syncAllTrackedBtn"
-                            class="bg-[#111827] hover:bg-emerald-950/40 text-emerald-400 border border-emerald-500/20 font-medium px-4 py-2.5 rounded-lg flex items-center transition-colors text-sm"
+                            class="bg-surface hover:bg-brandWarm/10 text-brandWarm border border-brandWarm/20 font-medium px-4 py-2.5 rounded-lg flex items-center transition-colors text-sm"
                             title="Re-sync all repositories already tracked as projects">
                             <i class="fas fa-arrows-rotate mr-2 text-xs"></i>Sync All Tracked
                         </button>
@@ -35,77 +35,77 @@
 
                 <!-- Whose token this is: personal account or organisation -->
                 <p id="githubCacheStatus" role="status" class="text-xs text-gray-500 mb-4"></p>
-                <div id="githubAccountBanner" class="hidden mb-6 rounded-xl border border-white/10 bg-[#0A101D] px-5 py-4 text-sm"></div>
+                <div id="githubAccountBanner" class="hidden mb-6 rounded-xl border border-white/10 bg-surface px-5 py-4 text-sm"></div>
 
                 <!-- Metric Overview Cards -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                     <!-- Total Repos -->
-                    <div class="bg-[#0A101D] border border-white/10 rounded-xl p-5 hover:border-brand-blue/30 transition-colors">
+                    <div class="bg-surface border border-white/10 rounded-xl p-5 hover:border-brand-blue/30 transition-colors">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Repositories</p>
-                                <h3 id="statTotalRepos" class="text-2xl font-bold text-white mt-1">0</h3>
+                                <p class="text-xs font-semibold text-secondaryText uppercase tracking-wider">Total Repositories</p>
+                                <h3 id="statTotalRepos" class="text-2xl font-bold text-primaryText mt-1">0</h3>
                             </div>
                             <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-brand-blue">
                                 <i class="fab fa-github text-lg"></i>
                             </div>
                         </div>
-                        <div class="mt-3 flex items-center gap-2 text-xs text-gray-400">
-                            <span id="statOwnedCount" class="text-gray-300 font-medium">0 owned</span>
+                        <div class="mt-3 flex items-center gap-2 text-xs text-secondaryText">
+                            <span id="statOwnedCount" class="text-secondaryText font-medium">0 owned</span>
                             <span>&middot;</span>
                             <span id="statOrgCount" class="text-emerald-300 font-medium">0 org</span>
                             <span>&middot;</span>
-                            <span id="statCollabCount" class="text-gray-300 font-medium">0 collab</span>
+                            <span id="statCollabCount" class="text-secondaryText font-medium">0 collab</span>
                             <span>&middot;</span>
                             <span id="statStaffCount" class="text-purple-400 font-medium">0 staff</span>
                         </div>
                     </div>
 
                     <!-- Synced Projects -->
-                    <div class="bg-[#0A101D] border border-white/10 rounded-xl p-5 hover:border-emerald-500/30 transition-colors">
+                    <div class="bg-surface border border-white/10 rounded-xl p-5 hover:border-emerald-500/30 transition-colors">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Synced as Projects</p>
+                                <p class="text-xs font-semibold text-secondaryText uppercase tracking-wider">Synced as Projects</p>
                                 <h3 id="statSyncedProjects" class="text-2xl font-bold text-emerald-400 mt-1">0</h3>
                             </div>
                             <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                                 <i class="fas fa-diagram-project text-lg"></i>
                             </div>
                         </div>
-                        <div class="mt-3 flex items-center gap-2 text-xs text-gray-400">
+                        <div class="mt-3 flex items-center gap-2 text-xs text-secondaryText">
                             <span id="statSyncPercentage" class="text-emerald-400 font-medium">0% of total</span>
                             <span>active on portfolio</span>
                         </div>
                     </div>
 
                     <!-- Tracked Commits -->
-                    <div class="bg-[#0A101D] border border-white/10 rounded-xl p-5 hover:border-purple-500/30 transition-colors">
+                    <div class="bg-surface border border-white/10 rounded-xl p-5 hover:border-purple-500/30 transition-colors">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Commits</p>
+                                <p class="text-xs font-semibold text-secondaryText uppercase tracking-wider">Total Commits</p>
                                 <h3 id="statTotalCommits" class="text-2xl font-bold text-purple-400 mt-1">0</h3>
                             </div>
                             <div class="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
                                 <i class="fas fa-code-commit text-lg"></i>
                             </div>
                         </div>
-                        <div class="mt-3 flex items-center gap-2 text-xs text-gray-400">
+                        <div class="mt-3 flex items-center gap-2 text-xs text-secondaryText">
                             <span>Cached in TekLora database</span>
                         </div>
                     </div>
 
                     <!-- Sync Automation -->
-                    <div class="bg-[#0A101D] border border-white/10 rounded-xl p-5 hover:border-amber-500/30 transition-colors">
+                    <div class="bg-surface border border-white/10 rounded-xl p-5 hover:border-amber-500/30 transition-colors">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Automation</p>
+                                <p class="text-xs font-semibold text-secondaryText uppercase tracking-wider">Automation</p>
                                 <h3 class="text-base font-bold text-amber-400 mt-1">Hourly Celery Beat</h3>
                             </div>
                             <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
                                 <i class="fas fa-clock-rotate-left text-lg"></i>
                             </div>
                         </div>
-                        <div class="mt-3 flex items-center gap-2 text-xs text-gray-400">
+                        <div class="mt-3 flex items-center gap-2 text-xs text-secondaryText">
                             <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                             <span id="statSyncEngineStatus">Automatic background sync</span>
                         </div>
@@ -113,44 +113,44 @@
                 </div>
 
                 <!-- Filters & Search Toolbar -->
-                <div class="bg-[#0A101D] border border-white/10 rounded-xl p-4 mb-6">
+                <div class="bg-surface border border-white/10 rounded-xl p-4 mb-6">
                     <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
                         <!-- Search Box -->
                         <div class="relative flex-1">
                             <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
                             <input type="text" id="githubSearchInput" oninput="filterGithubRepos()"
                                 placeholder="Search repositories by name, language, or description..."
-                                class="w-full bg-[#06090F] border border-white/10 rounded-lg pl-10 pr-10 py-2 text-white text-sm focus:outline-none focus:border-brand-blue transition-colors">
+                                class="w-full bg-surface border border-white/10 rounded-lg pl-10 pr-10 py-2 text-primaryText text-sm focus:outline-none focus:border-brand-blue transition-colors">
                             <button id="githubSearchClear" onclick="clearGithubSearch()"
-                                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white text-xs">
+                                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-primaryText text-xs">
                                 <i class="fas fa-xmark"></i>
                             </button>
                         </div>
 
                         <!-- Filter Tabs -->
-                        <div class="flex flex-wrap items-center gap-1.5 bg-[#06090F] p-1 rounded-lg border border-white/5 text-xs">
-                            <button onclick="setGithubFilter('all', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-white bg-white/10 transition-colors">
+                        <div class="flex flex-wrap items-center gap-1.5 bg-surface p-1 rounded-lg border border-white/5 text-xs">
+                            <button onclick="setGithubFilter('all', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-primaryText bg-white/10 transition-colors">
                                 All <span id="filterCountAll" class="opacity-70">(0)</span>
                             </button>
-                            <button onclick="setGithubFilter('synced', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-gray-400 hover:text-white transition-colors">
+                            <button onclick="setGithubFilter('synced', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-secondaryText hover:text-primaryText transition-colors">
                                 <i class="fas fa-check text-emerald-400 mr-1"></i>Synced <span id="filterCountSynced" class="opacity-70">(0)</span>
                             </button>
-                            <button onclick="setGithubFilter('unsynced', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-gray-400 hover:text-white transition-colors">
+                            <button onclick="setGithubFilter('unsynced', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-secondaryText hover:text-primaryText transition-colors">
                                 Unsynced <span id="filterCountUnsynced" class="opacity-70">(0)</span>
                             </button>
-                            <button onclick="setGithubFilter('owner', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-gray-400 hover:text-white transition-colors">
+                            <button onclick="setGithubFilter('owner', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-secondaryText hover:text-primaryText transition-colors">
                                 Owned <span id="filterCountOwned" class="opacity-70">(0)</span>
                             </button>
-                            <button onclick="setGithubFilter('organization', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-gray-400 hover:text-white transition-colors">
+                            <button onclick="setGithubFilter('organization', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-secondaryText hover:text-primaryText transition-colors">
                                 <i class="fas fa-building text-emerald-400 mr-1"></i>Organization <span id="filterCountOrg" class="opacity-70">(0)</span>
                             </button>
-                            <button onclick="setGithubFilter('collaborator', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-gray-400 hover:text-white transition-colors">
+                            <button onclick="setGithubFilter('collaborator', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-secondaryText hover:text-primaryText transition-colors">
                                 Collab <span id="filterCountCollab" class="opacity-70">(0)</span>
                             </button>
-                            <button onclick="setGithubFilter('staff', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-gray-400 hover:text-white transition-colors">
+                            <button onclick="setGithubFilter('staff', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-secondaryText hover:text-primaryText transition-colors">
                                 <i class="fas fa-user-group text-purple-400 mr-1"></i>Staff <span id="filterCountStaff" class="opacity-70">(0)</span>
                             </button>
-                            <button onclick="setGithubFilter('docs', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-gray-400 hover:text-white transition-colors">
+                            <button onclick="setGithubFilter('docs', this)" class="github-filter-tab px-3 py-1.5 rounded-md font-medium text-secondaryText hover:text-primaryText transition-colors">
                                 <i class="fas fa-triangle-exclamation text-amber-400 mr-1"></i>Needs docs <span id="filterCountDocs" class="opacity-70">(0)</span>
                             </button>
                         </div>
@@ -158,16 +158,16 @@
                         <!-- Sort & Select All -->
                         <div class="flex items-center gap-3 justify-between lg:justify-end">
                             <select id="githubSortSelect" onchange="filterGithubRepos()"
-                                class="bg-[#06090F] border border-white/10 rounded-lg px-3 py-2 text-xs text-gray-300 focus:outline-none focus:border-brand-blue">
+                                class="bg-surface border border-white/10 rounded-lg px-3 py-2 text-xs text-secondaryText focus:outline-none focus:border-brand-blue">
                                 <option value="synced_first">Sort: Synced First</option>
                                 <option value="name_asc">Sort: Name (A &rarr; Z)</option>
                                 <option value="commits_desc">Sort: Most Commits</option>
                                 <option value="updated_desc">Sort: Recently Updated</option>
                             </select>
 
-                            <label class="flex items-center gap-2 cursor-pointer select-none text-xs text-gray-400 hover:text-white px-2 py-1 bg-[#06090F] border border-white/10 rounded-lg">
+                            <label class="flex items-center gap-2 cursor-pointer select-none text-xs text-secondaryText hover:text-primaryText px-2 py-1 bg-surface border border-white/10 rounded-lg">
                                 <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllRepos(this)"
-                                    class="w-4 h-4 bg-[#06090F] border-white/20 rounded text-brand-blue cursor-pointer">
+                                    class="w-4 h-4 bg-surface border-white/20 rounded text-brand-blue cursor-pointer">
                                 <span>Select All</span>
                             </label>
                         </div>
@@ -175,9 +175,9 @@
                 </div>
 
                 <!-- Loading State -->
-                <div id="githubLoading" class="text-center py-16 bg-[#0A101D] border border-white/5 rounded-xl">
+                <div id="githubLoading" class="text-center py-16 bg-surface border border-white/5 rounded-xl">
                     <i class="fas fa-spinner fa-spin text-4xl text-brand-blue mb-4"></i>
-                    <p class="text-white font-medium text-base">Fetching repositories from GitHub...</p>
+                    <p class="text-primaryText font-medium text-base">Fetching repositories from GitHub...</p>
                     <p class="text-gray-500 text-xs mt-1">Connecting using your configured Personal Access Token</p>
                 </div>
 
@@ -186,8 +186,8 @@
                     <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 mx-auto mb-3">
                         <i class="fas fa-triangle-exclamation text-xl"></i>
                     </div>
-                    <h4 class="text-lg font-bold text-white mb-1">Could not load repositories</h4>
-                    <p id="githubErrorMessage" class="text-gray-400 text-sm max-w-md mx-auto mb-4">An error occurred while connecting to GitHub.</p>
+                    <h4 class="text-lg font-bold text-primaryText mb-1">Could not load repositories</h4>
+                    <p id="githubErrorMessage" class="text-secondaryText text-sm max-w-md mx-auto mb-4">An error occurred while connecting to GitHub.</p>
                     <button onclick="loadGithubRepos(true)" class="bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
                         <i class="fas fa-rotate mr-2"></i>Try Again
                     </button>
@@ -197,11 +197,11 @@
                 <div id="githubList" class="space-y-4"></div>
 
                 <!-- Empty State -->
-                <div id="githubEmpty" class="hidden text-center py-16 bg-[#0A101D] border border-white/5 rounded-xl">
+                <div id="githubEmpty" class="hidden text-center py-16 bg-surface border border-white/5 rounded-xl">
                     <div class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center text-gray-500 mx-auto mb-3">
                         <i class="fab fa-github text-2xl"></i>
                     </div>
-                    <h4 class="text-base font-bold text-white">No repositories found</h4>
+                    <h4 class="text-base font-bold text-primaryText">No repositories found</h4>
                     <p class="text-gray-500 text-xs mt-1">Try adjusting your search query or filter settings.</p>
                 </div>
             </div>
@@ -209,48 +209,48 @@
             <!-- ============================================================ -->
             <!-- Slide-over Modal: Repository & Project Inspector (README + Commits + CMS) -->
             <!-- ============================================================ -->
-            <div id="githubInspectorModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden transition-opacity flex justify-end">
-                <div class="w-full max-w-3xl bg-[#090D16] border-l border-white/10 h-full flex flex-col shadow-2xl overflow-hidden animate__animated animate__fadeInRight animate__faster">
+            <div id="githubInspectorModal" class="fixed inset-0 bg-black/80 z-50 hidden transition-opacity flex justify-end">
+                <div class="w-full max-w-3xl bg-surface border-l border-white/10 h-full flex flex-col shadow-sm overflow-hidden animate__animated animate__fadeInRight animate__faster">
                     
                     <!-- Inspector Header -->
-                    <div class="p-6 border-b border-white/10 bg-[#0A101D] flex items-start justify-between gap-4">
+                    <div class="p-6 border-b border-white/10 bg-surface flex items-start justify-between gap-4">
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center gap-2.5 flex-wrap mb-2">
-                                <span id="inspectorRoleBadge" class="text-xs font-bold px-2 py-0.5 rounded bg-gray-800 text-gray-300 uppercase">OWNER</span>
+                                <span id="inspectorRoleBadge" class="text-xs font-bold px-2 py-0.5 rounded bg-gray-800 text-secondaryText uppercase">OWNER</span>
                                 <span id="inspectorVisibilityBadge" class="text-xs font-bold px-2 py-0.5 rounded bg-yellow-900/20 text-yellow-400">
                                     <i class="fas fa-lock mr-1"></i>Private
                                 </span>
-                                <span id="inspectorSyncBadge" class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-900/20 text-emerald-400 border border-emerald-500/20">
+                                <span id="inspectorSyncBadge" class="text-xs font-bold px-2 py-0.5 rounded bg-brandWarm/10 text-brandWarm border border-brandWarm/20">
                                     <i class="fas fa-check mr-1"></i>Synced to Projects
                                 </span>
-                                <span id="inspectorLangBadge" class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-900/20 text-blue-300">
+                                <span id="inspectorLangBadge" class="text-xs font-semibold px-2 py-0.5 rounded bg-brandBlue/10 text-brandBlue">
                                     TypeScript
                                 </span>
                             </div>
-                            <h3 id="inspectorRepoName" class="text-xl font-bold text-white truncate flex items-center gap-2">
+                            <h3 id="inspectorRepoName" class="text-xl font-bold text-primaryText truncate flex items-center gap-2">
                                 repository-name
                             </h3>
-                            <p id="inspectorRepoDescription" class="text-sm text-gray-400 mt-1 line-clamp-2">
+                            <p id="inspectorRepoDescription" class="text-sm text-secondaryText mt-1 line-clamp-2">
                                 Repository description goes here...
                             </p>
                         </div>
 
                         <div class="flex items-center gap-2">
                             <a id="inspectorGithubLink" href="#" target="_blank" rel="noopener noreferrer"
-                                class="p-2.5 rounded-lg bg-[#06090F] border border-white/10 text-gray-400 hover:text-white hover:border-brand-blue/40 transition-colors"
+                                class="p-2.5 rounded-lg bg-surface border border-white/10 text-secondaryText hover:text-primaryText hover:border-brand-blue/40 transition-colors"
                                 title="Open repository on GitHub">
                                 <i class="fab fa-github text-base"></i>
                             </a>
                             <button onclick="closeGithubInspector()"
-                                class="p-2.5 rounded-lg bg-[#06090F] border border-white/10 text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
+                                class="p-2.5 rounded-lg bg-surface border border-white/10 text-secondaryText hover:text-primaryText hover:bg-white/5 transition-colors">
                                 <i class="fas fa-xmark text-base"></i>
                             </button>
                         </div>
                     </div>
 
                     <!-- Inspector Actions Bar -->
-                    <div class="px-6 py-3 bg-[#06090F] border-b border-white/5 flex flex-wrap items-center justify-between gap-3 text-xs">
-                        <div class="flex items-center gap-4 text-gray-400">
+                    <div class="px-6 py-3 bg-surface border-b border-white/5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div class="flex items-center gap-4 text-secondaryText">
                             <span id="inspectorCommitCount"><i class="fas fa-code-commit text-brand-blue mr-1.5"></i><strong>0</strong> commits</span>
                             <span id="inspectorLastSynced"><i class="fas fa-clock text-gray-500 mr-1.5"></i>Never synced</span>
                         </div>
@@ -267,28 +267,28 @@
                     </div>
 
                     <!-- Inspector Tabs Navigation -->
-                    <div class="flex items-center border-b border-white/10 bg-[#0A101D] px-6 text-sm font-medium">
+                    <div class="flex items-center border-b border-white/10 bg-surface px-6 text-sm font-medium">
                         <button onclick="switchInspectorTab('readme', this)" id="tabBtnReadme"
                             class="inspector-tab-btn py-3 px-4 text-brand-blue border-b-2 border-brand-blue flex items-center gap-2 transition-colors">
                             <i class="fab fa-readme"></i>README.md
                         </button>
                         <button onclick="switchInspectorTab('commits', this)" id="tabBtnCommits"
-                            class="inspector-tab-btn py-3 px-4 text-gray-400 hover:text-gray-200 border-b-2 border-transparent flex items-center gap-2 transition-colors">
+                            class="inspector-tab-btn py-3 px-4 text-secondaryText hover:text-gray-200 border-b-2 border-transparent flex items-center gap-2 transition-colors">
                             <i class="fas fa-code-branch"></i>Recent Commits
                         </button>
                         <button onclick="switchInspectorTab('project', this)" id="tabBtnProject"
-                            class="inspector-tab-btn py-3 px-4 text-gray-400 hover:text-gray-200 border-b-2 border-transparent flex items-center gap-2 transition-colors">
+                            class="inspector-tab-btn py-3 px-4 text-secondaryText hover:text-gray-200 border-b-2 border-transparent flex items-center gap-2 transition-colors">
                             <i class="fas fa-folder-open"></i>Project CMS Data
                         </button>
                         <button onclick="switchInspectorTab('docs', this)" id="tabBtnDocs"
-                            class="inspector-tab-btn py-3 px-4 text-gray-400 hover:text-gray-200 border-b-2 border-transparent flex items-center gap-2 transition-colors">
+                            class="inspector-tab-btn py-3 px-4 text-secondaryText hover:text-gray-200 border-b-2 border-transparent flex items-center gap-2 transition-colors">
                             <i class="fas fa-file-circle-check"></i>Documents
                             <span id="inspectorDocsTabBadge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">0</span>
                         </button>
                     </div>
 
                     <!-- Inspector Content Body -->
-                    <div class="flex-1 overflow-y-auto p-6 bg-[#06090F] space-y-6">
+                    <div class="flex-1 overflow-y-auto p-6 bg-surface space-y-6">
                         
                         <!-- TAB 1: README -->
                         <div id="inspectorTabContentReadme" class="inspector-tab-panel">
@@ -296,12 +296,12 @@
                                 <i class="fas fa-spinner fa-spin text-2xl text-brand-blue mb-3"></i>
                                 <p class="text-sm">Rendering README.md from GitHub...</p>
                             </div>
-                            <div id="inspectorReadmeContent" class="github-readme-body text-gray-300 text-sm leading-relaxed space-y-4">
+                            <div id="inspectorReadmeContent" class="github-readme-body text-secondaryText text-sm leading-relaxed space-y-4">
                                 <!-- Rendered markdown goes here -->
                             </div>
-                            <div id="inspectorReadmeEmpty" class="hidden text-center py-12 bg-[#0A101D] border border-white/5 rounded-xl">
+                            <div id="inspectorReadmeEmpty" class="hidden text-center py-12 bg-surface border border-white/5 rounded-xl">
                                 <i class="fas fa-file-lines text-3xl text-gray-600 mb-3"></i>
-                                <h4 class="text-white font-medium">No README available</h4>
+                                <h4 class="text-primaryText font-medium">No README available</h4>
                                 <p class="text-gray-500 text-xs mt-1">This repository does not have a README.md file or has not been synced yet.</p>
                             </div>
                         </div>
@@ -309,18 +309,18 @@
                         <!-- TAB 2: RECENT COMMITS -->
                         <div id="inspectorTabContentCommits" class="inspector-tab-panel hidden">
                             <div class="flex justify-between items-center mb-4">
-                                <h4 class="text-sm font-semibold text-white">Last 10 Cached Commits</h4>
+                                <h4 class="text-sm font-semibold text-primaryText">Last 10 Cached Commits</h4>
                                 <button onclick="refreshInspectorCommitsLive()" id="inspectorRefreshCommitsBtn"
-                                    class="text-xs text-brand-blue hover:text-blue-400 bg-blue-900/20 hover:bg-blue-900/30 px-2.5 py-1.5 rounded border border-blue-500/20 transition-colors flex items-center gap-1.5">
+                                    class="text-xs text-brand-blue hover:text-brandBlue bg-brandBlue/10 hover:bg-brandBlue/10 px-2.5 py-1.5 rounded border border-brandBlue/20 transition-colors flex items-center gap-1.5">
                                     <i class="fas fa-arrows-rotate text-xs"></i>Fetch Live From GitHub
                                 </button>
                             </div>
                             <div id="inspectorCommitsList" class="space-y-3">
                                 <!-- Commits rendered here -->
                             </div>
-                            <div id="inspectorCommitsEmpty" class="hidden text-center py-12 bg-[#0A101D] border border-white/5 rounded-xl">
+                            <div id="inspectorCommitsEmpty" class="hidden text-center py-12 bg-surface border border-white/5 rounded-xl">
                                 <i class="fas fa-code-commit text-3xl text-gray-600 mb-3"></i>
-                                <h4 class="text-white font-medium">No commits recorded</h4>
+                                <h4 class="text-primaryText font-medium">No commits recorded</h4>
                                 <p class="text-gray-500 text-xs mt-1">Sync this repository to import and cache its latest commit history.</p>
                             </div>
                         </div>
@@ -335,9 +335,9 @@
                             <div id="inspectorProjectDetailsBox" class="space-y-4">
                                 <!-- Linked Project Details rendered here -->
                             </div>
-                            <div id="inspectorProjectUnsyncedBox" class="hidden text-center py-12 bg-[#0A101D] border border-white/5 rounded-xl">
+                            <div id="inspectorProjectUnsyncedBox" class="hidden text-center py-12 bg-surface border border-white/5 rounded-xl">
                                 <i class="fas fa-folder-plus text-3xl text-gray-600 mb-3"></i>
-                                <h4 class="text-white font-medium">Not imported as a TekLora project</h4>
+                                <h4 class="text-primaryText font-medium">Not imported as a TekLora project</h4>
                                 <p class="text-gray-500 text-xs mt-1 max-w-sm mx-auto mb-4">
                                     Importing creates a Portfolio Project entry pre-filled with this repo's title, description, and README.
                                 </p>
@@ -350,8 +350,8 @@
                     </div>
 
                     <!-- Inspector Footer -->
-                    <div class="p-4 border-t border-white/10 bg-[#0A101D] flex justify-end gap-3">
-                        <button onclick="closeGithubInspector()" class="px-4 py-2 rounded-lg bg-[#111827] text-gray-300 hover:text-white text-sm font-medium transition-colors">
+                    <div class="p-4 border-t border-white/10 bg-surface flex justify-end gap-3">
+                        <button onclick="closeGithubInspector()" class="px-4 py-2 rounded-lg bg-surface text-secondaryText hover:text-primaryText text-sm font-medium transition-colors">
                             Close
                         </button>
                     </div>

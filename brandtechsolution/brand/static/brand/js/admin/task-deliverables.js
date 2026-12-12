@@ -1,11 +1,11 @@
 // Private assignment evidence. All server/user text is escaped; no inline handlers.
 function taskDeliverablesBody(task, submissions) {
-    const field = 'w-full bg-dark-bg border border-dark-border rounded-lg px-3 py-2 text-sm text-white';
+    const field = 'w-full bg-dark-bg border border-dark-border rounded-lg px-3 py-2 text-sm text-primaryText';
     const button = 'px-3 py-2 rounded-lg border border-dark-border text-sm hover:bg-white/5';
     const latest = submissions.find(s => s.mine && s.current);
     const history = submissions.map(s => `<article class="border border-dark-border rounded-lg p-3 space-y-2">
         <h5 class="font-semibold text-sm">${escapeHtml(s.submitter)} · revision ${escapeHtml(s.revision)}
-            <span class="text-xs text-gray-400">${s.current ? escapeHtml(s.state.replaceAll('_', ' ')) : 'Previous submission'} · ${escapeHtml(new Date(s.created_at).toLocaleString())}</span></h5>
+            <span class="text-xs text-secondaryText">${s.current ? escapeHtml(s.state.replaceAll('_', ' ')) : 'Previous submission'} · ${escapeHtml(new Date(s.created_at).toLocaleString())}</span></h5>
         <p class="text-sm whitespace-pre-wrap break-words">${escapeHtml(s.note)}</p>
         <ul class="text-sm space-y-1">${s.attachments.map(a => `<li>${a.available
             ? `<a class="text-brand-blue underline" href="${escapeHtml(a.download_url)}">${escapeHtml(a.filename)} · version ${escapeHtml(a.version_number)}</a>`
@@ -19,8 +19,8 @@ function taskDeliverablesBody(task, submissions) {
     </article>`).join('');
     return `<section class="space-y-3 border-t border-dark-border pt-4" aria-labelledby="task-deliverables-heading">
         <h4 id="task-deliverables-heading" class="font-semibold">Deliverables</h4>
-        <p class="text-sm text-gray-400">Delivery: ${escapeHtml(task.delivery_requirement || 'standard')}. Documents are private to their submitter and active task managers. Submission does not authorize AI processing or public use.</p>
-        ${history || '<p class="text-sm text-gray-400">No submissions visible to you. Other assignees’ private documents are not shown.</p>'}
+        <p class="text-sm text-secondaryText">Delivery: ${escapeHtml(task.delivery_requirement || 'standard')}. Documents are private to their submitter and active task managers. Submission does not authorize AI processing or public use.</p>
+        ${history || '<p class="text-sm text-secondaryText">No submissions visible to you. Other assignees’ private documents are not shown.</p>'}
         ${task.my_assignment && task.status !== 'done' ? `<div id="task-deliverable-form" class="space-y-3" data-expected="${latest ? latest.id : ''}" data-request="${crypto.randomUUID()}">
             <h5 class="text-sm font-semibold">${latest ? 'Submit a revision' : 'Submit document work'}</h5>
             <div class="border border-dark-border rounded-lg p-3 space-y-2">
@@ -30,7 +30,7 @@ function taskDeliverablesBody(task, submissions) {
                 <label class="flex items-start gap-2 text-sm"><input id="task-evidence-authority" type="checkbox" class="mt-1">I confirm authority to upload this document.</label>
                 <button type="button" class="${button}" data-action="deliverable-upload" data-id="${task.id}">Upload privately and attach</button>
                 <progress id="task-evidence-progress" max="100" value="0" class="hidden w-full" aria-label="Document upload progress"></progress>
-                <p class="text-xs text-gray-400">Upload alone does not complete the task. A successful upload remains in your library if submission fails.</p>
+                <p class="text-xs text-secondaryText">Upload alone does not complete the task. A successful upload remains in your library if submission fails.</p>
             </div>
             <div class="flex flex-wrap gap-2"><label for="task-evidence-search" class="sr-only">Search your shareable library documents</label>
                 <input id="task-evidence-search" class="${field}" placeholder="Search shareable library documents">

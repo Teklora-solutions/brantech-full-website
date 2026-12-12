@@ -137,23 +137,7 @@ html.dark,
 /* ------------------------------------------------------------------ */
 @layer components {
   /* Buttons ------------------------------------------------------- */
-  .btn-premium {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 1.5rem;
-    font-weight: 600;
-    font-size: 0.95rem;
-    cursor: pointer;
-    border: none;
-  }
-
-  /* legacy aliases (removed at integration): .btn-premium-primary and
-     .btn-glass-blue are grouped with .btn-primary so un-migrated templates
-     render with the new flat styles. */
-  .btn-primary,
-  .btn-premium-primary,
-  .btn-glass-blue {
+  .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -168,17 +152,11 @@ html.dark,
     transition: background-color 0.18s ease;
   }
 
-  .btn-primary:hover,
-  .btn-premium-primary:hover,
-  .btn-glass-blue:hover {
+  .btn-primary:hover {
     background-color: color-mix(in srgb, var(--brand-blue) 85%, black);
   }
 
-  /* legacy aliases (removed at integration): .btn-premium-secondary and
-     .btn-glass-white are grouped with .btn-secondary. */
-  .btn-secondary,
-  .btn-premium-secondary,
-  .btn-glass-white {
+  .btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -193,29 +171,18 @@ html.dark,
     transition: background-color 0.18s ease, border-color 0.18s ease;
   }
 
-  .btn-secondary:hover,
-  .btn-premium-secondary:hover,
-  .btn-glass-white:hover {
+  .btn-secondary:hover {
     background-color: color-mix(in srgb, var(--bg-card) 94%, var(--text-primary));
   }
 
   .btn-primary:focus-visible,
-  .btn-secondary:focus-visible,
-  .btn-premium-primary:focus-visible,
-  .btn-premium-secondary:focus-visible,
-  .btn-glass-blue:focus-visible,
-  .btn-glass-white:focus-visible {
+  .btn-secondary:focus-visible {
     outline: 2px solid var(--brand-blue);
     outline-offset: 2px;
   }
 
   /* Cards --------------------------------------------------------- */
-  /* legacy aliases (removed at integration): .clean-card, .glass-card and
-     .glass-panel are grouped with .flat-card. */
-  .flat-card,
-  .clean-card,
-  .glass-card,
-  .glass-panel {
+  .flat-card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 10px;

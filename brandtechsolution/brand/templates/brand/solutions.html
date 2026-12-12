@@ -21,31 +21,8 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        background: 'var(--bg-primary)',
-                        surface: 'var(--bg-card)',
-                        primaryText: 'var(--text-primary)',
-                        secondaryText: 'var(--text-secondary)',
-                        brandBlue: 'var(--brand-blue)',
-                        brandWarm: 'var(--brand-warm)',
-                        borderLight: 'var(--border-color)'
-                    }
-                }
-            }
-        }
-    </script>
     
-    <link rel="stylesheet" href="{% static 'brand/css/redesign.css' %}?v=2.2.9" />
+    <link rel="stylesheet" href="{% static 'brand/css/app.css' %}" />
     <link rel="stylesheet" href="{% static 'brand/css/chat-assistant.css' %}" />
 
     <style>
@@ -56,39 +33,21 @@
         }
 
         .solution-hero-accent {
-            color: #10B981 !important;
+            color: var(--brand-blue) !important;
         }
 
-        .ambient-glow-1 {
-            position: absolute;
-            top: 2%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 800px;
-            max-width: 100vw;
-            height: 500px;
-            background: radial-gradient(circle, rgba(0, 122, 255, 0.15) 0%, rgba(0, 255, 148, 0.06) 50%, transparent 75%);
-            filter: blur(100px);
-            pointer-events: none;
-            z-index: 0;
-        }
 
         .sector-card {
             scroll-margin-top: 100px;
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .sector-card:hover {
-            border-color: rgba(0, 122, 255, 0.3) !important;
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
         }
 
         .sticky-nav-bar {
             position: sticky;
             top: 72px;
             z-index: 40;
-            backdrop-filter: blur(16px);
-            background: rgba(255, 255, 255, 0.85);
-            border-bottom: 1px solid #E4E4E7;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
         }
 
         .sector-tab {
@@ -96,14 +55,14 @@
         }
         .sector-tab:hover, .sector-tab.active {
             color: var(--text-primary) !important;
-            border-color: #3B82F6 !important;
-            background: rgba(0, 122, 255, 0.15);
+            border-color: var(--brand-blue) !important;
+            background: color-mix(in srgb, var(--brand-blue) 12%, transparent);
         }
 
         .sim-box {
-            background: #FFFFFF;
-            border: 1px solid #E4E4E7;
-            border-radius: 16px;
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
         }
     </style>
 </head>
@@ -113,15 +72,13 @@
     {% include 'brand/header.html' %}
 
     <!-- Background Ambient Glow Effects -->
-    <div class="ambient-glow-1"></div>
 
     <main class="relative z-10 pt-28 sm:pt-36 pb-20 space-y-12 sm:space-y-16">
         
         <!-- Hero Section -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gray-100 border border-borderLight backdrop-blur-md max-w-[90vw]">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] animate-pulse shrink-0"></span>
-                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#10B981] truncate">Teklora Domain Solutions & Sector Architectures</span>
+            <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gray-100 border border-borderLight max-w-[90vw]">
+                <span class="eyebrow text-[11px] sm:text-xs truncate">Teklora Domain Solutions & Sector Architectures</span>
             </div>
             
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight solution-hero-title max-w-4xl mx-auto">
@@ -135,22 +92,22 @@
 
             <!-- Global Solutions Stats Bar -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto pt-4 text-left">
-                <div class="p-4 rounded-2xl bg-surface border border-borderLight shadow-lg">
+                <div class="p-4 rounded-lg bg-surface border border-borderLight shadow-sm">
                     <div class="text-xl sm:text-2xl font-bold text-primaryText font-heading">5 Core Sectors</div>
                     <div class="text-xs text-[#10B981] font-medium mt-0.5">Education to Government</div>
                 </div>
 
-                <div class="p-4 rounded-2xl bg-surface border border-borderLight shadow-lg">
+                <div class="p-4 rounded-lg bg-surface border border-borderLight shadow-sm">
                     <div class="text-xl sm:text-2xl font-bold text-primaryText font-heading">&lt; 20ms Latency</div>
                     <div class="text-xs text-[#3B82F6] font-medium mt-0.5">Real-time Telemetry</div>
                 </div>
 
-                <div class="p-4 rounded-2xl bg-surface border border-borderLight shadow-lg">
+                <div class="p-4 rounded-lg bg-surface border border-borderLight shadow-sm">
                     <div class="text-xl sm:text-2xl font-bold text-primaryText font-heading">99.999% SLA</div>
                     <div class="text-xs text-purple-400 font-medium mt-0.5">High-Availability Uptime</div>
                 </div>
 
-                <div class="p-4 rounded-2xl bg-surface border border-borderLight shadow-lg">
+                <div class="p-4 rounded-lg bg-surface border border-borderLight shadow-sm">
                     <div class="text-xl sm:text-2xl font-bold text-primaryText font-heading">100% Encrypted</div>
                     <div class="text-xs text-emerald-400 font-medium mt-0.5">HIPAA & SOC2 Compliant</div>
                 </div>
@@ -181,11 +138,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
 
             <!-- MODULE 1: EDUCATION -->
-            <section id="education" class="sector-card clean-card p-6 sm:p-10 rounded-3xl border border-borderLight space-y-8">
+            <section id="education" class="sector-card flat-card p-6 sm:p-10 rounded-xl border border-borderLight space-y-8">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-200">
                     <div class="space-y-1.5">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 text-xs font-bold uppercase tracking-wider">
-                            <i class="fas fa-graduation-cap"></i> Development Sector
+                        <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 text-xs font-bold uppercase tracking-wider">
+                            Development Sector
                         </div>
                         <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                             Education & EdTech Knowledge Deployments
@@ -195,7 +152,7 @@
                         </p>
                     </div>
 
-                    <a href="{% url 'contacts' %}#book" class="btn-premium btn-premium-primary py-2.5 px-4 text-xs font-bold shrink-0 self-start md:self-auto">
+                    <a href="{% url 'contacts' %}#book" class="btn-primary py-2.5 px-4 text-xs font-bold shrink-0 self-start md:self-auto">
                         Consult EdTech Team
                     </a>
                 </div>
@@ -273,11 +230,11 @@
 
 
             <!-- MODULE 2: HEALTHCARE -->
-            <section id="healthcare" class="sector-card clean-card p-6 sm:p-10 rounded-3xl border border-borderLight space-y-8">
+            <section id="healthcare" class="sector-card flat-card p-6 sm:p-10 rounded-xl border border-borderLight space-y-8">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-200">
                     <div class="space-y-1.5">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/20 text-xs font-bold uppercase tracking-wider">
-                            <i class="fas fa-heartbeat"></i> Medical Informatics
+                        <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/20 text-xs font-bold uppercase tracking-wider">
+                            Medical Informatics
                         </div>
                         <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                             Healthcare & FHIR/HL7 Data Interoperability
@@ -287,7 +244,7 @@
                         </p>
                     </div>
 
-                    <a href="{% url 'contacts' %}#book" class="btn-premium btn-premium-primary py-2.5 px-4 text-xs font-bold shrink-0 self-start md:self-auto">
+                    <a href="{% url 'contacts' %}#book" class="btn-primary py-2.5 px-4 text-xs font-bold shrink-0 self-start md:self-auto">
                         Consult HealthTech Team
                     </a>
                 </div>
@@ -362,11 +319,11 @@
 
 
             <!-- MODULE 3: AGRICULTURE -->
-            <section id="agriculture" class="sector-card clean-card p-6 sm:p-10 rounded-3xl border border-borderLight space-y-8">
+            <section id="agriculture" class="sector-card flat-card p-6 sm:p-10 rounded-xl border border-borderLight space-y-8">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-200">
                     <div class="space-y-1.5">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 text-xs font-bold uppercase tracking-wider">
-                            <i class="fas fa-seedling"></i> Agritech Infrastructure
+                        <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 text-xs font-bold uppercase tracking-wider">
+                            Agritech Infrastructure
                         </div>
                         <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                             Agriculture & Multispectral Yield Prediction
@@ -376,7 +333,7 @@
                         </p>
                     </div>
 
-                    <a href="{% url 'contacts' %}#book" class="btn-premium btn-premium-primary py-2.5 px-4 text-xs font-bold shrink-0 self-start md:self-auto">
+                    <a href="{% url 'contacts' %}#book" class="btn-primary py-2.5 px-4 text-xs font-bold shrink-0 self-start md:self-auto">
                         Consult AgTech Team
                     </a>
                 </div>
@@ -453,11 +410,11 @@
 
 
             <!-- MODULE 4: BUSINESS & CORPORATE -->
-            <section id="business" class="sector-card clean-card p-6 sm:p-10 rounded-3xl border border-borderLight space-y-8">
+            <section id="business" class="sector-card flat-card p-6 sm:p-10 rounded-xl border border-borderLight space-y-8">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-200">
                     <div class="space-y-1.5">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/20 text-xs font-bold uppercase tracking-wider">
-                            <i class="fas fa-briefcase"></i> Enterprise Engineering
+                        <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/20 text-xs font-bold uppercase tracking-wider">
+                            Enterprise Engineering
                         </div>
                         <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                             Business & Corporate Multi-Agent ERP Automation
@@ -467,7 +424,7 @@
                         </p>
                     </div>
 
-                    <a href="{% url 'contacts' %}#book" class="btn-premium btn-premium-primary py-2.5 px-4 text-xs font-bold shrink-0 self-start md:self-auto">
+                    <a href="{% url 'contacts' %}#book" class="btn-primary py-2.5 px-4 text-xs font-bold shrink-0 self-start md:self-auto">
                         Consult Corporate Team
                     </a>
                 </div>
@@ -538,11 +495,11 @@
 
 
             <!-- MODULE 5: GOVERNMENT -->
-            <section id="government" class="sector-card clean-card p-6 sm:p-10 rounded-3xl border border-borderLight space-y-8">
+            <section id="government" class="sector-card flat-card p-6 sm:p-10 rounded-xl border border-borderLight space-y-8">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-200">
                     <div class="space-y-1.5">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-bold uppercase tracking-wider">
-                            <i class="fas fa-building"></i> Sovereign Utilities
+                        <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-bold uppercase tracking-wider">
+                            Sovereign Utilities
                         </div>
                         <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading">
                             Government & Sovereign Digital Governance
@@ -552,7 +509,7 @@
                         </p>
                     </div>
 
-                    <a href="{% url 'contacts' %}#book" class="btn-premium btn-premium-primary py-2.5 px-4 text-xs font-bold shrink-0 self-start md:self-auto">
+                    <a href="{% url 'contacts' %}#book" class="btn-primary py-2.5 px-4 text-xs font-bold shrink-0 self-start md:self-auto">
                         Consult GovTech Team
                     </a>
                 </div>
@@ -619,7 +576,7 @@
             </section>
 
             <!-- Bottom CTA Banner -->
-            <section class="clean-card p-8 sm:p-12 rounded-3xl border border-borderLight text-center space-y-6">
+            <section class="flat-card p-8 sm:p-12 rounded-xl border border-borderLight text-center space-y-6">
                 <h2 class="text-2xl sm:text-4xl font-bold text-primaryText font-heading max-w-2xl mx-auto">
                     Ready to Deploy Custom Solutions for Your Industry?
                 </h2>
@@ -627,10 +584,10 @@
                     Schedule a technical deep-dive consultation with our system architects to build tailored digital infrastructure.
                 </p>
                 <div class="flex flex-wrap justify-center gap-4 pt-2">
-                    <a href="{% url 'contacts' %}#book" class="btn-premium btn-premium-primary py-3 px-6 text-xs font-bold">
+                    <a href="{% url 'contacts' %}#book" class="btn-primary py-3 px-6 text-xs font-bold">
                         Book Strategy Consultation
                     </a>
-                    <a href="{% url 'blog' %}" class="btn-premium btn-premium-secondary py-3 px-6 text-xs font-bold">
+                    <a href="{% url 'blog' %}" class="btn-secondary py-3 px-6 text-xs font-bold">
                         Explore Engineering Journal
                     </a>
                 </div>

@@ -15,25 +15,25 @@ the reader replaces the list while a conversation is open.
 
     <div id="mailLimitsView" class="hidden space-y-6">
         <div>
-            <h2 class="text-2xl font-bold text-white">Sending limits</h2>
-            <p class="text-sm text-gray-400 mt-1">Counted in recipients: one email to 10 people uses 10. Personal limits reset at midnight.</p>
+            <h2 class="text-2xl font-bold text-primaryText">Sending limits</h2>
+            <p class="text-sm text-secondaryText mt-1">Counted in recipients: one email to 10 people uses 10. Personal limits reset at midnight.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <form id="mailDefaultForm" class="bg-dark-card border border-dark-border rounded-xl p-5">
-                <label for="mailDefaultLimit" class="block text-sm font-semibold text-white">Default per person</label>
+                <label for="mailDefaultLimit" class="block text-sm font-semibold text-primaryText">Default per person</label>
                 <p class="text-xs text-gray-500 mt-1 mb-3">Recipients a day for anyone without their own limit.</p>
                 <div class="flex gap-2">
                     <input id="mailDefaultLimit" name="default_daily_limit" type="number" min="0" max="100000" required
-                        class="w-32 bg-[#06090F] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-blue/60">
+                        class="w-32 bg-surface border border-white/10 rounded-lg px-3 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue/60">
                     <button type="submit" class="px-4 py-2 bg-white/5 hover:bg-white/10 text-gray-200 rounded-lg text-sm font-medium disabled:opacity-50">Save</button>
                 </div>
             </form>
             <form id="mailCapForm" class="bg-dark-card border border-dark-border rounded-xl p-5">
-                <label for="mailMonthlyCap" class="block text-sm font-semibold text-white">Company monthly cap</label>
+                <label for="mailMonthlyCap" class="block text-sm font-semibold text-primaryText">Company monthly cap</label>
                 <p class="text-xs text-gray-500 mt-1 mb-3">Staff mail and campaigns together. Keep it at or below the Mailgun plan.</p>
                 <div class="flex gap-2">
                     <input id="mailMonthlyCap" name="monthly_cap" type="number" min="0" max="100000" required
-                        class="w-32 bg-[#06090F] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-blue/60">
+                        class="w-32 bg-surface border border-white/10 rounded-lg px-3 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue/60">
                     <button type="submit" class="px-4 py-2 bg-white/5 hover:bg-white/10 text-gray-200 rounded-lg text-sm font-medium disabled:opacity-50">Save</button>
                 </div>
                 <div class="mt-4">
@@ -44,7 +44,7 @@ the reader replaces the list while a conversation is open.
         </div>
         <div class="bg-dark-card border border-dark-border rounded-xl overflow-hidden">
             <div class="px-5 py-4 border-b border-dark-border">
-                <h3 class="text-sm font-semibold text-white">People</h3>
+                <h3 class="text-sm font-semibold text-primaryText">People</h3>
                 <p class="text-xs text-gray-500 mt-0.5">Leave a limit empty to use the default. 0 suspends sending.</p>
             </div>
             <div class="overflow-x-auto">
@@ -67,27 +67,27 @@ the reader replaces the list while a conversation is open.
         <section id="mailListPane" class="w-full lg:w-[340px] xl:w-[400px] shrink-0 flex flex-col border-r border-dark-border min-w-0">
             <div class="p-3 border-b border-dark-border space-y-2">
                 <div class="flex items-baseline justify-between gap-2 px-1">
-                    <h2 id="mailBoxTitle" class="text-base font-semibold text-white truncate"></h2>
+                    <h2 id="mailBoxTitle" class="text-base font-semibold text-primaryText truncate"></h2>
                     <span id="mailBoxAddress" class="text-xs text-gray-500 truncate"></span>
                 </div>
                 <div class="relative">
                     <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
                     <input type="search" id="mailSearch" placeholder="Search mail"
-                        class="w-full bg-[#06090F] border border-white/10 rounded-lg pl-8 pr-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-blue/60">
+                        class="w-full bg-surface border border-white/10 rounded-lg pl-8 pr-3 py-2 text-sm text-primaryText placeholder-gray-500 focus:outline-none focus:border-brand-blue/60">
                 </div>
                 <div class="flex items-center gap-1" id="mailFilters">
                     <button type="button" data-filter="inbox" class="mail-filter px-3 py-1 rounded-md text-xs font-medium">Inbox</button>
                     <button type="button" data-filter="unread" class="mail-filter px-3 py-1 rounded-md text-xs font-medium">Unread</button>
                     <button type="button" data-filter="archived" class="mail-filter px-3 py-1 rounded-md text-xs font-medium">Archived</button>
                     <button type="button" data-filter="spam" class="mail-filter px-3 py-1 rounded-md text-xs font-medium">Spam</button>
-                    <select id="mailPerson" class="hidden ml-auto bg-[#06090F] border border-white/10 rounded-md px-2 py-1 text-xs text-gray-300 max-w-[9rem]" aria-label="Staff member"></select>
-                    <button type="button" id="mailRefresh" class="ml-auto text-gray-500 hover:text-white p-1" title="Refresh" aria-label="Refresh">
+                    <select id="mailPerson" class="hidden ml-auto bg-surface border border-white/10 rounded-md px-2 py-1 text-xs text-secondaryText max-w-[9rem]" aria-label="Staff member"></select>
+                    <button type="button" id="mailRefresh" class="ml-auto text-gray-500 hover:text-primaryText p-1" title="Refresh" aria-label="Refresh">
                         <i class="fas fa-rotate-right text-xs"></i>
                     </button>
                 </div>
             </div>
             <ul id="mailThreadList" class="flex-1 overflow-y-auto divide-y divide-white/5"></ul>
-            <button type="button" id="mailMore" class="hidden m-3 py-2 text-xs text-gray-400 hover:text-white bg-white/5 rounded-lg">Load more</button>
+            <button type="button" id="mailMore" class="hidden m-3 py-2 text-xs text-secondaryText hover:text-primaryText bg-white/5 rounded-lg">Load more</button>
         </section>
 
         <!-- Reader -->
@@ -98,24 +98,24 @@ the reader replaces the list while a conversation is open.
             </div>
             <div id="mailThread" class="hidden flex-1 flex-col min-h-0">
                 <header class="px-5 py-4 border-b border-dark-border flex items-start gap-3">
-                    <button type="button" id="mailBack" class="lg:hidden text-gray-400 hover:text-white mt-1" aria-label="Back to list">
+                    <button type="button" id="mailBack" class="lg:hidden text-secondaryText hover:text-primaryText mt-1" aria-label="Back to list">
                         <i class="fas fa-arrow-left"></i>
                     </button>
                     <div class="flex-1 min-w-0">
-                        <h3 id="mailThreadSubject" class="text-lg font-semibold text-white break-words"></h3>
+                        <h3 id="mailThreadSubject" class="text-lg font-semibold text-primaryText break-words"></h3>
                         <p id="mailThreadMeta" class="text-xs text-gray-500 mt-0.5"></p>
                     </div>
                     <div id="mailThreadActions" class="flex items-center gap-1 shrink-0">
-                        <button type="button" id="mailUnreadBtn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5" title="Mark unread" aria-label="Mark unread">
+                        <button type="button" id="mailUnreadBtn" class="p-2 rounded-lg text-secondaryText hover:text-primaryText hover:bg-white/5" title="Mark unread" aria-label="Mark unread">
                             <i class="fas fa-envelope"></i>
                         </button>
-                        <button type="button" id="mailArchiveBtn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5" title="Archive" aria-label="Archive">
+                        <button type="button" id="mailArchiveBtn" class="p-2 rounded-lg text-secondaryText hover:text-primaryText hover:bg-white/5" title="Archive" aria-label="Archive">
                             <i class="fas fa-box-archive"></i>
                         </button>
-                        <button type="button" id="mailSpamBtn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5" title="Mark as spam" aria-label="Mark as spam">
+                        <button type="button" id="mailSpamBtn" class="p-2 rounded-lg text-secondaryText hover:text-primaryText hover:bg-white/5" title="Mark as spam" aria-label="Mark as spam">
                             <i class="fas fa-ban"></i>
                         </button>
-                        <button type="button" id="mailDeleteBtn" class="p-2 rounded-lg text-gray-400 hover:text-red-400 hover:bg-red-500/10" title="Delete" aria-label="Delete">
+                        <button type="button" id="mailDeleteBtn" class="p-2 rounded-lg text-secondaryText hover:text-red-400 hover:bg-red-500/10" title="Delete" aria-label="Delete">
                             <i class="fas fa-trash"></i>
                         </button>
                     </div>
@@ -125,13 +125,13 @@ the reader replaces the list while a conversation is open.
                     <form id="mailReplyForm" class="space-y-2">
                         <p id="mailReplyTo" class="text-xs text-gray-500"></p>
                         <textarea name="body" rows="3" required placeholder="Write a reply"
-                            class="w-full bg-[#06090F] border border-white/10 rounded-lg p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-blue/60 resize-y"></textarea>
+                            class="w-full bg-surface border border-white/10 rounded-lg p-3 text-sm text-primaryText placeholder-gray-500 focus:outline-none focus:border-brand-blue/60 resize-y"></textarea>
                         <div data-attach-list class="hidden flex flex-wrap gap-2"></div>
                         <div class="flex items-center justify-between gap-3">
                             <p id="mailReplyFrom" class="text-xs text-gray-500 truncate"></p>
                             <div class="flex items-center gap-2 shrink-0">
                                 <input type="file" multiple data-attach-input class="hidden" aria-hidden="true" tabindex="-1">
-                                <button type="button" data-attach-btn class="px-3 py-2 bg-white/5 hover:bg-white/10 text-gray-300 rounded-lg text-sm flex items-center gap-2" title="Attach files" aria-label="Attach files">
+                                <button type="button" data-attach-btn class="px-3 py-2 bg-white/5 hover:bg-white/10 text-secondaryText rounded-lg text-sm flex items-center gap-2" title="Attach files" aria-label="Attach files">
                                     <i class="fas fa-paperclip"></i><span class="hidden sm:inline">Attach</span>
                                 </button>
                                 <button type="submit" class="px-4 py-2 bg-brand-blue hover:bg-blue-600 text-white rounded-lg text-sm font-semibold flex items-center gap-2 disabled:opacity-50">
@@ -147,39 +147,39 @@ the reader replaces the list while a conversation is open.
     </div>
 
     <!-- Compose -->
-    <div id="mailComposeModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="mailComposeTitle">
-        <form id="mailComposeForm" class="bg-dark-card border border-dark-border rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col max-h-[90vh]">
+    <div id="mailComposeModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="mailComposeTitle">
+        <form id="mailComposeForm" class="bg-dark-card border border-dark-border rounded-lg w-full max-w-2xl shadow-sm flex flex-col max-h-[90vh]">
             <div class="px-5 py-4 border-b border-dark-border flex items-center justify-between">
-                <h3 id="mailComposeTitle" class="text-lg font-semibold text-white">New message</h3>
-                <button type="button" data-compose-close class="text-gray-400 hover:text-white p-1" aria-label="Close"><i class="fas fa-times"></i></button>
+                <h3 id="mailComposeTitle" class="text-lg font-semibold text-primaryText">New message</h3>
+                <button type="button" data-compose-close class="text-secondaryText hover:text-primaryText p-1" aria-label="Close"><i class="fas fa-times"></i></button>
             </div>
             <div class="p-5 space-y-3 overflow-y-auto">
                 <label class="flex items-center gap-3 text-sm">
                     <span class="w-14 text-gray-500">From</span>
-                    <select name="from" class="flex-1 bg-[#06090F] border border-white/10 rounded-lg px-3 py-2 text-white"></select>
+                    <select name="from" class="flex-1 bg-surface border border-white/10 rounded-lg px-3 py-2 text-primaryText"></select>
                 </label>
                 <label class="flex items-center gap-3 text-sm">
                     <span class="w-14 text-gray-500">To</span>
                     <input name="to" type="text" required placeholder="name@example.com, another@example.com"
-                        class="flex-1 min-w-0 bg-[#06090F] border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue/60">
+                        class="flex-1 min-w-0 bg-surface border border-white/10 rounded-lg px-3 py-2 text-primaryText placeholder-gray-600 focus:outline-none focus:border-brand-blue/60">
                 </label>
                 <label class="flex items-center gap-3 text-sm">
                     <span class="w-14 text-gray-500">Cc</span>
                     <input name="cc" type="text"
-                        class="flex-1 min-w-0 bg-[#06090F] border border-white/10 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-brand-blue/60">
+                        class="flex-1 min-w-0 bg-surface border border-white/10 rounded-lg px-3 py-2 text-primaryText focus:outline-none focus:border-brand-blue/60">
                 </label>
                 <label class="flex items-center gap-3 text-sm">
                     <span class="w-14 text-gray-500">Subject</span>
                     <input name="subject" type="text" required maxlength="500"
-                        class="flex-1 min-w-0 bg-[#06090F] border border-white/10 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-brand-blue/60">
+                        class="flex-1 min-w-0 bg-surface border border-white/10 rounded-lg px-3 py-2 text-primaryText focus:outline-none focus:border-brand-blue/60">
                 </label>
                 <textarea name="body" rows="12" required placeholder="Write your message"
-                    class="w-full bg-[#06090F] border border-white/10 rounded-lg p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-blue/60 resize-y"></textarea>
+                    class="w-full bg-surface border border-white/10 rounded-lg p-3 text-sm text-primaryText placeholder-gray-500 focus:outline-none focus:border-brand-blue/60 resize-y"></textarea>
                 {% comment %}Forward mode only: the message going out below the note, and
                 which of its files go with it. Filled by inbox.js.{% endcomment %}
                 <div id="mailForwardBlock" class="hidden rounded-lg border border-white/10 bg-white/5">
                     <div id="mailForwardMeta" class="px-3 pt-3 text-xs text-gray-500 space-y-0.5 break-words"></div>
-                    <div id="mailForwardText" class="px-3 pt-2 pb-3 text-sm text-gray-400 whitespace-pre-wrap break-words max-h-40 overflow-y-auto"></div>
+                    <div id="mailForwardText" class="px-3 pt-2 pb-3 text-sm text-secondaryText whitespace-pre-wrap break-words max-h-40 overflow-y-auto"></div>
                     <fieldset id="mailForwardFiles" class="hidden border-t border-white/10 px-3 py-3">
                         <legend class="sr-only">Attachments to include</legend>
                         <span class="block text-xs text-gray-500 mb-2">Include the original's attachments</span>
@@ -191,10 +191,10 @@ the reader replaces the list while a conversation is open.
             <div class="px-5 py-4 border-t border-dark-border flex flex-wrap items-center justify-end gap-2">
                 <p id="mailComposeQuota" class="mr-auto text-xs text-gray-500"></p>
                 <input type="file" multiple data-attach-input class="hidden" aria-hidden="true" tabindex="-1">
-                <button type="button" data-attach-btn class="px-3 py-2 bg-white/5 hover:bg-white/10 text-gray-300 rounded-lg text-sm flex items-center gap-2" title="Attach files" aria-label="Attach files">
+                <button type="button" data-attach-btn class="px-3 py-2 bg-white/5 hover:bg-white/10 text-secondaryText rounded-lg text-sm flex items-center gap-2" title="Attach files" aria-label="Attach files">
                     <i class="fas fa-paperclip"></i> Attach
                 </button>
-                <button type="button" data-compose-close class="px-4 py-2 bg-white/5 hover:bg-white/10 text-gray-300 rounded-lg text-sm">Discard</button>
+                <button type="button" data-compose-close class="px-4 py-2 bg-white/5 hover:bg-white/10 text-secondaryText rounded-lg text-sm">Discard</button>
                 <button type="submit" class="px-4 py-2 bg-brand-blue hover:bg-blue-600 text-white rounded-lg text-sm font-semibold flex items-center gap-2 disabled:opacity-50">
                     <i class="fas fa-paper-plane"></i> Send
                 </button>

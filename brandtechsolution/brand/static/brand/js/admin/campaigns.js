@@ -15,7 +15,7 @@ const CAMPAIGN = {
 };
 
 const CAMPAIGN_STATUS_STYLE = {
-    draft: 'text-gray-300 bg-white/5',
+    draft: 'text-secondaryText bg-white/5',
     scheduled: 'text-brand-blue bg-blue-900/20',
     queued: 'text-brand-blue bg-blue-900/20',
     sending: 'text-yellow-300 bg-yellow-900/20',
@@ -131,7 +131,7 @@ function renderCampaignMonth() {
 function renderCampaignList() {
     document.querySelectorAll('#campaignFilters .campaign-filter').forEach(btn => {
         const active = btn.dataset.filter === CAMPAIGN.filter;
-        btn.className = `campaign-filter px-3 py-1 rounded-md text-xs font-medium ${active ? 'bg-white/10 text-white' : 'text-gray-500 hover:text-white'}`;
+        btn.className = `campaign-filter px-3 py-1 rounded-md text-xs font-medium ${active ? 'bg-white/10 text-primaryText' : 'text-gray-500 hover:text-primaryText'}`;
     });
     const list = document.getElementById('campaignsList');
     const items = CAMPAIGN.items.filter(_matchesFilter);
@@ -148,7 +148,7 @@ function renderCampaignList() {
         const active = c.id === CAMPAIGN.selectedId;
         return `<button type="button" data-campaign-id="${c.id}" class="w-full text-left px-4 py-3 ${active ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03]'}">
             <div class="flex items-center justify-between gap-2">
-                <span class="font-medium text-sm text-white truncate">${escapeHtml(c.name)}</span>
+                <span class="font-medium text-sm text-primaryText truncate">${escapeHtml(c.name)}</span>
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded uppercase shrink-0 ${CAMPAIGN_STATUS_STYLE[key] || ''}">${_statusLabel(c)}</span>
             </div>
             <div class="flex items-center justify-between gap-2 mt-1 text-xs text-gray-500">
@@ -170,14 +170,14 @@ function selectCampaign(id) {
 function _card(title, body, step) {
     return `<section class="border border-dark-border rounded-xl">
         <header class="px-4 sm:px-5 py-3 border-b border-dark-border flex items-center gap-3">
-            ${step ? `<span class="w-6 h-6 rounded-full bg-white/5 text-xs text-gray-300 flex items-center justify-center font-semibold">${step}</span>` : ''}
-            <h4 class="text-sm font-semibold text-white">${title}</h4>
+            ${step ? `<span class="w-6 h-6 rounded-full bg-white/5 text-xs text-secondaryText flex items-center justify-center font-semibold">${step}</span>` : ''}
+            <h4 class="text-sm font-semibold text-primaryText">${title}</h4>
         </header>
         <div class="p-4 sm:p-5">${body}</div>
     </section>`;
 }
 
-function _stat(label, value, cls = 'text-white') {
+function _stat(label, value, cls = 'text-primaryText') {
     return `<div class="bg-white/[0.03] border border-white/5 rounded-lg px-4 py-3">
         <div class="text-xl font-bold ${cls}">${value}</div>
         <div class="text-xs text-gray-500 mt-0.5">${label}</div>
@@ -211,7 +211,7 @@ function _emailSummary(c) {
 function _previewBlock() {
     return `<section class="border border-dark-border rounded-xl overflow-hidden">
         <header class="px-5 py-3 border-b border-dark-border flex items-center justify-between">
-            <h4 class="text-sm font-semibold text-white">Email preview</h4>
+            <h4 class="text-sm font-semibold text-primaryText">Email preview</h4>
             <span class="text-xs text-gray-500">Sample values fill the placeholders</span>
         </header>
         <iframe id="campaignPreviewFrame" title="Email preview" sandbox="" class="w-full h-[420px] bg-white block"></iframe>
@@ -224,18 +224,18 @@ function _draftBody(c) {
     const email = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-                <label class="block text-xs font-medium text-gray-400 mb-1.5" for="cdTemplate">Template</label>
+                <label class="block text-xs font-medium text-secondaryText mb-1.5" for="cdTemplate">Template</label>
                 <div class="flex gap-2">
-                    <select id="cdTemplate" class="flex-1 min-w-0 bg-[#06090F] border border-dark-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-blue">${_templateOptions(c.template)}</select>
-                    ${c.template ? `<button type="button" data-cd="edit-template" class="px-3 py-2 text-xs rounded-lg border border-dark-border text-gray-300 hover:text-white hover:bg-white/5 shrink-0">Edit</button>` : ''}
+                    <select id="cdTemplate" class="flex-1 min-w-0 bg-surface border border-dark-border rounded-lg px-3 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue">${_templateOptions(c.template)}</select>
+                    ${c.template ? `<button type="button" data-cd="edit-template" class="px-3 py-2 text-xs rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5 shrink-0">Edit</button>` : ''}
                 </div>
             </div>
             <div>
-                <label class="block text-xs font-medium text-gray-400 mb-1.5" for="cdFrom">Send from</label>
-                <select id="cdFrom" class="w-full bg-[#06090F] border border-dark-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-blue">${_senderOptions(c.from_mailbox)}</select>
+                <label class="block text-xs font-medium text-secondaryText mb-1.5" for="cdFrom">Send from</label>
+                <select id="cdFrom" class="w-full bg-surface border border-dark-border rounded-lg px-3 py-2 text-sm text-primaryText focus:outline-none focus:border-brand-blue">${_senderOptions(c.from_mailbox)}</select>
             </div>
         </div>
-        <p class="text-sm text-gray-400 mt-4"><span class="text-gray-500">Subject:</span> ${escapeHtml(c.subject)}</p>
+        <p class="text-sm text-secondaryText mt-4"><span class="text-gray-500">Subject:</span> ${escapeHtml(c.subject)}</p>
         <p class="text-xs text-gray-500 mt-1">Replies arrive in the sending mailbox in Mail. Edits to the template carry over until you queue.</p>`;
 
     const choices = (CAMPAIGN.overview && CAMPAIGN.overview.audience) || { everyone: 0, segments: [], origins: [] };
@@ -252,36 +252,36 @@ function _draftBody(c) {
     const origins = choices.origins.filter(o => o.count);
     const audience = `
         <div class="flex items-baseline justify-between gap-3 mb-4">
-            <p class="text-sm text-gray-300"><span class="text-2xl font-bold text-white mr-1">${c.total.toLocaleString()}</span>recipient${c.total === 1 ? '' : 's'} so far</p>
-            <button type="button" data-cd="recipients" class="shrink-0 whitespace-nowrap px-3 py-1.5 text-xs rounded-lg border border-dark-border text-gray-300 hover:text-white hover:bg-white/5">Review list</button>
+            <p class="text-sm text-secondaryText"><span class="text-2xl font-bold text-primaryText mr-1">${c.total.toLocaleString()}</span>recipient${c.total === 1 ? '' : 's'} so far</p>
+            <button type="button" data-cd="recipients" class="shrink-0 whitespace-nowrap px-3 py-1.5 text-xs rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5">Review list</button>
         </div>
-        ${c.audience && c.audience.length ? `<p class="text-xs text-gray-500 -mt-2 mb-4">Built from ${c.audience.map(a => `<span class="text-gray-300">${escapeHtml(a)}</span>`).join(', ')}</p>` : ''}
-        <p class="text-xs font-medium text-gray-400 mb-2">Segments</p>
+        ${c.audience && c.audience.length ? `<p class="text-xs text-gray-500 -mt-2 mb-4">Built from ${c.audience.map(a => `<span class="text-secondaryText">${escapeHtml(a)}</span>`).join(', ')}</p>` : ''}
+        <p class="text-xs font-medium text-secondaryText mb-2">Segments</p>
         ${segmentList}
         <details class="mt-4 group">
-            <summary class="text-xs font-medium text-gray-400 cursor-pointer hover:text-white select-none">Everyone, or by where they came from</summary>
+            <summary class="text-xs font-medium text-secondaryText cursor-pointer hover:text-primaryText select-none">Everyone, or by where they came from</summary>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
                 ${option('everyone', 1, 'Everyone in contacts', choices.everyone)}
                 ${origins.map(o => option('origin', o.key, o.label, o.count)).join('')}
             </div>
         </details>
         <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
-            ${window.can && window.can('manage_recipients') ? `<button type="button" data-cd="contacts" class="text-xs text-gray-400 hover:text-white"><i class="fas fa-address-book mr-1.5"></i>Manage contacts and segments</button>` : '<span></span>'}
-            <button type="button" data-cd="build" class="bg-white/10 hover:bg-white/15 text-white text-sm px-4 py-2 rounded-lg disabled:opacity-50">Add to audience</button>
+            ${window.can && window.can('manage_recipients') ? `<button type="button" data-cd="contacts" class="text-xs text-secondaryText hover:text-primaryText"><i class="fas fa-address-book mr-1.5"></i>Manage contacts and segments</button>` : '<span></span>'}
+            <button type="button" data-cd="build" class="bg-white/10 hover:bg-white/15 text-primaryText text-sm px-4 py-2 rounded-lg disabled:opacity-50">Add to audience</button>
         </div>
         <p class="text-xs text-gray-500 mt-3">Counts leave out people who unsubscribed or bounced, and so does the audience. Someone in two segments gets one email.</p>`;
 
     const fits = c.total <= headroom;
     const send = `
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/5">
-            <p class="text-sm text-gray-400">Check it in a real inbox first. The test goes to your own address, marked [Test].</p>
-            <button type="button" data-cd="test" class="px-4 py-2 text-sm rounded-lg border border-dark-border text-gray-200 hover:text-white hover:bg-white/5 disabled:opacity-50">Send me a test</button>
+            <p class="text-sm text-secondaryText">Check it in a real inbox first. The test goes to your own address, marked [Test].</p>
+            <button type="button" data-cd="test" class="px-4 py-2 text-sm rounded-lg border border-dark-border text-gray-200 hover:text-primaryText hover:bg-white/5 disabled:opacity-50">Send me a test</button>
         </div>
         ${canSend ? `
         <fieldset class="space-y-2">
             <label class="flex items-center gap-2 text-sm text-gray-200"><input type="radio" name="cdWhen" value="now" checked class="accent-[#10B981]"> As soon as possible</label>
             <label class="flex items-center gap-2 text-sm text-gray-200 flex-wrap"><input type="radio" name="cdWhen" value="later" class="accent-[#10B981]"> At
-                <input type="datetime-local" id="cdSendAt" class="bg-[#06090F] border border-dark-border rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-brand-blue [color-scheme:dark]"></label>
+                <input type="datetime-local" id="cdSendAt" class="bg-surface border border-dark-border rounded-lg px-3 py-1.5 text-sm text-primaryText focus:outline-none focus:border-brand-blue [color-scheme:dark]"></label>
         </fieldset>
         <div class="text-xs mt-3 ${fits ? 'text-gray-500' : 'text-yellow-300'}">
             ${fits ? `Uses ${c.total.toLocaleString()} of the ${headroom.toLocaleString()} recipients left this month.`
@@ -290,7 +290,7 @@ function _draftBody(c) {
         </div>
         <div class="flex justify-end mt-4">
             <button type="button" data-cd="queue" class="bg-brand-green hover:bg-green-500 text-black font-semibold text-sm px-5 py-2.5 rounded-lg disabled:opacity-50" ${c.total && c.template ? '' : 'disabled'}>Queue campaign</button>
-        </div>` : `<p class="text-sm text-gray-400">When it is ready, an administrator with the send permission queues it.</p>`}`;
+        </div>` : `<p class="text-sm text-secondaryText">When it is ready, an administrator with the send permission queues it.</p>`}`;
 
     return `
         ${_card('The email', email, 1)}
@@ -313,7 +313,7 @@ function _liveBody(c) {
     const notStarted = !c.started_at;
 
     if (key === 'scheduled') {
-        banner = `Scheduled for <span class="text-white font-medium">${escapeHtml(_when(c.send_at))}</span>.`;
+        banner = `Scheduled for <span class="text-primaryText font-medium">${escapeHtml(_when(c.send_at))}</span>.`;
     } else if (key === 'queued') {
         banner = 'Queued. Sending starts within a minute.';
     } else if (key === 'sending') {
@@ -328,7 +328,7 @@ function _liveBody(c) {
     if (canSend) {
         if (key === 'scheduled' || key === 'queued' || key === 'sending') actions.push(['pause', 'Pause', 'border-orange-500/60 text-orange-300 hover:bg-orange-900/20']);
         if (key === 'paused') actions.push(['resume', 'Resume', 'bg-brand-green text-black font-semibold hover:bg-green-500 border-transparent']);
-        if ((key === 'scheduled' || key === 'queued' || key === 'paused') && notStarted) actions.push(['unqueue', 'Back to draft', 'border-dark-border text-gray-300 hover:bg-white/5']);
+        if ((key === 'scheduled' || key === 'queued' || key === 'paused') && notStarted) actions.push(['unqueue', 'Back to draft', 'border-dark-border text-secondaryText hover:bg-white/5']);
     }
 
     const progress = (key === 'sending' || key === 'paused' || key === 'sent' || key === 'failed') ? `
@@ -341,17 +341,17 @@ function _liveBody(c) {
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
             ${_stat('Sent', s.sent.toLocaleString(), 'text-brand-green')}
             ${_stat('Delivered', s.delivered.toLocaleString())}
-            ${_stat('Bounced', s.bounced.toLocaleString(), s.bounced ? 'text-orange-300' : 'text-white')}
-            ${_stat('Marked as spam', s.complained.toLocaleString(), s.complained ? 'text-red-400' : 'text-white')}
-            ${_stat('Failed to send', s.failed.toLocaleString(), s.failed ? 'text-red-400' : 'text-white')}
-            ${_stat('Skipped', s.skipped.toLocaleString(), 'text-gray-400')}
+            ${_stat('Bounced', s.bounced.toLocaleString(), s.bounced ? 'text-orange-300' : 'text-primaryText')}
+            ${_stat('Marked as spam', s.complained.toLocaleString(), s.complained ? 'text-red-400' : 'text-primaryText')}
+            ${_stat('Failed to send', s.failed.toLocaleString(), s.failed ? 'text-red-400' : 'text-primaryText')}
+            ${_stat('Skipped', s.skipped.toLocaleString(), 'text-secondaryText')}
         </div>
         <p class="text-xs text-gray-500 mt-3">Delivered, bounced and spam figures come from Mailgun and can arrive a few minutes after sending. Bounced and complaining addresses are never emailed again.</p>`;
 
     return `
         <section class="border border-dark-border rounded-xl p-5">
             <div class="flex flex-wrap items-start justify-between gap-3">
-                <p class="text-sm text-gray-300 flex-1 min-w-[12rem]">${banner}</p>
+                <p class="text-sm text-secondaryText flex-1 min-w-[12rem]">${banner}</p>
                 <div class="flex gap-2">${actions.map(([a, label, cls]) => `<button type="button" data-cd="${a}" class="px-4 py-2 text-sm rounded-lg border ${cls} disabled:opacity-50">${label}</button>`).join('')}</div>
             </div>
             ${progress}
@@ -371,7 +371,7 @@ function renderCampaignDetail() {
     pane.classList.toggle('hidden', !c);
     if (!c) {
         pane.innerHTML = `<div class="h-full flex items-center justify-center p-10 text-center">
-            <div><p class="text-gray-300 font-medium">Select a campaign</p>
+            <div><p class="text-secondaryText font-medium">Select a campaign</p>
             <p class="text-sm text-gray-500 mt-1">Or start a new one from a template.</p></div></div>`;
         return;
     }
@@ -379,15 +379,15 @@ function renderCampaignDetail() {
     pane.innerHTML = `
         <div class="p-3 sm:p-5 lg:p-6 space-y-5 max-w-4xl">
             <div class="flex items-start gap-3">
-                <button type="button" data-cd="back" class="lg:hidden text-gray-400 hover:text-white px-2 py-1 rounded hover:bg-white/5" aria-label="Back to campaigns"><i class="fas fa-arrow-left"></i></button>
+                <button type="button" data-cd="back" class="lg:hidden text-secondaryText hover:text-primaryText px-2 py-1 rounded hover:bg-white/5" aria-label="Back to campaigns"><i class="fas fa-arrow-left"></i></button>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-2 flex-wrap">
-                        <h3 class="text-xl font-bold text-white truncate">${escapeHtml(c.name)}</h3>
+                        <h3 class="text-xl font-bold text-primaryText truncate">${escapeHtml(c.name)}</h3>
                         <span class="text-[10px] font-bold px-1.5 py-0.5 rounded uppercase ${CAMPAIGN_STATUS_STYLE[key] || ''}">${_statusLabel(c)}</span>
                     </div>
                     <p class="text-xs text-gray-500 mt-1">Created ${escapeHtml(_when(c.created_at))}${c.created_by_name ? ` by ${escapeHtml(c.created_by_name)}` : ''}</p>
                 </div>
-                ${c.status !== 'draft' ? `<button type="button" data-cd="recipients" class="px-3 py-1.5 text-xs rounded-lg border border-dark-border text-gray-300 hover:text-white hover:bg-white/5 shrink-0">Recipients (${c.total})</button>` : ''}
+                ${c.status !== 'draft' ? `<button type="button" data-cd="recipients" class="px-3 py-1.5 text-xs rounded-lg border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5 shrink-0">Recipients (${c.total})</button>` : ''}
             </div>
             ${c.status === 'draft' ? _draftBody(c) : _liveBody(c)}
         </div>`;

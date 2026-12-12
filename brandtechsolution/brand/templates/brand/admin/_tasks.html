@@ -2,7 +2,7 @@
 <div id="tasks" class="section hidden">
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-7 gap-4">
         <div>
-            <h2 class="text-2xl font-bold text-white">Tasks</h2>
+            <h2 class="text-2xl font-bold text-primaryText">Tasks</h2>
             <p class="text-gray-500 text-sm mt-1">Plan the work. Give it an owner. See it through.</p>
         </div>
         <button type="button" id="newTaskBtn"
@@ -13,9 +13,9 @@
 
     <div class="flex gap-6 border-b border-dark-border mb-7" role="group" aria-label="Task workspace">
         <button type="button" data-workspace="board" aria-pressed="true"
-            class="task-workspace border-b-2 border-brand-blue text-white px-1 pb-3 text-sm font-semibold">Team tasks</button>
+            class="task-workspace border-b-2 border-brand-blue text-primaryText px-1 pb-3 text-sm font-semibold">Team tasks</button>
         <button type="button" data-workspace="backlog" aria-pressed="false"
-            class="task-workspace border-b-2 border-transparent text-gray-500 px-1 pb-3 text-sm font-semibold hover:text-white">
+            class="task-workspace border-b-2 border-transparent text-gray-500 px-1 pb-3 text-sm font-semibold hover:text-primaryText">
             Project backlog <span id="taskBacklogCount" class="ml-1.5 text-xs rounded-full bg-white/5 px-2 py-0.5">0</span>
         </button>
     </div>
@@ -25,10 +25,10 @@
     <div id="taskBacklogIntro" class="hidden mb-6">
         <div class="flex flex-wrap justify-between items-start gap-4">
             <div>
-                <h3 class="text-lg font-semibold text-white">Ready to assign</h3>
-                <p class="text-sm text-gray-400 mt-1">Roadmap work and documentation fixes from your GitHub projects. Choose who takes each one on.</p>
+                <h3 class="text-lg font-semibold text-primaryText">Ready to assign</h3>
+                <p class="text-sm text-secondaryText mt-1">Roadmap work and documentation fixes from your GitHub projects. Choose who takes each one on.</p>
             </div>
-            <button type="button" id="taskBacklogRefresh" class="text-sm text-gray-400 hover:text-white border border-dark-border rounded-lg px-3 py-2">
+            <button type="button" id="taskBacklogRefresh" class="text-sm text-secondaryText hover:text-primaryText border border-dark-border rounded-lg px-3 py-2">
                 <i class="fas fa-rotate-right mr-2" aria-hidden="true"></i>Refresh list
             </button>
         </div>
@@ -38,35 +38,35 @@
 
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
         <div id="taskBoardFilters" class="inline-flex flex-wrap p-1 gap-1 bg-dark-card border border-dark-border rounded-xl">
-            <button type="button" data-tab="mine" class="task-tab px-4 py-2 text-sm font-medium rounded-lg transition-colors bg-brand-blue/15 text-white">Mine</button>
-            <button type="button" data-tab="all" class="task-tab px-4 py-2 text-sm font-medium rounded-lg transition-colors text-gray-400 hover:text-white">Everything open</button>
-            <button type="button" data-tab="review" id="taskReviewTab" class="task-tab hidden px-4 py-2 text-sm font-medium rounded-lg transition-colors text-gray-400 hover:text-white">
+            <button type="button" data-tab="mine" class="task-tab px-4 py-2 text-sm font-medium rounded-lg transition-colors bg-brand-blue/15 text-primaryText">Mine</button>
+            <button type="button" data-tab="all" class="task-tab px-4 py-2 text-sm font-medium rounded-lg transition-colors text-secondaryText hover:text-primaryText">Everything open</button>
+            <button type="button" data-tab="review" id="taskReviewTab" class="task-tab hidden px-4 py-2 text-sm font-medium rounded-lg transition-colors text-secondaryText hover:text-primaryText">
                 Needs review <span id="taskReviewCount" class="hidden ml-1.5 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400">0</span>
             </button>
-            <button type="button" data-tab="done" class="task-tab px-4 py-2 text-sm font-medium rounded-lg transition-colors text-gray-400 hover:text-white">Done</button>
+            <button type="button" data-tab="done" class="task-tab px-4 py-2 text-sm font-medium rounded-lg transition-colors text-secondaryText hover:text-primaryText">Done</button>
         </div>
         <label id="taskBacklogProjectLabel" class="hidden text-xs text-gray-500 w-full lg:w-72" for="taskBacklogProject">
             Project
-            <select id="taskBacklogProject" class="mt-1 block w-full bg-dark-card border border-dark-border rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-brand-blue">
+            <select id="taskBacklogProject" class="mt-1 block w-full bg-dark-card border border-dark-border rounded-lg px-3 py-2.5 text-sm text-primaryText focus:outline-none focus:border-brand-blue">
                 <option value="">All projects</option>
             </select>
         </label>
         <div class="relative w-full lg:w-72">
             <label class="sr-only" for="taskSearch">Search tasks</label>
             <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-600 text-sm" aria-hidden="true"></i>
-            <input type="search" id="taskSearch" placeholder="Search tasks" class="w-full bg-dark-card border border-dark-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue transition-colors">
+            <input type="search" id="taskSearch" placeholder="Search tasks" class="w-full bg-dark-card border border-dark-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-primaryText placeholder-gray-600 focus:outline-none focus:border-brand-blue transition-colors">
         </div>
     </div>
 
     <div id="taskList" class="space-y-4" aria-live="polite"></div>
-    <button type="button" id="taskListMore" class="hidden mt-4 w-full px-4 py-3 text-sm rounded-xl border border-dark-border text-gray-400 hover:text-white hover:bg-white/5 transition-colors disabled:opacity-50">Load more</button>
+    <button type="button" id="taskListMore" class="hidden mt-4 w-full px-4 py-3 text-sm rounded-xl border border-dark-border text-secondaryText hover:text-primaryText hover:bg-white/5 transition-colors disabled:opacity-50">Load more</button>
 </div>
 
-<div id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-dark-card border border-dark-border rounded-xl w-full max-w-2xl max-h-[88vh] overflow-y-auto shadow-2xl">
+<div id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="bg-dark-card border border-dark-border rounded-xl w-full max-w-2xl max-h-[88vh] overflow-y-auto shadow-sm">
         <div class="sticky top-0 z-10 flex justify-between items-start gap-4 px-6 py-5 bg-dark-card border-b border-white/5">
-            <h3 id="taskModalTitle" class="text-lg font-bold text-white leading-snug">Task</h3>
-            <button type="button" id="taskModalClose" aria-label="Close dialog" class="text-gray-500 hover:text-white transition-colors shrink-0 mt-0.5"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <h3 id="taskModalTitle" class="text-lg font-bold text-primaryText leading-snug">Task</h3>
+            <button type="button" id="taskModalClose" aria-label="Close dialog" class="text-gray-500 hover:text-primaryText transition-colors shrink-0 mt-0.5"><i class="fas fa-times" aria-hidden="true"></i></button>
         </div>
         <div id="taskModalBody" class="p-6"></div>
     </div>

@@ -168,13 +168,26 @@ Spec: [Showcase single-source](specs/2026-12-11-showcase-single-source-spec.md).
 
 ### 📱 Milestone 11: Mobile Friendliness (public site + admin) *(Implemented in checkout; release pending)*
 
-Spec: [Mobile friendliness](specs/2026-12-11-mobile-friendliness-spec.md). Plan: [Implementation](plans/2026-12-11-mobile-friendliness-plan.md). Tailwind compiled build deliberately deferred to its own milestone.
+Spec: [Mobile friendliness](specs/2026-12-11-mobile-friendliness-spec.md). Plan: [Implementation](plans/2026-12-11-mobile-friendliness-plan.md). Tailwind compiled build deliberately deferred to its own milestone — executed as Milestone 12 below.
 
 - [x] CSS guards: `overflow-x: clip`, global `prefers-reduced-motion`, 16px mobile form controls (iOS zoom), 44px nav/toggle targets; inline snippet on the five templates without `redesign.css`.
 - [x] Media weight: hero/screenshots to WebP (`brand.0027` path rewrite), logo recompressed, ~28MB unreferenced JPGs removed after prod-DB reference check, lazy/below-fold images, `preload="none"` media.
 - [x] 44px sector/filter tabs; microtype 10px→11px / 11px→12px on public templates; Three.js hero pauses off-screen/hidden/reduced-motion.
 - [x] Admin inputs at `text-base sm:text-sm`; `brand.test_mobile` guards added (55 tests green across mobile/showcase/site-content suites).
 - [x] Deploy `brand.0027` and spot-check `/`, `/about/`, `/products/` in production (2026-12-11: pg_dump backup taken, 0027 applied by entrypoint, DB paths verified as `.webp`, all pages 200 with lazy/preload markers). Real-device viewport pass still recommended at next site visit.
+
+---
+
+### 🎨 Milestone 12: Frontend Rebuild & De-Vibecode (public site + admin) *(Implemented in checkout; release pending)*
+
+Spec: [Frontend rebuild](specs/2026-12-12-frontend-rebuild-de-vibecode-spec.md). Plan: [Implementation](plans/2026-12-12-frontend-rebuild-de-vibecode-plan.md). Branch `feat/ui-frontend-rebuild`.
+
+- [x] Compiled Tailwind 3.4 + PostCSS build in `brandtechsolution/frontend/` (content scans all templates + static JS); built `app.css` committed — Docker/WhiteNoise need no Node. Tailwind Play CDN and every inline `tailwind.config` removed (28 templates).
+- [x] Single token design system (`frontend/src/app.css`): neutral surfaces, one indigo accent (same family light/dark), flat `.btn-primary`/`.btn-secondary`/`.flat-card`/`.eyebrow`, Inter only; Milestone 11 mobile guards ported (1 `!important` total).
+- [x] De-vibecode pass: fake hero metrics/floating glass cards, per-page gradient glows, gradient-text H1s, glassmorphism, pill+lift buttons and dark-only admin palette removed across public pages, admin panel/partials/JS, editorial dashboard, library, staff and appointments templates.
+- [x] Deleted `redesign.css`, `styles2.css`, `header-styles.css`, `panel-light.css`, dead `componentss.js`/`magic.js`; `brand.test_mobile` repointed to `app.css`.
+- [x] Verification: `npm run build` byte-stable; staff+appointments+knowledge_base suites 392 OK; full `brand` suite unchanged (361 tests, only the 30 pre-existing stale failures — API auth, blog-status capability, DB indexes, query-count; none template-related); live smoke: all 16 public URLs 200 with `app.css`, `/admin-panel/` + `/library/` redirect to login.
+- [ ] Deploy and spot-check light/dark in production; rebuild `app.css` (`npm run build` in `brandtechsolution/frontend/`) after any future template class change.
 
 ---
 
