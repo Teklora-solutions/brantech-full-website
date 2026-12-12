@@ -83,19 +83,19 @@
         {% if posts.has_other_pages %}
           <div class="flex justify-center mt-12 gap-2">
             {% if posts.has_previous %}
-              <a href="?page={{ posts.previous_page_number }}&sort={{ sort_by }}" class="w-10 h-10 flex items-center justify-center rounded-lg border border-borderLight hover:bg-gray-50 text-primaryText"><i class="fas fa-chevron-left"></i></a>
+              <a href="?page={{ posts.previous_page_number }}&sort={{ sort_by }}" class="w-10 h-10 flex items-center justify-center rounded-lg border border-borderLight hover:bg-surface text-primaryText"><i class="fas fa-chevron-left"></i></a>
             {% endif %}
             
             <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-brandBlue text-white font-medium">{{ posts.number }}</span>
             
             {% if posts.has_next %}
-              <a href="?page={{ posts.next_page_number }}&sort={{ sort_by }}" class="w-10 h-10 flex items-center justify-center rounded-lg border border-borderLight hover:bg-gray-50 text-primaryText"><i class="fas fa-chevron-right"></i></a>
+              <a href="?page={{ posts.next_page_number }}&sort={{ sort_by }}" class="w-10 h-10 flex items-center justify-center rounded-lg border border-borderLight hover:bg-surface text-primaryText"><i class="fas fa-chevron-right"></i></a>
             {% endif %}
           </div>
         {% endif %}
       {% else %}
         <div class="text-center py-20">
-          <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-400 text-2xl">
+          <div class="w-16 h-16 bg-surface rounded-full flex items-center justify-center mx-auto mb-4 text-gray-400 text-2xl">
             <i class="fas fa-pen-nib"></i>
           </div>
           <h3 class="text-xl font-bold text-primaryText mb-2">No Articles Yet</h3>

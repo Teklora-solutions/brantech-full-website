@@ -414,7 +414,7 @@
         <button class="project-modal-close" onclick="closeProjectModal()"><i class="fas fa-times"></i></button>
       </div>
       <!-- Tab Bar (hidden unless there's a README) -->
-      <div id="modalTabBar" class="hidden flex items-center gap-2 px-6 py-3 border-b border-gray-200 bg-black/20">
+      <div id="modalTabBar" class="hidden flex items-center gap-2 px-6 py-3 border-b border-borderLight bg-black/20">
         <button id="tabReadme" class="modal-tab-btn active" onclick="switchModalTab('readme')"><i class="fab fa-github mr-1"></i>README</button>
         <button id="tabDesc"   class="modal-tab-btn"        onclick="switchModalTab('desc')"><i class="fas fa-align-left mr-1"></i>Description</button>
       </div>
@@ -502,7 +502,7 @@
             <div class="project-content">
               <h3 class="project-title break-words leading-tight">${escapeHtml(project.title)}</h3>
               <p class="project-description break-words leading-relaxed">${escapeHtml(project.short_description || (project.description ? project.description.substring(0, 100) + '...' : '') || 'No description available.')}</p>
-              ${project.is_github_synced && project.commit_count !== null ? `<div class="flex items-center text-xs text-gray-400 mb-4 bg-gray-100 w-fit px-3 py-1.5 rounded-lg border border-gray-200 flex-wrap"><i class="fas fa-code-commit text-brand-blue mr-2 shrink-0"></i> <span class="font-bold text-gray-300 mr-1">${escapeHtml(project.commit_count)}</span> commits</div>` : ''}
+              ${project.is_github_synced && project.commit_count !== null ? `<div class="flex items-center text-xs text-gray-400 mb-4 bg-surface w-fit px-3 py-1.5 rounded-lg border border-borderLight flex-wrap"><i class="fas fa-code-commit text-brand-blue mr-2 shrink-0"></i> <span class="font-bold text-gray-300 mr-1">${escapeHtml(project.commit_count)}</span> commits</div>` : ''}
               <div class="project-actions flex-wrap">
                 <a href="/projects/${Number(project.id)}/" class="project-btn" title="Read More"><i class="fas fa-book-open"></i></a>
                 ${project.github_url ? `<a href="${escapeHtml(safeUrl(project.github_url))}" target="_blank" rel="noopener noreferrer" class="project-btn github" title="View on GitHub"><i class="fab fa-github"></i></a>` : ''}

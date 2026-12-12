@@ -2915,11 +2915,6 @@ html.dark .theme-toggle-btn .fa-moon,
   border-color: rgb(16 185 129 / 0.2);
 }
 
-.border-\[\#1E3A8A\]{
-  --tw-border-opacity: 1;
-  border-color: rgb(30 58 138 / var(--tw-border-opacity, 1));
-}
-
 .border-\[\#3B82F6\]\/20{
   border-color: rgb(59 130 246 / 0.2);
 }
@@ -3051,11 +3046,6 @@ html.dark .theme-toggle-btn .fa-moon,
   border-color: rgb(243 244 246 / var(--tw-border-opacity, 1));
 }
 
-.border-gray-200{
-  --tw-border-opacity: 1;
-  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1));
-}
-
 .border-gray-500\/20{
   border-color: rgb(107 114 128 / 0.2);
 }
@@ -3138,11 +3128,6 @@ html.dark .theme-toggle-btn .fa-moon,
 
 .border-sky-500\/30{
   border-color: rgb(14 165 233 / 0.3);
-}
-
-.border-slate-200{
-  --tw-border-opacity: 1;
-  border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
 }
 
 .border-teal-500\/20{
@@ -3262,11 +3247,6 @@ html.dark .theme-toggle-btn .fa-moon,
 
 .bg-\[\#10B981\]\/10{
   background-color: rgb(16 185 129 / 0.1);
-}
-
-.bg-\[\#1E3A8A\]{
-  --tw-bg-opacity: 1;
-  background-color: rgb(30 58 138 / var(--tw-bg-opacity, 1));
 }
 
 .bg-\[\#3B82F6\]{
@@ -3502,16 +3482,6 @@ html.dark .theme-toggle-btn .fa-moon,
 
 .bg-emerald-900\/20{
   background-color: rgb(6 78 59 / 0.2);
-}
-
-.bg-gray-100{
-  --tw-bg-opacity: 1;
-  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
-}
-
-.bg-gray-50{
-  --tw-bg-opacity: 1;
-  background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
 }
 
 .bg-gray-500\/10{
@@ -4409,11 +4379,6 @@ html.dark .theme-toggle-btn .fa-moon,
   color: rgb(0 255 148 / var(--tw-text-opacity, 1));
 }
 
-.text-\[\#0F172A\]{
-  --tw-text-opacity: 1;
-  color: rgb(15 23 42 / var(--tw-text-opacity, 1));
-}
-
 .text-\[\#10B981\]{
   --tw-text-opacity: 1;
   color: rgb(16 185 129 / var(--tw-text-opacity, 1));
@@ -5069,14 +5034,6 @@ html.dark,
   background-color: rgb(0 122 255 / 0.3);
 }
 
-.selection\:bg-\[\#00FF94\]\/30 *::-moz-selection{
-  background-color: rgb(0 255 148 / 0.3);
-}
-
-.selection\:bg-\[\#00FF94\]\/30 *::selection{
-  background-color: rgb(0 255 148 / 0.3);
-}
-
 .selection\:bg-\[\#3B82F6\]\/30 *::-moz-selection{
   background-color: rgb(59 130 246 / 0.3);
 }
@@ -5093,6 +5050,14 @@ html.dark,
 .selection\:bg-brandBlue *::selection{
   --tw-bg-opacity: 1;
   background-color: color-mix(in srgb, var(--brand-blue) calc(var(--tw-bg-opacity, 1) * 100%), transparent);
+}
+
+.selection\:bg-brandBlue\/20 *::-moz-selection{
+  background-color: color-mix(in srgb, var(--brand-blue) calc(0.2 * 100%), transparent);
+}
+
+.selection\:bg-brandBlue\/20 *::selection{
+  background-color: color-mix(in srgb, var(--brand-blue) calc(0.2 * 100%), transparent);
 }
 
 .selection\:bg-brandBlue\/30 *::-moz-selection{
@@ -5147,14 +5112,6 @@ html.dark,
   background-color: rgb(0 122 255 / 0.3);
 }
 
-.selection\:bg-\[\#00FF94\]\/30::-moz-selection{
-  background-color: rgb(0 255 148 / 0.3);
-}
-
-.selection\:bg-\[\#00FF94\]\/30::selection{
-  background-color: rgb(0 255 148 / 0.3);
-}
-
 .selection\:bg-\[\#3B82F6\]\/30::-moz-selection{
   background-color: rgb(59 130 246 / 0.3);
 }
@@ -5171,6 +5128,14 @@ html.dark,
 .selection\:bg-brandBlue::selection{
   --tw-bg-opacity: 1;
   background-color: color-mix(in srgb, var(--brand-blue) calc(var(--tw-bg-opacity, 1) * 100%), transparent);
+}
+
+.selection\:bg-brandBlue\/20::-moz-selection{
+  background-color: color-mix(in srgb, var(--brand-blue) calc(0.2 * 100%), transparent);
+}
+
+.selection\:bg-brandBlue\/20::selection{
+  background-color: color-mix(in srgb, var(--brand-blue) calc(0.2 * 100%), transparent);
 }
 
 .selection\:bg-brandBlue\/30::-moz-selection{
@@ -5608,16 +5573,6 @@ html.dark,
   background-color: rgb(5 150 105 / 0.3);
 }
 
-.hover\:bg-gray-100:hover{
-  --tw-bg-opacity: 1;
-  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
-}
-
-.hover\:bg-gray-50:hover{
-  --tw-bg-opacity: 1;
-  background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
-}
-
 .hover\:bg-green-500:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(34 197 94 / var(--tw-bg-opacity, 1));
@@ -5681,6 +5636,11 @@ html.dark,
 
 .hover\:bg-sky-500\/20:hover{
   background-color: rgb(14 165 233 / 0.2);
+}
+
+.hover\:bg-surface:hover{
+  --tw-bg-opacity: 1;
+  background-color: color-mix(in srgb, var(--bg-card) calc(var(--tw-bg-opacity, 1) * 100%), transparent);
 }
 
 .hover\:bg-teal-500\/20:hover{

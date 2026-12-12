@@ -90,7 +90,7 @@
         }
     </style>
 </head>
-<body class="bg-background text-secondaryText font-sans antialiased selection:bg-[#00FF94]/30 selection:text-primaryText relative overflow-x-hidden">
+<body class="bg-background text-secondaryText font-sans antialiased selection:bg-brandBlue/20 selection:text-primaryText relative overflow-x-hidden">
 
     <!-- Header Inheritance -->
     {% include 'brand/header.html' %}
@@ -99,26 +99,24 @@
     <main class="relative z-10 pt-28 sm:pt-36 pb-24 space-y-14">
 
         <!-- Hero Section -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gray-100 border border-borderLight max-w-full">
-                <span class="eyebrow text-[11px] sm:text-xs break-words text-center">Teklora Product Ecosystem & Roadmap</span>
-            </div>
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <span class="eyebrow block text-[11px] sm:text-xs break-words">Teklora Product Ecosystem & Roadmap</span>
 
-            <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight product-hero-title max-w-4xl mx-auto break-words">
+            <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight product-hero-title max-w-4xl break-words">
                 Engineering Impact: <br class="hidden sm:inline" />
                 <span class="text-brandBlue">Deployed Platforms & Spatial Vision.</span>
             </h1>
 
-            <p class="text-sm sm:text-base md:text-lg text-secondaryText leading-relaxed max-w-3xl mx-auto font-medium break-words px-2">
+            <p class="text-sm sm:text-base md:text-lg text-secondaryText leading-relaxed max-w-3xl font-medium break-words px-2">
                 Explore our live SaaS solutions, active conversational commerce engines, and futuristic 3D spatial operating systems.
             </p>
 
             <!-- Quick Filter Bar -->
-            <div class="flex flex-wrap justify-center gap-2 pt-2">
-                <button type="button" onclick="filterPhase('all')" id="btn-all" class="phase-tab active px-3 sm:px-4 py-2.5 sm:py-2 min-h-[44px] rounded-xl border border-borderLight bg-gray-100 text-xs sm:text-xs font-bold text-primaryText text-center break-words">
+            <div class="flex flex-wrap justify-start gap-2 pt-2">
+                <button type="button" onclick="filterPhase('all')" id="btn-all" class="phase-tab active px-3 sm:px-4 py-2.5 sm:py-2 min-h-[44px] rounded-xl border border-borderLight bg-surface text-xs sm:text-xs font-bold text-primaryText text-center break-words">
                     <i class="fas fa-layer-group text-brandBlue mr-1.5"></i> All Products ({{ total }})
                 </button>
-{% for group in groups %}                <button type="button" onclick="filterPhase('{{ group.key }}')" id="btn-{{ group.key }}" class="phase-tab px-3 sm:px-4 py-2.5 sm:py-2 min-h-[44px] rounded-xl border border-borderLight bg-gray-100 text-xs sm:text-xs font-bold text-secondaryText text-center break-words">
+{% for group in groups %}                <button type="button" onclick="filterPhase('{{ group.key }}')" id="btn-{{ group.key }}" class="phase-tab px-3 sm:px-4 py-2.5 sm:py-2 min-h-[44px] rounded-xl border border-borderLight bg-surface text-xs sm:text-xs font-bold text-secondaryText text-center break-words">
                     {% if group.icon %}<i class="{{ group.icon }} mr-1.5"></i>{% endif %}{{ group.tab_label }} ({{ group.count }})
                 </button>
 {% endfor %}
@@ -169,7 +167,7 @@
                     <!-- Vision & Problem/Solution Specs Grid -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
 {% for note in product.notes.all %}
-                        <div class="p-4 sm:p-5 rounded-lg bg-gray-50 border border-borderLight space-y-2 min-w-0">
+                        <div class="p-4 sm:p-5 rounded-lg bg-surface border border-borderLight space-y-2 min-w-0">
                             <h4 style="color:{{ note.color|default:product.accent }}" class="text-xs font-bold uppercase tracking-wider flex items-start gap-2 break-words">
                                 <i class="{{ note.icon }} shrink-0 mt-0.5"></i> <span class="break-words">{{ note.heading }}</span>
                             </h4>
@@ -212,7 +210,7 @@
 {% if product.card_features %}
                             <ul class="space-y-2.5 text-xs text-secondaryText">
 {% for feature in product.card_features %}
-                                <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.02] border border-gray-200 min-w-0">
+                                <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.02] border border-borderLight min-w-0">
                                     <i class="{{ feature.icon }} accent-text mt-0.5 shrink-0"></i>
                                     <span class="min-w-0 flex-1 break-words leading-relaxed"><strong>{{ feature.label }}:</strong> {{ feature.text }}</span>
                                 </li>
@@ -232,7 +230,7 @@
                             <h4 class="text-xs font-bold {% if product.style_overrides.chart_heading_accent %}accent-text{% else %}text-primaryText{% endif %} uppercase tracking-wider flex items-center gap-2 break-words">
                                 <i class="{{ product.chart_icon }}{% if not product.style_overrides.chart_heading_accent %} accent-text{% endif %} shrink-0"></i> <span class="break-words">{{ product.chart_heading }}</span>
                             </h4>
-                            <div class="p-3 sm:p-4 rounded-lg bg-surface border border-gray-200 flex items-center justify-center overflow-hidden">
+                            <div class="p-3 sm:p-4 rounded-lg bg-surface border border-borderLight flex items-center justify-center overflow-hidden">
                                 <canvas id="chart-{{ product.slug }}" class="max-h-[200px] w-full"></canvas>
                             </div>
                         </div>
