@@ -239,7 +239,7 @@ html.dark,
     width: 100%;
     z-index: 1000;
     box-sizing: border-box;
-    padding: 1rem 1.5rem;
+    padding: 0.5rem 1.5rem;
     background-color: var(--bg-primary);
     border-bottom: 1px solid var(--border-color);
   }
@@ -252,7 +252,7 @@ html.dark,
     max-width: 1280px;
     width: 100%;
     margin: 0 auto;
-    padding: 1.25rem 2rem;
+    padding: 0.25rem 0.5rem;
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -268,15 +268,15 @@ html.dark,
   }
 
   .logo-container .logo {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     object-fit: contain;
-    border-radius: 8px;
+    border-radius: 6px;
     flex-shrink: 0;
   }
 
   .logo-container .brand {
-    font-size: 1.35rem;
+    font-size: 1.2rem;
     font-weight: 800;
     color: var(--text-primary);
     letter-spacing: -0.03em;
@@ -298,11 +298,11 @@ html.dark,
     position: relative;
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 40px;
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
-    padding: 0.6rem 1rem;
+    padding: 0.4rem 0.85rem;
     border-radius: 6px;
     cursor: pointer;
     background-color: transparent;
