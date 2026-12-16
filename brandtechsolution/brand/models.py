@@ -199,7 +199,7 @@ def default_capability_cards():
             "title": "AI Solutions & Agentic Mesh",
             "description": "Multi-agent network orchestration, pgvector similarity search, and automated research compilation engines that accelerate operations 10x.",
             "technologies": [
-                {"label": "Gemini 3.6", "icon": "fas fa-robot"},
+                {"label": "LLM APIs", "icon": "fas fa-robot"},
                 {"label": "pgvector", "icon": "fas fa-database"},
                 {"label": "LangGraph", "icon": "fas fa-project-diagram"},
             ],
