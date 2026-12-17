@@ -97,6 +97,47 @@ class SiteContentFormTests(SimpleTestCase):
             "label": "Projects launched",
         })
 
+    def test_parses_custom_products_page_copy_and_phase_bands(self):
+        data = self.make_form_data()
+        data["products_label"] = "Our Ecosystem"
+        data["products_title_before"] = "Products That"
+        data["products_title_highlight"] = "Ship and Scale"
+        data["products_description"] = "Custom intro copy."
+        data["products_all_label"] = "Everything"
+        data["products_cta_heading"] = "Work With Us"
+        lines = data["products_phases_text"].splitlines()
+        lines[0] = "Launched | Phase One Live | #112233 | fas fa-check |"
+        lines[1] = "In Flight | Phase Two Building | #445566 | fas fa-bolt | animate-ping"
+        lines[2] = "Roadmap | Phase Three Future | #778899 | fas fa-rocket |"
+        data["products_phases_text"] = "\n".join(lines)
+
+        form = SiteContentForm(data=data, instance=SiteContent())
+
+        self.assertTrue(form.is_valid(), form.errors)
+        content = form.save(commit=False)
+        self.assertEqual(content.products_label, "Our Ecosystem")
+        self.assertEqual(content.products_cta_heading, "Work With Us")
+        self.assertEqual(
+            content.products_phases["completed"],
+            {
+                "tab_label": "Launched",
+                "heading": "Phase One Live",
+                "dot": "#112233",
+                "icon": "fas fa-check",
+                "dot_animation": "",
+            },
+        )
+        self.assertEqual(content.products_phases["active"]["dot_animation"], "animate-ping")
+
+    def test_rejects_malformed_products_phase_colours(self):
+        data = self.make_form_data()
+        lines = data["products_phases_text"].splitlines()
+        lines[0] = "Launched | Phase One Live | red | fas fa-check |"
+        data["products_phases_text"] = "\n".join(lines)
+        form = SiteContentForm(data=data, instance=SiteContent())
+        self.assertFalse(form.is_valid())
+        self.assertIn("products_phases_text", form.errors)
+
     def test_rejects_unsafe_card_image_urls(self):
         data = self.make_form_data()
         first_card = data["capability_cards_text"].splitlines()

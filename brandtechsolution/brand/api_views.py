@@ -35,6 +35,16 @@ def can_view_drafts(request):
     return user.is_authenticated and user.is_staff and user.has_perm('staff.manage_blog')
 
 
+def can_manage_projects(request):
+    """Whether the request is allowed to see GitHub-derived project data.
+
+    Commit history, README content and sync metadata are staff-only; public
+    responses omit them entirely.
+    """
+    user = request.user
+    return user.is_authenticated and user.is_staff and user.has_perm('staff.manage_projects')
+
+
 # Helper to parse FormData or JSON
 def get_data(request):
     if request.content_type == 'application/json':
@@ -423,34 +433,36 @@ def replace_showcase_children(project, post):
 def project_list(request):
     if request.method == "GET":
         projects = Project.objects.all().order_by('-created_at')
-        # Include GitHub-specific fields alongside standard ones
         projects = projects.prefetch_related('gallery', 'features', 'notes')
         
         # Add pagination support
         paginated_projects, pagination_meta = paginate_queryset(projects, request, page_size=20)
-        
-        # Build response using list comprehension for better performance
-        data = [
-            {
+        show_github_data = can_manage_projects(request)
+
+        data = []
+        for p in paginated_projects:
+            row = {
                 'id': p.id,
                 'title': p.title,
                 'short_description': p.short_description,
                 'description': p.description,
                 'project_url': p.project_url,
                 'github_url': p.github_url,
-                'github_repo_id': p.github_repo_id,
                 'image': p.image.url if p.image else None,
                 'video_url': p.video_url,
                 'video_file': p.video_file.url if p.video_file else None,
-                'is_github_synced': p.is_github_synced,
-                'commit_count': p.commit_count,
-                'github_role': p.github_role,
-                'last_synced_at': p.last_synced_at.isoformat() if p.last_synced_at else None,
-                'has_readme': bool(p.readme_content),
                 **serialize_showcase(p),
             }
-            for p in paginated_projects
-        ]
+            if show_github_data:
+                row.update({
+                    'github_repo_id': p.github_repo_id,
+                    'is_github_synced': p.is_github_synced,
+                    'commit_count': p.commit_count,
+                    'github_role': p.github_role,
+                    'last_synced_at': p.last_synced_at.isoformat() if p.last_synced_at else None,
+                    'has_readme': bool(p.readme_content),
+                })
+            data.append(row)
         
         return JsonResponse({'results': data, 'pagination': pagination_meta}, safe=False)
     
@@ -503,22 +515,23 @@ def project_detail(request, pk):
             'description': project.description,
             'project_url': project.project_url,
             'github_url': project.github_url,
-            'github_repo_id': project.github_repo_id,
             'image': project.image.url if project.image else None,
             'video_url': project.video_url,
             'video_file': project.video_file.url if project.video_file else None,
-            'is_github_synced': project.is_github_synced,
-            'commit_count': project.commit_count,
-            'github_role': project.github_role,
-            'last_synced_at': project.last_synced_at.isoformat() if project.last_synced_at else None,
-            'readme_content': project.readme_content,
-            # Sanitised server-side (nh3 allowlist, same as the detail
-            # page) so the public /projects/ modal never has to render
-            # raw README HTML client-side. readme_content stays for the
-            # staff panel, which renders it in an authenticated context.
-            'readme_html': render_markdown(project.readme_content or ''),
             **serialize_showcase(project),
         }
+        if can_manage_projects(request):
+            data.update({
+                'github_repo_id': project.github_repo_id,
+                'is_github_synced': project.is_github_synced,
+                'commit_count': project.commit_count,
+                'github_role': project.github_role,
+                'last_synced_at': project.last_synced_at.isoformat() if project.last_synced_at else None,
+                'readme_content': project.readme_content,
+                # Sanitised server-side (nh3 allowlist) so the staff panel
+                # never has to render raw README markdown as HTML.
+                'readme_html': render_markdown(project.readme_content or ''),
+            })
         return JsonResponse(data)
 
     if request.method == "POST" or request.method == "PUT":
@@ -647,14 +660,17 @@ def project_commits(request, pk):
     """
     Returns last 10 commits for a GitHub-synced project.
 
-    Always served from saved data. Refreshes use the protected POST endpoint;
-    a query string on this public route cannot force upstream requests.
+    Staff-only (manage_projects): public project pages no longer expose
+    commit history. Always served from saved data; refreshes use the
+    protected POST endpoint.
     """
+    denied = capability_required_json(request, 'manage_projects')
+    if denied:
+        return denied
     project = get_object_or_404(Project, pk=pk)
     if not project.is_github_synced or not project.github_repo_id:
         return JsonResponse({'error': 'This project is not linked to GitHub.'}, status=400)
     from .github_cache import cached_commits
-    # Query strings on this public endpoint can never request upstream work.
     return JsonResponse(cached_commits(project))
 
 

@@ -5,7 +5,7 @@ from django import forms
 from django.conf import settings
 from django.core.files.uploadedfile import UploadedFile
 
-from .models import Career, PartnerOrganisation, PartnershipType, SiteContent
+from .models import Career, PartnerOrganisation, PartnershipType, SiteContent, default_products_phases
 
 
 def _safe_content_url(value, line_number):
@@ -174,6 +174,16 @@ class SiteContentForm(forms.ModelForm):
         widget=forms.Textarea(attrs={"rows": 4}),
         help_text="Keep four lines in order: Numeric target | Label. Satisfaction is displayed as a percentage.",
     )
+    products_phases_text = forms.CharField(
+        label="Product phase bands",
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 3}),
+        help_text=(
+            "Keep three lines in order: Completed, Active, Future. Each line: "
+            "Tab label | Group heading | Dot colour (#RRGGBB) | Icon class | "
+            "Animation class (blank, animate-ping, animate-pulse)."
+        ),
+    )
 
     class Meta:
         model = SiteContent
@@ -232,6 +242,16 @@ class SiteContentForm(forms.ModelForm):
             "impact_label",
             "impact_heading",
             "impact_stats_text",
+            "products_label",
+            "products_title_before",
+            "products_title_highlight",
+            "products_description",
+            "products_all_label",
+            "products_phases_text",
+            "products_cta_heading",
+            "products_cta_description",
+            "products_cta_primary_label",
+            "products_cta_secondary_label",
         ]
         labels = {
             "brand_name": "Brand name",
@@ -246,6 +266,15 @@ class SiteContentForm(forms.ModelForm):
             "hero_secondary_url": "Secondary button URL",
             "hero_image_url": "Hero image URL or site path",
             "flagship_project": "Homepage flagship project",
+            "products_label": "Products page · Eyebrow",
+            "products_title_before": "Products page · Headline before highlight",
+            "products_title_highlight": "Products page · Highlighted headline",
+            "products_description": "Products page · Intro text",
+            "products_all_label": "Products page · All-products filter label",
+            "products_cta_heading": "Products page · Closing CTA heading",
+            "products_cta_description": "Products page · Closing CTA text",
+            "products_cta_primary_label": "Products page · Closing CTA primary button",
+            "products_cta_secondary_label": "Products page · Closing CTA secondary button",
         }
         help_texts = {
             "logo_url": "Use a path such as /static/brand/images/logo.png or an https:// image URL.",
@@ -291,6 +320,9 @@ class SiteContentForm(forms.ModelForm):
                 "impact_stats_text": self._format_records(
                     content.impact_stats, ("value", "label")
                 ),
+                "products_phases_text": self._format_products_phases(
+                    content.products_phases
+                ),
             })
         self.groups = [
             ("Header", [self[name] for name in ["brand_name", "logo_url", "header_links_text", "header_cta_label", "header_cta_url"]]),
@@ -306,6 +338,12 @@ class SiteContentForm(forms.ModelForm):
             ("Landing page · Why Teklora", [self[name] for name in ["why_label", "why_heading", "why_cards_text"]]),
             ("Landing page · Engineering journey", [self[name] for name in ["journey_label", "journey_heading", "journey_description", "journey_transparency_label", "journey_steps_text"]]),
             ("Landing page · Impact", [self[name] for name in ["impact_label", "impact_heading", "impact_stats_text"]]),
+            ("Products page · Hero and closing CTA", [self[name] for name in [
+                "products_label", "products_title_before", "products_title_highlight",
+                "products_description", "products_all_label", "products_phases_text",
+                "products_cta_heading", "products_cta_description",
+                "products_cta_primary_label", "products_cta_secondary_label",
+            ]]),
         ]
         for field in self.fields.values():
             field.widget.attrs.setdefault(
@@ -353,6 +391,22 @@ class SiteContentForm(forms.ModelForm):
             for tab in tabs
             if isinstance(tab, dict)
         )
+
+    @staticmethod
+    def _format_products_phases(phases):
+        defaults = default_products_phases()
+        if not isinstance(phases, dict):
+            phases = {}
+        rows = []
+        for key in ("completed", "active", "future"):
+            cfg = {**defaults[key], **(phases.get(key) or {})}
+            rows.append(
+                " | ".join(
+                    str(cfg.get(field, ""))
+                    for field in ("tab_label", "heading", "dot", "icon", "dot_animation")
+                )
+            )
+        return "\n".join(rows)
 
     @staticmethod
     def _format_records(records, keys, *, list_keys=()):
@@ -599,6 +653,37 @@ class SiteContentForm(forms.ModelForm):
             stats.append({"key": key, "value": int(parts[0]), "label": parts[1]})
         return stats
 
+    def clean_products_phases_text(self):
+        rows = _content_rows(
+            self.cleaned_data["products_phases_text"],
+            5,
+            "Tab label | Group heading | Dot colour | Icon class | Animation class",
+        )
+        self._require_row_count(rows, 3, "product page phase bands")
+        phases = {}
+        for (line_number, parts), key in zip(rows, ("completed", "active", "future")):
+            tab_label, heading, dot, icon, animation = parts
+            if not tab_label or not heading:
+                raise forms.ValidationError(
+                    f"Line {line_number}: each phase needs a tab label and a group heading."
+                )
+            if not re.fullmatch(r"#[0-9A-Fa-f]{6}", dot):
+                raise forms.ValidationError(
+                    f"Line {line_number}: use a six-digit hex dot colour such as #00FF94."
+                )
+            if animation and not re.fullmatch(r"animate-[a-z-]+", animation):
+                raise forms.ValidationError(
+                    f"Line {line_number}: the animation must be blank or a Tailwind animate-* class."
+                )
+            phases[key] = {
+                "tab_label": tab_label,
+                "heading": heading,
+                "dot": dot,
+                "icon": _validate_icon_class(icon, line_number),
+                "dot_animation": animation,
+            }
+        return phases
+
     def clean_logo_url(self):
         return _safe_image_url(self.cleaned_data["logo_url"])
 
@@ -643,6 +728,7 @@ class SiteContentForm(forms.ModelForm):
         instance.why_cards = self.cleaned_data["why_cards_text"]
         instance.journey_steps = self.cleaned_data["journey_steps_text"]
         instance.impact_stats = self.cleaned_data["impact_stats_text"]
+        instance.products_phases = self.cleaned_data["products_phases_text"]
         if commit:
             instance.save()
         return instance

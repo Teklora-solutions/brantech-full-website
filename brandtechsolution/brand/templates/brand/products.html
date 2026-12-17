@@ -100,21 +100,21 @@
 
         <!-- Hero Section -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <span class="eyebrow block text-[11px] sm:text-xs break-words">Teklora Product Ecosystem & Roadmap</span>
+            <span class="eyebrow block text-[11px] sm:text-xs break-words">{{ site_content.products_label }}</span>
 
             <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight product-hero-title max-w-4xl break-words">
-                Engineering Impact: <br class="hidden sm:inline" />
-                <span class="text-brandBlue">Deployed Platforms & Spatial Vision.</span>
+                {{ site_content.products_title_before }} <br class="hidden sm:inline" />
+                <span class="text-brandBlue">{{ site_content.products_title_highlight }}</span>
             </h1>
 
             <p class="text-sm sm:text-base md:text-lg text-secondaryText leading-relaxed max-w-3xl font-medium break-words px-2">
-                Explore our live SaaS solutions, active conversational commerce engines, and futuristic 3D spatial operating systems.
+                {{ site_content.products_description }}
             </p>
 
             <!-- Quick Filter Bar -->
             <div class="flex flex-wrap justify-start gap-2 pt-2">
                 <button type="button" onclick="filterPhase('all')" id="btn-all" class="phase-tab active px-3 sm:px-4 py-2.5 sm:py-2 min-h-[44px] rounded-xl border border-borderLight bg-surface text-xs sm:text-xs font-bold text-primaryText text-center break-words">
-                    <i class="fas fa-layer-group text-brandBlue mr-1.5"></i> All Products ({{ total }})
+                    <i class="fas fa-layer-group text-brandBlue mr-1.5"></i> {{ site_content.products_all_label }} ({{ total }})
                 </button>
 {% for group in groups %}                <button type="button" onclick="filterPhase('{{ group.key }}')" id="btn-{{ group.key }}" class="phase-tab px-3 sm:px-4 py-2.5 sm:py-2 min-h-[44px] rounded-xl border border-borderLight bg-surface text-xs sm:text-xs font-bold text-secondaryText text-center break-words">
                     {% if group.icon %}<i class="{{ group.icon }} mr-1.5"></i>{% endif %}{{ group.tab_label }} ({{ group.count }})
@@ -244,17 +244,17 @@
             <!-- Bottom CTA Banner -->
             <section class="flat-card p-6 sm:p-10 md:p-12 rounded-lg sm:rounded-xl border border-borderLight text-center space-y-6">
                 <h2 class="text-xl sm:text-3xl md:text-4xl font-bold text-primaryText font-heading max-w-2xl mx-auto break-words leading-tight">
-                    Partner With Teklora on Custom Engineering Projects
+                    {{ site_content.products_cta_heading }}
                 </h2>
-                <p class="text-xs sm:text-sm text-secondaryText max-w-xl mx-auto break-words leading-relaxed">
-                    Whether you need a full-scale SaaS platform, custom WhatsApp automation, or spatial software, our team delivers.
+                <p class="text-xs sm:text-sm text-secondaryText max-w-2xl mx-auto break-words leading-relaxed">
+                    {{ site_content.products_cta_description }}
                 </p>
                 <div class="flex flex-wrap justify-center gap-3 sm:gap-4 pt-2">
                     <a href="{% url 'contacts' %}#book" class="btn-primary py-3 px-6 text-xs font-bold w-full sm:w-auto text-center break-words">
-                        Book Strategy Consultation
+                        {{ site_content.products_cta_primary_label }}
                     </a>
                     <a href="{% url 'solutions' %}" class="btn-secondary py-3 px-6 text-xs font-bold w-full sm:w-auto text-center break-words">
-                        Explore Sector Solutions
+                        {{ site_content.products_cta_secondary_label }}
                     </a>
                 </div>
             </section>

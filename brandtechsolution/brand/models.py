@@ -377,6 +377,37 @@ def default_impact_stats():
     ]
 
 
+def default_products_phases():
+    """Editable labels/chrome for the three /products/ phase bands.
+
+    Keys are the fixed Project.PHASE_* values; only the copy, icon, dot
+    colour and animation are editable from Site Content.
+    """
+    return {
+        "completed": {
+            "tab_label": "Completed & Live",
+            "heading": "Phase 1: Completed & Live Deployed Products",
+            "icon": "fas fa-check-circle text-emerald-500",
+            "dot": "#00FF94",
+            "dot_animation": "",
+        },
+        "active": {
+            "tab_label": "Active Development",
+            "heading": "Phase 2: Active In-Development Products",
+            "icon": "fas fa-bolt text-amber-500",
+            "dot": "#25D366",
+            "dot_animation": "animate-ping",
+        },
+        "future": {
+            "tab_label": "Future Vision: HoloDesk OS",
+            "heading": "Phase 3: Future Vision & Architecture Specs",
+            "icon": "fas fa-rocket text-sky-400",
+            "dot": "#38BDF8",
+            "dot_animation": "animate-pulse",
+        },
+    }
+
+
 class SiteContent(models.Model):
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
 
@@ -497,6 +528,38 @@ class SiteContent(models.Model):
         max_length=200, default="Our Track Record Across Africa"
     )
     impact_stats = models.JSONField(default=default_impact_stats)
+
+    # /products/ page copy and phase-band chrome. Previously static text
+    # in products.html and constants on Project; kept here so the page's
+    # heading, intro, phase labels and closing CTA are editable in the
+    # admin panel. Phase bands are keyed by the Project.PHASE_* values.
+    products_label = models.CharField(
+        max_length=120, default="Teklora Product Ecosystem & Roadmap"
+    )
+    products_title_before = models.CharField(
+        max_length=180, default="Engineering Impact:"
+    )
+    products_title_highlight = models.CharField(
+        max_length=180, default="Deployed Platforms & Spatial Vision."
+    )
+    products_description = models.TextField(
+        default="Explore our live SaaS solutions, active conversational commerce engines, and futuristic 3D spatial operating systems."
+    )
+    products_all_label = models.CharField(max_length=60, default="All Products")
+    products_phases = models.JSONField(default=default_products_phases)
+    products_cta_heading = models.CharField(
+        max_length=200,
+        default="Partner With Teklora on Custom Engineering Projects",
+    )
+    products_cta_description = models.TextField(
+        default="Whether you need a full-scale SaaS platform, custom WhatsApp automation, or spatial software, our team delivers."
+    )
+    products_cta_primary_label = models.CharField(
+        max_length=100, default="Book Strategy Consultation"
+    )
+    products_cta_secondary_label = models.CharField(
+        max_length=100, default="Explore Sector Solutions"
+    )
 
     class Meta:
         verbose_name = "site content"

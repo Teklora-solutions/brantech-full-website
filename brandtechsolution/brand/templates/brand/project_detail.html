@@ -11,7 +11,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <link rel="stylesheet" href="{% static 'brand/css/app.css' %}">
 
   <style>
@@ -500,15 +499,6 @@
     <div class="hero-inner">
       <a href="/projects/" class="back-link"><i class="fas fa-arrow-left"></i> All Projects</a>
 
-      <div class="hero-badges">
-        {% if project.is_github_synced %}
-          <span class="badge badge-github"><i class="fab fa-github"></i>{{ project.github_role|default:"GitHub" }}</span>
-        {% endif %}
-        {% if not project.is_github_synced %}
-          <span class="badge badge-gray"><i class="fas fa-folder"></i>Manual</span>
-        {% endif %}
-      </div>
-
       <h1 class="hero-title">{{ project.title }}</h1>
       <p class="hero-desc">{{ project.short_description|default:project.description|truncatechars:200 }}</p>
 
@@ -527,58 +517,13 @@
     </div>
   </div>
 
-  <!-- Stats bar (only for GitHub projects) -->
-  {% if project.is_github_synced %}
-  <div class="stats-bar">
-    {% if project.commit_count is not None %}
-    <div class="stat-item">
-      <span class="stat-value"><span class="accent">{{ project.commit_count }}</span></span>
-      <span class="stat-label">Total Commits</span>
-    </div>
-    {% endif %}
-    <div class="stat-item">
-      <span class="stat-value">10</span>
-      <span class="stat-label">Recent Shown</span>
-    </div>
-  </div>
-  {% endif %}
-
   <!-- Main layout -->
   <div class="page-body">
     <main>
-
-      <!-- README -->
-      {% if project.readme_content %}
-      <div id="readmePanel">
-        <p class="section-label"><i class="fab fa-readme"></i>README</p>
-        <textarea id="readmeRaw" style="display:none">{{ project.readme_content }}</textarea>
-        <div class="readme-body" id="readmeBody"></div>
+      <div id="projectDescription">
+        <p class="section-label"><i class="fas fa-align-left"></i>About this project</p>
+        <div class="readme-body">{{ project.description|linebreaks }}</div>
       </div>
-      {% else %}
-      <div class="no-content">
-        <i class="fas fa-file-alt" style="font-size:1.5rem;margin-bottom:.5rem;display:block;opacity:.4"></i>
-        No README found for this project.
-        {% if project.is_github_synced %}
-        <br><span style="opacity:.65;font-size:.82rem">Re-sync this repo from the <a href="/admin-panel/" style="color:var(--blue);text-decoration:underline">GitHub Manager</a> to pull the latest README.</span>
-        {% else %}
-        <br><span style="opacity:.65;font-size:.82rem">Add a description manually in the admin panel.</span>
-        {% endif %}
-      </div>
-      {% endif %}
-
-      <!-- Commits (GitHub only) -->
-      {% if project.is_github_synced %}
-      <div id="commitsSection">
-        <p class="section-label"><i class="fas fa-code-branch"></i>Recent Commits</p>
-        <div id="commitsList">
-          <div class="loading-state">
-            <i class="fas fa-spinner fa-spin"></i>
-            <p>Fetching latest commits...</p>
-          </div>
-        </div>
-      </div>
-      {% endif %}
-
     </main>
 
     <!-- Sidebar -->
@@ -603,28 +548,6 @@
       <div class="sidebar-card">
         <h3>Project Info</h3>
         <div class="meta-row">
-          <span>Status</span>
-          <span>{% if project.is_github_synced %}GitHub Synced{% else %}Manual{% endif %}</span>
-        </div>
-        {% if project.github_role %}
-        <div class="meta-row">
-          <span>Role</span>
-          <span>{{ project.github_role|capfirst }}</span>
-        </div>
-        {% endif %}
-        {% if project.commit_count is not None and project.is_github_synced %}
-        <div class="meta-row">
-          <span>Commits</span>
-          <span>{{ project.commit_count }}</span>
-        </div>
-        {% endif %}
-        {% if project.last_synced_at %}
-        <div class="meta-row">
-          <span>Last Sync</span>
-          <span>{{ project.last_synced_at|date:"M d, Y" }}</span>
-        </div>
-        {% endif %}
-        <div class="meta-row">
           <span>Added</span>
           <span>{{ project.created_at|date:"M d, Y" }}</span>
         </div>
@@ -633,59 +556,5 @@
   </div>
 
   {% include 'brand/footer.html' %}
-
-  <script>
-    // ─── Render README ─────────────────────────────────────
-    const readmeBody = document.getElementById('readmeBody');
-    if (readmeBody) {
-      const rawEl = document.getElementById('readmeRaw');
-      if (rawEl) readmeBody.innerHTML = marked.parse(rawEl.value);
-    }
-
-    // ─── Fetch & render commits ───────────────────────────
-    {% if project.is_github_synced %}
-    const commitsList = document.getElementById('commitsList');
-
-    function timeAgo(isoDate) {
-      if (!isoDate) return '—';
-      const diff = (Date.now() - new Date(isoDate)) / 1000;
-      if (diff < 60)       return 'just now';
-      if (diff < 3600)     return Math.floor(diff / 60) + 'm ago';
-      if (diff < 86400)    return Math.floor(diff / 3600) + 'h ago';
-      if (diff < 2592000)  return Math.floor(diff / 86400) + 'd ago';
-      return new Date(isoDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    }
-
-    fetch('/api/projects/{{ project.pk }}/commits/')
-      .then(r => r.json())
-      .then(data => {
-        if (!data.success || !data.commits.length) {
-          commitsList.innerHTML = '<div class="no-content">No commits found.</div>';
-          return;
-        }
-        commitsList.innerHTML = `<div class="commit-timeline">${
-          data.commits.map((c, i) => `
-            <div class="commit-item" style="animation-delay:${i * 50}ms">
-              <div class="commit-dot"><i class="fas fa-code-commit"></i></div>
-              <div class="commit-body">
-                <p class="commit-message">${c.message}</p>
-                <div class="commit-meta">
-                  <span class="commit-sha">${c.sha}</span>
-                  <span class="commit-author"><i class="fas fa-user" style="margin-right:.3rem;opacity:.5"></i>${c.author}</span>
-                  <span class="commit-date">${timeAgo(c.date)}</span>
-                  <div class="commit-stats">
-                    <span class="stat-pill files"><i class="fas fa-file-code"></i>${c.files_touched} files</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          `).join('')
-        }</div>`;
-      })
-      .catch(() => {
-        commitsList.innerHTML = '<div class="no-content">Could not load commits at this time.</div>';
-      });
-    {% endif %}
-  </script>
 </body>
 </html>

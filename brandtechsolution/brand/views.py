@@ -21,7 +21,11 @@ from brandtechsolution import turnstile
 from brandtechsolution.ratelimit import client_ip as _client_ip, rate_limited as _rate_limited
 from . import login_throttle
 from staff.context_processors import held_capabilities
-from .models import BlogPost, BlogLike, BlogComment, Project, SiteContent, Career, PartnershipType, PartnerOrganisation, careers_address
+from .models import (
+    SITE_CONTENT_CACHE_KEY, BlogPost, BlogLike, BlogComment, Project, SiteContent,
+    Career, PartnershipType, PartnerOrganisation, careers_address,
+    default_products_phases,
+)
 from .forms import CareerForm, PartnerOrganisationForm, PartnershipTypeForm, SiteContentForm
 from .markdown_utils import render_markdown
 
@@ -127,19 +131,29 @@ def products(request):
         .prefetch_related('gallery', 'features', 'notes')
     )
 
+    content = cache.get_or_set(
+        SITE_CONTENT_CACHE_KEY,
+        lambda: SiteContent.objects.filter(pk=1).first() or SiteContent(),
+        timeout=60,
+    )
+    phase_defaults = default_products_phases()
+    phase_overrides = (
+        content.products_phases if isinstance(content.products_phases, dict) else {}
+    )
+
     groups = []
     for key, _label in Project.PHASE_CHOICES:
         items = [p for p in showcase if p.phase == key]
         if not items:
             continue
-        dot_color, dot_animation = Project.PHASE_DOTS[key]
+        phase_cfg = {**phase_defaults.get(key, {}), **(phase_overrides.get(key) or {})}
         groups.append({
             'key': key,
-            'heading': Project.PHASE_GROUP_HEADINGS[key],
-            'dot': dot_color,
-            'dot_animation': dot_animation,
-            'tab_label': Project.PHASE_TAB_LABELS[key],
-            'icon': Project.PHASE_ICONS.get(key, ''),
+            'heading': phase_cfg.get('heading') or Project.PHASE_GROUP_HEADINGS[key],
+            'dot': phase_cfg.get('dot') or Project.PHASE_DOTS[key][0],
+            'dot_animation': phase_cfg.get('dot_animation', Project.PHASE_DOTS[key][1]),
+            'tab_label': phase_cfg.get('tab_label') or Project.PHASE_TAB_LABELS[key],
+            'icon': phase_cfg.get('icon') or Project.PHASE_ICONS.get(key, ''),
             'items': items,
             'count': len(items),
         })

@@ -176,10 +176,12 @@ class ShowcaseApiReadTests(TestCase):
         self.assertEqual(len(payload["features"]), 3)
 
     def test_the_detail_endpoint_sanitises_readme_html(self):
-        """The public /projects/ modal renders readme_html as HTML, so the
-        server must strip scripts/handlers the way render_markdown does
-        for the detail page -- raw marked.parse() output must never be
-        the contract."""
+        """The staff panel renders readme_html as HTML, so the server must
+        strip scripts/handlers the way render_markdown does -- raw
+        marked.parse() output must never be the contract."""
+        editor = User.objects.create_user("readme-editor", password="pw", is_staff=True)
+        editor.user_permissions.add(Permission.objects.get(codename="manage_projects"))
+        self.client.force_login(editor)
         project = Project.objects.get(slug="edushare")
         project.readme_content = (
             '# Title\n\n**bold** <span onclick="evil()">x</span> <script>alert(1)</script>\n\n[link](javascript:alert(1))'
@@ -192,6 +194,92 @@ class ShowcaseApiReadTests(TestCase):
         self.assertNotIn("<script", html)
         self.assertNotIn("onclick", html)
         self.assertNotIn("javascript:", html)
+
+    def test_the_public_detail_endpoint_withholds_github_data(self):
+        project = Project.objects.get(slug="edushare")
+        project.readme_content = "# Private readme"
+        project.commit_count = 42
+        project.github_role = "owner"
+        project.is_github_synced = True
+        project.save(update_fields=["readme_content", "commit_count", "github_role", "is_github_synced"])
+        payload = json.loads(self.client.get(f"/api/projects/{project.pk}/").content)
+        for field in (
+            "readme_content", "readme_html", "commit_count", "github_role",
+            "is_github_synced", "last_synced_at", "github_repo_id",
+        ):
+            with self.subTest(field=field):
+                self.assertNotIn(field, payload)
+
+    def test_the_public_list_endpoint_withholds_github_data(self):
+        project = Project.objects.get(slug="edushare")
+        project.commit_count = 42
+        project.is_github_synced = True
+        project.save(update_fields=["commit_count", "is_github_synced"])
+        payload = json.loads(self.client.get("/api/projects/").content)
+        row = next(p for p in payload["results"] if p["slug"] == "edushare")
+        for field in (
+            "commit_count", "github_role", "is_github_synced",
+            "last_synced_at", "has_readme", "github_repo_id",
+        ):
+            with self.subTest(field=field):
+                self.assertNotIn(field, row)
+
+    def test_commits_endpoint_is_staff_only(self):
+        project = Project.objects.get(slug="edushare")
+        project.is_github_synced = True
+        project.github_repo_id = 101
+        project.save(update_fields=["is_github_synced", "github_repo_id"])
+        self.assertEqual(
+            self.client.get(f"/api/projects/{project.pk}/commits/").status_code, 401
+        )
+        plain_staff = User.objects.create_user("plain-staff", password="pw", is_staff=True)
+        self.client.force_login(plain_staff)
+        self.assertEqual(
+            self.client.get(f"/api/projects/{project.pk}/commits/").status_code, 403
+        )
+
+    def test_products_page_copy_is_editable_from_site_content(self):
+        from django.core.cache import cache
+        from brand.models import SITE_CONTENT_CACHE_KEY, SiteContent
+        content = SiteContent(pk=1)
+        content.products_label = "Custom Ecosystem Eyebrow"
+        content.products_title_before = "Custom Headline"
+        content.products_title_highlight = "Custom Highlight"
+        content.products_description = "Custom products intro."
+        content.products_all_label = "Everything"
+        phases = content.products_phases
+        phases["completed"]["tab_label"] = "Launched"
+        phases["completed"]["heading"] = "Custom Phase One Heading"
+        content.products_phases = phases
+        content.products_cta_heading = "Custom CTA Heading"
+        content.save()
+        cache.delete(SITE_CONTENT_CACHE_KEY)
+        self.addCleanup(cache.delete, SITE_CONTENT_CACHE_KEY)
+        html = self.client.get("/products/").content.decode()
+        for text in (
+            "Custom Ecosystem Eyebrow", "Custom Headline", "Custom Highlight",
+            "Custom products intro.", "Everything (6)", "Custom Phase One Heading",
+            "Launched", "Custom CTA Heading",
+        ):
+            with self.subTest(text=text):
+                self.assertIn(text, html)
+
+    def test_public_project_pages_do_not_expose_readme_or_commits(self):
+        project = Project.objects.get(slug="edushare")
+        project.readme_content = "SECRET-README-BODY"
+        project.commit_count = 98765
+        project.is_github_synced = True
+        project.github_role = "owner"
+        project.save(update_fields=["readme_content", "commit_count", "is_github_synced", "github_role"])
+        detail_html = self.client.get(f"/projects/{project.pk}/").content.decode()
+        self.assertNotIn("SECRET-README-BODY", detail_html)
+        self.assertNotIn("Recent Commits", detail_html)
+        self.assertNotIn("Total Commits", detail_html)
+        self.assertNotIn("98765", detail_html)
+        list_html = self.client.get("/projects/").content.decode()
+        self.assertNotIn("readme_html", list_html)
+        self.assertNotIn("commit_count", list_html)
+        self.assertNotIn("panelReadme", list_html)
 
 
 class ShowcaseApiWriteTests(TestCase):
