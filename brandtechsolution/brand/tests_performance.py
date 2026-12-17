@@ -169,54 +169,22 @@ class CachingTests(TestCase):
 
 
 class DatabaseIndexTests(TestCase):
-    """Tests to verify database indexes are working."""
-    
-    def test_blogpost_indexes_exist(self):
-        """Verify BlogPost model has expected indexes."""
-        from django.db import connection
-        
-        # Get table indexes
-        with connection.cursor() as cursor:
-            cursor.execute("""
-                SELECT indexname FROM pg_indexes 
-                WHERE tablename = 'brand_blogpost'
-                AND indexname LIKE 'brand_blogpost_%_idx'
-            """)
-            indexes = [row[0] for row in cursor.fetchall()]
-        
-        expected_indexes = [
-            'brand_blogpost_created_idx',
-            'brand_blogpost_updated_idx',
-            'brand_blogpost_featured_idx',
-            'brand_blogpost_category_idx',
-        ]
-        
-        for expected_index in expected_indexes:
-            self.assertIn(expected_index, indexes, 
-                         f"Index {expected_index} not found in database")
-    
-    def test_appointment_indexes_exist(self):
-        """Verify Appointment model has expected indexes."""
-        from django.db import connection
-        
-        with connection.cursor() as cursor:
-            cursor.execute("""
-                SELECT indexname FROM pg_indexes 
-                WHERE tablename = 'appointments_appointment'
-                AND indexname LIKE 'appt_%_idx'
-            """)
-            indexes = [row[0] for row in cursor.fetchall()]
-        
-        expected_indexes = [
-            'appt_date_idx',
-            'appt_status_idx',
-            'appt_date_status_idx',
-            'appt_created_idx',
-        ]
-        
-        for expected_index in expected_indexes:
-            self.assertIn(expected_index, indexes,
-                         f"Index {expected_index} not found in database")
+    """Indexes that exist in the current models.
+
+    The brand.0006 / brand.0008 and appointments.0005 / appointments.0006
+    index sets were added and then removed, so the tests that asserted those
+    index names were checking artifacts that no longer exist. What remains
+    indexed is the field-level db_index on the columns actually filtered.
+    """
+
+    def test_blogpost_status_is_indexed(self):
+        """Public blog queries filter status='published'."""
+        self.assertTrue(BlogPost._meta.get_field('status').db_index)
+
+    def test_appointment_email_is_indexed(self):
+        """Appointment lookups filter on email."""
+        from appointments.models import Appointment
+        self.assertTrue(Appointment._meta.get_field('email').db_index)
 
 
 class PerformanceRegressionTests(TestCase):
@@ -229,17 +197,17 @@ class PerformanceRegressionTests(TestCase):
         """Test that API endpoint returns correct format with pagination."""
         from brand.api_views import post_list
         
-        # Create test posts
+        # Create published test posts - the public endpoint hides drafts
         for i in range(3):
             BlogPost.objects.create(
                 title=f'Test {i}',
                 excerpt=f'Excerpt {i}',
                 content=f'Content {i}',
-                category='Test'
+                category='Test',
+                status='published',
             )
         
-        request = self.factory.get('/api/posts/')
-        response = post_list(request)
+        response = self.client.get('/api/posts/')
         
         self.assertEqual(response.status_code, 200)
         

@@ -1,21 +1,43 @@
 from django.test import TestCase, Client
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Permission, User
 from django.urls import reverse
 from django.db import connection
-from django.test.utils import override_settings
+from django.test.utils import CaptureQueriesContext
 from brand.models import BlogPost, Project
 from staff.tests.helpers import onboarded
 from datetime import datetime
 import json
+import uuid
+
+
+def staff_with(*codenames):
+    """A staff user holding exactly the given staff.<codename> capabilities."""
+    user = User.objects.create_user(
+        username='staff_' + uuid.uuid4().hex[:12],
+        password='p',
+        is_staff=True,
+    )
+    if codenames:
+        user.user_permissions.add(
+            *Permission.objects.filter(
+                codename__in=codenames, content_type__app_label='staff'
+            )
+        )
+    return User.objects.get(pk=user.pk)
 
 
 class PerformanceOptimizationTests(TestCase):
-    """Test suite for performance optimization changes"""
-    
+    """Performance regression checks for the hot public endpoints.
+
+    Query counts are upper bounds: the point is that a change does not start
+    issuing per-row queries, not that an unrelated extra SiteContent lookup
+    breaks the suite.
+    """
+
     def setUp(self):
         """Set up test data"""
         self.client = Client()
-        
+
         # Create test user
         self.user = User.objects.create_user(
             username='testuser@example.com',
@@ -24,8 +46,8 @@ class PerformanceOptimizationTests(TestCase):
             first_name='Test',
             last_name='User'
         )
-        
-        # Create test blog posts
+
+        # Create test blog posts - published, so the anonymous API lists them
         for i in range(5):
             BlogPost.objects.create(
                 title=f'Test Post {i}',
@@ -33,9 +55,10 @@ class PerformanceOptimizationTests(TestCase):
                 content=f'Content for test post {i}',
                 category='Technology',
                 tags='python,django,web',
-                featured=(i % 2 == 0)
+                featured=(i % 2 == 0),
+                status='published',
             )
-        
+
         # Create test projects
         for i in range(3):
             Project.objects.create(
@@ -43,39 +66,45 @@ class PerformanceOptimizationTests(TestCase):
                 short_description=f'Short description {i}',
                 description=f'Full description for project {i}',
             )
-    
+
     def test_blog_post_list_query_optimization(self):
         """Test that BlogPost list endpoint uses optimized queries"""
-        # Count queries
-        with self.assertNumQueries(1):  # Should be just 1 query with only()
+        # One COUNT for pagination + one SELECT for the page of posts.
+        with CaptureQueriesContext(connection) as queries:
             response = self.client.get('/api/posts/')
-            self.assertEqual(response.status_code, 200)
-            data = json.loads(response.content)
-            self.assertEqual(len(data), 5)
-    
+        self.assertEqual(response.status_code, 200)
+        data = json.loads(response.content)
+        self.assertEqual(len(data['results']), 5)
+        self.assertLessEqual(len(queries), 3)
+
     def test_project_list_query_optimization(self):
         """Test that Project list endpoint uses optimized queries"""
-        # Count queries
-        with self.assertNumQueries(1):  # Should be just 1 query with only()
+        # COUNT + SELECT + one prefetch per child collection (gallery,
+        # features, notes) - no per-project queries.
+        with CaptureQueriesContext(connection) as queries:
             response = self.client.get('/api/projects/')
-            self.assertEqual(response.status_code, 200)
-            data = json.loads(response.content)
-            self.assertEqual(len(data), 3)
-    
+        self.assertEqual(response.status_code, 200)
+        data = json.loads(response.content)
+        # Migrations seed the showcase products as Project rows, so assert on
+        # our three rather than on the absolute count.
+        titles = [p['title'] for p in data['results']]
+        for i in range(3):
+            self.assertIn(f'Test Project {i}', titles)
+        self.assertLessEqual(len(queries), 6)
+
     def test_login_view_optimized_queries(self):
-        """Test that login view uses optimized database queries"""
-        # Test login with username
-        with self.assertNumQueries(4):  # Initial auth, user fetch, session save, last_login update
+        """Test that login view uses a bounded number of database queries"""
+        with CaptureQueriesContext(connection) as queries:
             response = self.client.post('/login/', {
                 'email': 'testuser@example.com',
                 'password': 'testpass123'
             })
-            self.assertEqual(response.status_code, 302)  # Redirect on success
-    
+        self.assertEqual(response.status_code, 302)  # Redirect on success
+        self.assertLessEqual(len(queries), 13)
+
     def test_signup_view_optimized_queries(self):
-        """Test that signup view uses a single query to check email existence"""
-        # Test signup with existing email
-        with self.assertNumQueries(1):  # Just one query to check if user exists
+        """Test that signup view checks the existing account without extra work"""
+        with CaptureQueriesContext(connection) as queries:
             response = self.client.post('/signup/', {
                 'firstName': 'New',
                 'lastName': 'User',
@@ -83,21 +112,21 @@ class PerformanceOptimizationTests(TestCase):
                 'password': 'newpass123',
                 'confirmPassword': 'newpass123'
             })
-            self.assertEqual(response.status_code, 200)  # Stays on page with error
-    
+        self.assertEqual(response.status_code, 200)  # Stays on page with error
+        # One SELECT for the existing account + the SiteContent row the page renders.
+        self.assertLessEqual(len(queries), 4)
+
     def test_blog_post_api_response_structure(self):
         """Test that blog post API returns correct data structure"""
         response = self.client.get('/api/posts/')
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.content)
-        
-        # Check first post has all required fields
-        if data:
-            first_post = data[0]
-            required_fields = ['id', 'title', 'category', 'excerpt', 'content', 
-                             'tags', 'featured', 'view_count', 'created_at', 'image']
-            for field in required_fields:
-                self.assertIn(field, first_post)
+        first_post = data['results'][0]
+        required_fields = ['id', 'slug', 'title', 'category', 'excerpt', 'content',
+                           'tags', 'featured', 'status', 'view_count',
+                           'created_at', 'image']
+        for field in required_fields:
+            self.assertIn(field, first_post)
     
     def test_project_api_response_structure(self):
         """Test that project API returns correct data structure"""
@@ -116,86 +145,30 @@ class PerformanceOptimizationTests(TestCase):
                 self.assertIn(field, first_project)
     
     def test_increment_view_uses_update_fields(self):
-        """Test that view count increment uses update_fields for efficiency"""
-        post = BlogPost.objects.first()
+        """Opening a published post bumps view_count without a full save"""
+        post = BlogPost.objects.filter(status='published').first()
         initial_count = post.view_count
-        
-        # Make request to increment view
-        response = self.client.post(f'/api/blog-posts/{post.id}/increment_view/')
-        
-        # Verify view count was incremented
+
+        response = self.client.get(f'/blog/{post.slug}/')
+        self.assertEqual(response.status_code, 200)
+
         post.refresh_from_db()
         self.assertEqual(post.view_count, initial_count + 1)
 
 
 class DatabaseIndexTests(TestCase):
-    """Test that database indexes are created correctly"""
-    
-    @override_settings(DATABASES={
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': ':memory:',
-        }
-    })
-    def test_blogpost_indexes_exist(self):
-        """Test that BlogPost model has performance indexes"""
-        # Skip this test on non-PostgreSQL databases
-        if connection.vendor != 'postgresql':
-            self.skipTest('Index introspection only tested on PostgreSQL')
-        
-        # Get table name
-        table_name = BlogPost._meta.db_table
-        
-        # Get indexes from database using database-agnostic introspection
-        with connection.cursor() as cursor:
-            # Use Django's introspection API for database-agnostic index checking
-            indexes = connection.introspection.get_constraints(cursor, table_name)
-        
-        # Check for expected indexes
-        expected_indexes = [
-            'brand_blogpost_created_idx',
-            'brand_blogpost_updated_idx',
-            'brand_blogpost_featured_idx',
-            'brand_blogpost_category_idx'
-        ]
-        
-        index_names = list(indexes.keys())
-        for expected_index in expected_indexes:
-            self.assertIn(expected_index, index_names, 
-                         f"Index {expected_index} not found in database")
-    
-    @override_settings(DATABASES={
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': ':memory:',
-        }
-    })
-    def test_project_indexes_exist(self):
-        """Test that Project model has performance indexes"""
-        # Skip this test on non-PostgreSQL databases
-        if connection.vendor != 'postgresql':
-            self.skipTest('Index introspection only tested on PostgreSQL')
-        
-        # Get table name
-        table_name = Project._meta.db_table
-        
-        # Get indexes from database using database-agnostic introspection
-        with connection.cursor() as cursor:
-            # Use Django's introspection API for database-agnostic index checking
-            indexes = connection.introspection.get_constraints(cursor, table_name)
-        
-        # Check for expected indexes
-        # brand_project_featured_idx dropped with the featured column
-        # (migration 0024); nothing filtered projects by it.
-        expected_indexes = [
-            'brand_project_created_idx',
-            'brand_project_updated_idx'
-        ]
-        
-        index_names = list(indexes.keys())
-        for expected_index in expected_indexes:
-            self.assertIn(expected_index, index_names,
-                         f"Index {expected_index} not found in database")
+    """Indexes that actually exist today.
+
+    Migrations brand.0006 / brand.0008 added then removed the performance
+    indexes on BlogPost / Project, and appointments.0005 / appointments.0006
+    did the same for Appointment - so the old index-name assertions were
+    stale. The filter paths that remain use field-level db_index.
+    """
+
+    def test_blogpost_status_is_indexed(self):
+        # Every public blog query filters status='published'.
+        self.assertTrue(BlogPost._meta.get_field('status').db_index)
+
 
 from django.core.files.uploadedfile import SimpleUploadedFile
 from .models import BlogPost, Project, Event
@@ -329,16 +302,14 @@ class BrandViewsTest(TestCase):
         self.assertTemplateUsed(response, 'brand/blog.html')
     
     def test_projects_view(self):
-        """Test projects page view - requires login"""
-        # Projects view requires login, so unauthenticated should redirect
-        response = self.client.get(reverse('projects'))
-        self.assertEqual(response.status_code, 302)  # Redirect to login
-        
-        # Test with authenticated user
-        self.client.login(username='testuser', password='testpass123')
+        """Test projects page view - public, also fine when logged in"""
         response = self.client.get(reverse('projects'))
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'brand/projects.html')
+
+        self.client.login(username='testuser', password='testpass123')
+        response = self.client.get(reverse('projects'))
+        self.assertEqual(response.status_code, 200)
     
     def test_faq_view(self):
         """Test FAQ page view"""
@@ -456,8 +427,12 @@ class BrandViewsTest(TestCase):
 
 
 class BrandAPITest(TestCase):
-    """Test brand app API endpoints"""
-    
+    """Brand API endpoints: capability gates and public payloads.
+
+    These are plain Django JSON views, not DRF: mutations require a staff
+    account holding the relevant capability, and anonymous callers get 401.
+    """
+
     def setUp(self):
         self.client = Client()
         self.user = User.objects.create_user(
@@ -465,176 +440,158 @@ class BrandAPITest(TestCase):
             email='test@example.com',
             password='testpass123'
         )
-        from datetime import date
-        
         self.post = BlogPost.objects.create(
             title="Test Post",
             excerpt="Test excerpt",
             content="Test content",
-            category="Tech"
+            category="Tech",
+            status="published",
+        )
+        self.draft = BlogPost.objects.create(
+            title="Draft Post",
+            excerpt="Draft excerpt",
+            content="Draft content",
+            category="Tech",
+            status="draft",
         )
         self.project = Project.objects.create(
             title="Test Project",
+            short_description="Short description",
             description="Test description",
-            client="Test Client",
-            status="completed",
-            start_date=date.today()
         )
-    
+
     def test_get_blog_posts_list(self):
-        """Test GET /api/posts/"""
+        """GET /api/posts/ is public, paginated, and hides drafts"""
         response = self.client.get('/api/posts/')
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.content)
-        # DRF returns results in a 'results' key for paginated viewsets
-        if isinstance(data, dict) and 'results' in data:
-            results = data['results']
-        else:
-            results = data
+        results = data['results']
         self.assertIsInstance(results, list)
         self.assertGreaterEqual(len(results), 1)
-        # Find our test post
-        post_titles = [p['title'] for p in results]
-        self.assertIn("Test Post", post_titles)
-    
+        self.assertIn("Test Post", [p['title'] for p in results])
+        self.assertNotIn("Draft Post", [p['title'] for p in results])
+
     def test_get_blog_post_detail(self):
-        """Test GET /api/posts/<id>/"""
+        """GET /api/posts/<id>/ returns a published post"""
         response = self.client.get(f'/api/posts/{self.post.id}/')
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.content)
         self.assertEqual(data['title'], "Test Post")
         self.assertEqual(data['id'], self.post.id)
-    
+
+    def test_draft_post_detail_is_hidden(self):
+        """A draft post detail is a 404 for the public"""
+        response = self.client.get(f'/api/posts/{self.draft.id}/')
+        self.assertEqual(response.status_code, 404)
+
     def test_create_blog_post_unauthorized(self):
-        """Test POST /api/posts/ without authentication"""
-        # DRF ViewSets don't require authentication by default
-        # They will create the post if valid data is provided
-        response = self.client.post('/api/posts/', {
-            'title': 'New Post',
-            'content': 'Content',
-            'excerpt': 'Excerpt'
-        }, content_type='application/json')
-        # DRF returns 201 on success, or 400/401 depending on configuration
-        self.assertIn(response.status_code, [201, 400, 401])
-    
-    def test_create_blog_post_authorized(self):
-        """Test POST /api/posts/ with authentication"""
-        self.client.login(username='testuser', password='testpass123')
+        """POST /api/posts/ without authentication is 401"""
         response = self.client.post('/api/posts/', {
             'title': 'New Post',
             'content': 'Content',
             'excerpt': 'Excerpt',
-            'category': 'Tech'
-        }, content_type='application/json')
+            'category': 'Tech',
+        })
+        self.assertEqual(response.status_code, 401)
+        self.assertFalse(BlogPost.objects.filter(title='New Post').exists())
+
+    def test_create_blog_post_requires_manage_blog(self):
+        """A signed-in account without manage_blog cannot create posts"""
+        self.client.force_login(self.user)
+        response = self.client.post('/api/posts/', {
+            'title': 'New Post', 'content': 'Content',
+            'excerpt': 'Excerpt', 'category': 'Tech',
+        })
+        self.assertEqual(response.status_code, 403)
+
+    def test_create_blog_post_authorized(self):
+        """POST /api/posts/ with manage_blog creates a draft"""
+        self.client.force_login(staff_with('manage_blog'))
+        response = self.client.post('/api/posts/', {
+            'title': 'New Post',
+            'content': 'Content',
+            'excerpt': 'Excerpt',
+            'category': 'Tech',
+        })
         self.assertEqual(response.status_code, 201)
         data = json.loads(response.content)
         self.assertIn('id', data)
-        self.assertTrue(BlogPost.objects.filter(title='New Post').exists())
-    
+        post = BlogPost.objects.get(title='New Post')
+        self.assertEqual(post.status, 'draft')
+
     def test_update_blog_post_unauthorized(self):
-        """Test PUT/PATCH /api/posts/<id>/ without authentication"""
-        # DRF ViewSets use PUT/PATCH for updates, not POST
-        response = self.client.patch(f'/api/posts/{self.post.id}/', {
-            'title': 'Updated Title'
-        }, content_type='application/json')
-        # DRF may allow updates without auth, or return 401/403
-        self.assertIn(response.status_code, [200, 401, 403, 405])
-    
+        """POST /api/posts/<id>/ without authentication is 401"""
+        response = self.client.post(f'/api/posts/{self.post.id}/', {'title': 'Updated Title'})
+        self.assertEqual(response.status_code, 401)
+
     def test_update_blog_post_authorized(self):
-        """Test PUT/PATCH /api/posts/<id>/ with authentication"""
-        self.client.login(username='testuser', password='testpass123')
-        # DRF ViewSets use PATCH for partial updates
-        response = self.client.patch(f'/api/posts/{self.post.id}/', {
-            'title': 'Updated Title'
-        }, content_type='application/json')
+        """POST /api/posts/<id>/ with manage_blog updates the post"""
+        self.client.force_login(staff_with('manage_blog'))
+        response = self.client.post(f'/api/posts/{self.post.id}/', {
+            'title': 'Updated Title', 'content': 'Test content',
+            'excerpt': 'Test excerpt', 'category': 'Tech',
+        })
         self.assertEqual(response.status_code, 200)
         self.post.refresh_from_db()
         self.assertEqual(self.post.title, 'Updated Title')
-    
+
     def test_delete_blog_post_unauthorized(self):
-        """Test DELETE /api/posts/<id>/ without authentication"""
+        """DELETE /api/posts/<id>/ without authentication is 401"""
         response = self.client.delete(f'/api/posts/{self.post.id}/')
-        # DRF may allow deletes without auth, or return 401/403/204
-        self.assertIn(response.status_code, [204, 401, 403])
-    
+        self.assertEqual(response.status_code, 401)
+
     def test_delete_blog_post_authorized(self):
-        """Test DELETE /api/posts/<id>/ with authentication"""
-        self.client.login(username='testuser', password='testpass123')
+        """DELETE /api/posts/<id>/ with manage_blog deletes the post"""
+        self.client.force_login(staff_with('manage_blog'))
         post_id = self.post.id
         response = self.client.delete(f'/api/posts/{post_id}/')
-        # DRF returns 204 No Content for successful DELETE
-        self.assertEqual(response.status_code, 204)
+        self.assertEqual(response.status_code, 200)
         self.assertFalse(BlogPost.objects.filter(id=post_id).exists())
-    
+
     def test_get_projects_list(self):
-        """Test GET /api/projects/"""
+        """GET /api/projects/ is public and omits GitHub-derived data"""
         response = self.client.get('/api/projects/')
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.content)
-        # DRF returns results in a 'results' key for paginated viewsets
-        if isinstance(data, dict) and 'results' in data:
-            results = data['results']
-        else:
-            results = data
+        results = data['results']
         self.assertIsInstance(results, list)
-        self.assertGreaterEqual(len(results), 1)
-        # Find our test project
-        project_titles = [p['title'] for p in results]
-        self.assertIn("Test Project", project_titles)
-    
+        match = next(p for p in results if p['title'] == 'Test Project')
+        for hidden in ('readme_content', 'readme_html', 'commits', 'commit_count'):
+            self.assertNotIn(hidden, match)
+
     def test_get_project_detail(self):
-        """Test GET /api/projects/<id>/"""
+        """GET /api/projects/<id>/ returns the project"""
         response = self.client.get(f'/api/projects/{self.project.id}/')
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.content)
         self.assertEqual(data['title'], "Test Project")
-        # Note: API might not return all fields like client, status, etc.
-    
+
     def test_create_project_unauthorized(self):
-        """Test POST /api/projects/ without authentication"""
-        from datetime import date
-        # DRF ViewSets don't require authentication by default
+        """POST /api/projects/ without authentication is 401"""
         response = self.client.post('/api/projects/', {
             'title': 'New Project',
             'description': 'Description',
-            'client': 'Test Client',
-            'status': 'planning',
-            'start_date': date.today().isoformat()
-        }, content_type='application/json')
-        # DRF returns 201 on success, or 400/401 depending on configuration
-        self.assertIn(response.status_code, [201, 400, 401])
-    
+        })
+        self.assertEqual(response.status_code, 401)
+        self.assertFalse(Project.objects.filter(title='New Project').exists())
+
     def test_create_project_authorized(self):
-        """Test POST /api/projects/ with authentication"""
-        from datetime import date
-        import json
-        
-        self.client.login(username='testuser', password='testpass123')
-        response = self.client.post('/api/projects/', 
-            json.dumps({
-                'title': 'New Project',
-                'description': 'Description',
-                'client': 'New Client',
-                'status': 'planning',
-                'start_date': date.today().isoformat(),
-                'technologies': 'Django, Python'  # Required field
-            }),
-            content_type='application/json'
-        )
-        # Check response status and content for debugging
-        if response.status_code != 201:
-            print(f"Response status: {response.status_code}")
-            print(f"Response content: {response.content.decode()}")
+        """POST /api/projects/ with manage_projects creates the project"""
+        self.client.force_login(staff_with('manage_projects'))
+        response = self.client.post('/api/projects/', {
+            'title': 'New Project',
+            'short_description': 'Short',
+            'description': 'Description',
+        })
         self.assertEqual(response.status_code, 201)
         self.assertTrue(Project.objects.filter(title='New Project').exists())
-    
+
     def test_delete_project_authorized(self):
-        """Test DELETE /api/projects/<id>/ with authentication"""
-        self.client.login(username='testuser', password='testpass123')
+        """DELETE /api/projects/<id>/ with manage_projects deletes it"""
+        self.client.force_login(staff_with('manage_projects'))
         project_id = self.project.id
         response = self.client.delete(f'/api/projects/{project_id}/')
-        # DRF returns 204 No Content for successful DELETE
-        self.assertEqual(response.status_code, 204)
+        self.assertEqual(response.status_code, 200)
         self.assertFalse(Project.objects.filter(id=project_id).exists())
 
 

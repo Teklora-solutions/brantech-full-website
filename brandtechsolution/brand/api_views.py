@@ -141,14 +141,15 @@ def post_list(request):
             featured = request.POST.get('featured') == 'true'
             image = request.FILES.get('image')
 
-            # Allow superusers and staff with manage_blog/publish_blog to set status
-            status = request.POST.get('status')
-            if not status or status.strip() == '':
-                status = 'published' if (request.user.is_superuser or request.user.has_perm('staff.publish_blog') or request.user.has_perm('staff.manage_blog')) else 'draft'
+            # Creating a draft is manage_blog work; creating straight into
+            # published is a publish, which needs publish_blog.
+            status = (request.POST.get('status') or '').strip() or 'draft'
 
             if status not in ('draft', 'published'):
                 return JsonResponse({'error': 'Invalid status'}, status=400)
-            if status == 'published' and not (request.user.is_superuser or request.user.has_perm('staff.publish_blog') or request.user.has_perm('staff.manage_blog')):
+            if status == 'published' and not (
+                request.user.is_superuser or request.user.has_perm('staff.publish_blog')
+            ):
                 denied = capability_required_json(request, 'publish_blog')
                 if denied:
                     return denied
@@ -243,16 +244,20 @@ def post_detail(request, pk):
             # But we are sending FormData.
             # I'll update the JS to send POST. That's the most robust fix.
 
-            requested_status = request.POST.get('status')
-            if not requested_status or requested_status.strip() == '':
-                requested_status = 'published' if (request.user.is_superuser or request.user.has_perm('staff.publish_blog') or request.user.has_perm('staff.manage_blog')) else post.status
+            # A disabled status select is not submitted, so a missing key
+            # keeps the post's current status instead of defaulting.
+            requested_status = (request.POST.get('status') or '').strip() or post.status
             if requested_status not in ('draft', 'published'):
                 return JsonResponse({'error': 'Invalid status'}, status=400)
-            if requested_status != post.status and requested_status == 'published':
-                if not (request.user.is_superuser or request.user.has_perm('staff.publish_blog') or request.user.has_perm('staff.manage_blog')):
-                    denied = capability_required_json(request, 'publish_blog')
-                    if denied:
-                        return denied
+            # Either direction of a status change is a publish decision:
+            # publishing a draft and unpublishing a live post both need
+            # publish_blog, not just manage_blog.
+            if requested_status != post.status and not (
+                request.user.is_superuser or request.user.has_perm('staff.publish_blog')
+            ):
+                denied = capability_required_json(request, 'publish_blog')
+                if denied:
+                    return denied
             post.status = requested_status
 
             post.title = request.POST.get('title', post.title)

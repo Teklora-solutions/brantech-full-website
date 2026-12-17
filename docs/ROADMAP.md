@@ -187,6 +187,7 @@ Spec: [Frontend rebuild](specs/2026-12-12-frontend-rebuild-de-vibecode-spec.md).
 - [x] De-vibecode pass: fake hero metrics/floating glass cards, per-page gradient glows, gradient-text H1s, glassmorphism, pill+lift buttons and dark-only admin palette removed across public pages, admin panel/partials/JS, editorial dashboard, library, staff and appointments templates.
 - [x] Deleted `redesign.css`, `styles2.css`, `header-styles.css`, `panel-light.css`, dead `componentss.js`/`magic.js`; `brand.test_mobile` repointed to `app.css`.
 - [x] Verification: `npm run build` byte-stable; staff+appointments+knowledge_base suites 392 OK; full `brand` suite unchanged (361 tests, only the 30 pre-existing stale failures — API auth, blog-status capability, DB indexes, query-count; none template-related); live smoke: all 16 public URLs 200 with `app.css`, `/admin-panel/` + `/library/` redirect to login.
+- [x] Repaired the 30 pre-existing stale `brand` tests (rewrote DRF-era API tests for the capability-gated JSON views, fixed the `manage_blog`-could-publish bug they exposed in `/api/posts/` create/update, replaced deleted-endpoint and removed-index assertions, relaxed exact query counts to bounds): `python manage.py test brand` 369 tests OK.
 - [ ] Deploy and spot-check light/dark in production; rebuild `app.css` (`npm run build` in `brandtechsolution/frontend/`) after any future template class change.
 
 ---
