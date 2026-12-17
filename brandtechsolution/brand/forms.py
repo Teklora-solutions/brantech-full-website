@@ -345,10 +345,14 @@ class SiteContentForm(forms.ModelForm):
                 "products_cta_primary_label", "products_cta_secondary_label",
             ]]),
         ]
+        # Same token classes as PANEL_INPUT_CLASS (defined below): Tailwind only
+        # scans templates and static JS, so a class that is referenced only
+        # from Python is dropped from the compiled app.css unless it is also
+        # safelisted in frontend/tailwind.config.js.
         for field in self.fields.values():
             field.widget.attrs.setdefault(
                 "class",
-                "w-full rounded-xl border border-white/10 bg-[#080D16] px-4 py-3 text-base sm:text-sm text-white placeholder:text-gray-600 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20",
+                PANEL_INPUT_CLASS + " placeholder:text-secondaryText",
             )
 
     @staticmethod

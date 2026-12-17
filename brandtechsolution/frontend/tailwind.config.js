@@ -46,7 +46,17 @@ module.exports = {
   // Custom @layer components are tree-shaken when no template uses them
   // yet; safelist the design-system components so they ship in the
   // committed app.css from Phase 1 (templates adopt them in Phase 2).
-  safelist: ['btn-primary', 'btn-secondary', 'flat-card', 'eyebrow'],
+  // The panel form-control utilities below are referenced from Python
+  // (brand/forms.py PANEL_INPUT_CLASS / PANEL_FILE_CLASS /
+  // PANEL_CHECKBOX_CLASS); Tailwind does not scan .py files, so any of
+  // their classes no template happens to use must be listed here.
+  safelist: [
+    'btn-primary', 'btn-secondary', 'flat-card', 'eyebrow',
+    'focus:ring-sky-500/20',
+    'file:bg-black/5', 'dark:file:bg-white/10',
+    'hover:file:bg-black/10', 'dark:hover:file:bg-white/20',
+    'accent-sky-500',
+  ],
   theme: {
     extend: {
       colors: {

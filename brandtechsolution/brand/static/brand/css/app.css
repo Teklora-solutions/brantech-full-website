@@ -4755,6 +4755,10 @@ html.dark .theme-toggle-btn .fa-moon,
   accent-color: color-mix(in srgb, var(--brand-warm) calc(1 * 100%), transparent);
 }
 
+.accent-sky-500{
+  accent-color: #0ea5e9;
+}
+
 .opacity-0{
   opacity: 0;
 }
@@ -5165,6 +5169,10 @@ html.dark,
 
 .file\:border-0::file-selector-button{
   border-width: 0px;
+}
+
+.file\:bg-black\/5::file-selector-button{
+  background-color: rgb(0 0 0 / 0.05);
 }
 
 .file\:bg-brand-blue\/10::file-selector-button{
@@ -5783,6 +5791,10 @@ html.dark,
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
+.hover\:file\:bg-black\/10::file-selector-button:hover{
+  background-color: rgb(0 0 0 / 0.1);
+}
+
 .hover\:file\:bg-brand-blue\/20::file-selector-button:hover{
   background-color: color-mix(in srgb, var(--brand-blue) calc(0.2 * 100%), transparent);
 }
@@ -5873,6 +5885,10 @@ html.dark,
 
 .focus\:ring-brandBlue\/50:focus{
   --tw-ring-color: color-mix(in srgb, var(--brand-blue) calc(0.5 * 100%), transparent);
+}
+
+.focus\:ring-sky-500\/20:focus{
+  --tw-ring-color: rgb(14 165 233 / 0.2);
 }
 
 .focus\:ring-offset-0:focus{
@@ -6186,6 +6202,10 @@ html.dark,
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
 
+.dark\:file\:bg-white\/10:is(.dark *)::file-selector-button{
+  background-color: rgb(255 255 255 / 0.1);
+}
+
 .dark\:hover\:bg-\[\#090D16\]\/70:hover:is(.dark *){
   background-color: rgb(9 13 22 / 0.7);
 }
@@ -6212,6 +6232,10 @@ html.dark,
 .dark\:hover\:text-white:hover:is(.dark *){
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.dark\:hover\:file\:bg-white\/20:is(.dark *)::file-selector-button:hover{
+  background-color: rgb(255 255 255 / 0.2);
 }
 
 @media (min-width: 640px){
