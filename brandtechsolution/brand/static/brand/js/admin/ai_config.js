@@ -347,7 +347,7 @@
             const outPrice = m.output_price !== null ? `$${m.output_price.toFixed(2)}/1M` : 'Unknown';
 
             return `
-                <div class="p-4 rounded-xl bg-background border border-borderLight flex flex-col justify-between hover:border-borderMedium transition-colors text-xs">
+                <div class="p-4 rounded-xl bg-background border border-borderLight flex flex-col justify-between hover:border-brandBlue/40 transition-colors text-xs">
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white/5 text-purple-400 border border-purple-500/20">${m.provider}</span>

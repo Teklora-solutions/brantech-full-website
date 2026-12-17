@@ -4062,6 +4062,10 @@ html.dark .theme-toggle-btn .fa-moon,
   padding-left: 2.25rem;
 }
 
+.pl-\[1\.875rem\]{
+  padding-left: 1.875rem;
+}
+
 .pr-1{
   padding-right: 0.25rem;
 }
@@ -6200,6 +6204,10 @@ html.dark,
 .dark\:text-white:is(.dark *){
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.dark\:\[color-scheme\:dark\]:is(.dark *){
+  color-scheme: dark;
 }
 
 .dark\:file\:bg-white\/10:is(.dark *)::file-selector-button{

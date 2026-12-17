@@ -56,6 +56,7 @@ module.exports = {
     'file:bg-black/5', 'dark:file:bg-white/10',
     'hover:file:bg-black/10', 'dark:hover:file:bg-white/20',
     'accent-sky-500',
+    'dark:[color-scheme:dark]',
   ],
   theme: {
     extend: {

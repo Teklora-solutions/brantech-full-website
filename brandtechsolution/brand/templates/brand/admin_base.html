@@ -298,7 +298,7 @@
                 </button>
                 
                 <!-- Dropdown Menu -->
-                <div id="userDropdownMenu" class="hidden absolute right-0 top-12 w-56 bg-surface border border-borderLight rounded-lg shadow-sm py-2 z-50 animate-fade-in">
+                <div id="userDropdownMenu" class="hidden absolute right-0 top-12 w-56 bg-surface border border-borderLight rounded-lg shadow-sm py-2 z-50">
                     <div class="px-4 py-2.5 border-b border-borderLight">
                         <p class="text-xs text-secondaryText">Signed in as</p>
                         <p class="text-sm font-bold text-primaryText truncate">{{ request.user.username }}{% if "@" not in request.user.username %}@{{ mailbox_domain }}{% endif %}</p>

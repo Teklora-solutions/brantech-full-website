@@ -101,6 +101,15 @@ class ProductsPageTests(TestCase):
         self.assertIn("In Active Build &bull; Conversational Commerce".replace("&bull;", "•"), html)
         self.assertIn("fab fa-whatsapp", html)       # brand icon, not fas
 
+    def test_the_accent_cta_uses_the_compiled_class(self):
+        html = self.client.get("/products/").content.decode()
+        # Kiamiko's style override marks its CTA as accent-filled; the template
+        # renders .cta-accent (styled from the card's --fill variable) rather
+        # than the old DB-stored bg-[#25D366] Tailwind class, which a compiled
+        # build can never see.
+        self.assertIn("cta-accent", html)
+        self.assertNotIn("bg-[#25D366]", html)
+
     def test_phase_dots_keep_their_animations(self):
         html = self.client.get("/products/").content.decode()
         # Dot colours are inline styles now (phase colours are data, like

@@ -50,6 +50,12 @@
         .accent-border-20 { border-color: color-mix(in srgb, var(--fill) 20%, transparent); }
         .accent-border-30 { border-color: color-mix(in srgb, var(--fill) 30%, transparent); }
         .accent-chip-text { color: var(--chip-text, var(--accent)); }
+        /* The one card whose CTA uses the card accent fill instead of the site
+           primary. Triggered by the presence of style_overrides.cta_extra_classes;
+           styled with the card's --fill/--accent variables because the compiled
+           build cannot see class names stored in the database. */
+        .cta-accent { background-color: var(--fill, var(--accent)); color: #000; }
+        .cta-accent:hover { background-color: color-mix(in srgb, var(--fill, var(--accent)) 85%, black); }
         .spotlight-glow { box-shadow: 0 0 50px rgba(var(--glow, 56, 189, 248), 0.1); }
 
         .product-card h3, .product-card h4, .product-card p, .product-card span, .product-card li {
@@ -155,7 +161,7 @@
                             </p>
                         </div>
 {% if product.cta_label and product.project_url %}
-                        <a href="{{ product.project_url }}" target="_blank" class="btn-primary py-3 px-5 text-xs font-bold shrink-0 flex items-center justify-center gap-2 w-full sm:w-auto self-start lg:self-auto text-center break-words{% with extra=product.style_overrides.cta_extra_classes %}{% if extra %} {{ extra }}{% endif %}{% endwith %}">
+                        <a href="{{ product.project_url }}" target="_blank" class="btn-primary py-3 px-5 text-xs font-bold shrink-0 flex items-center justify-center gap-2 w-full sm:w-auto self-start lg:self-auto text-center break-words{% if product.style_overrides.cta_extra_classes %} cta-accent{% endif %}">
 {% if product.style_overrides.cta_icon_first %}                            <i class="{{ product.cta_icon }} shrink-0"></i>
                             <span class="break-words">{{ product.cta_label }}</span>
 {% else %}                            <span class="break-words">{{ product.cta_label }}</span>

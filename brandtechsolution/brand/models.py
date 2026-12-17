@@ -971,8 +971,10 @@ class Project(models.Model):
 
     # Escape hatch for the handful of one-off deviations in the original
     # markup that are not worth a column each -- chip_text, cta_icon_first,
-    # cta_extra_classes, chart_heading_accent. Five of the six products carry
-    # an empty dict. See products.html for how each key is read.
+    # chart_heading_accent, and cta_extra_classes (now only a presence flag
+    # that switches the card CTA to the .cta-accent style, because Tailwind
+    # cannot compile class names stored in the database). Five of the six
+    # products carry an empty dict. See products.html for how each key is read.
     style_overrides = models.JSONField(default=dict, blank=True)
 
     # ============================================================
