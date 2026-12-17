@@ -188,7 +188,7 @@ Spec: [Frontend rebuild](specs/2026-12-12-frontend-rebuild-de-vibecode-spec.md).
 - [x] Deleted `redesign.css`, `styles2.css`, `header-styles.css`, `panel-light.css`, dead `componentss.js`/`magic.js`; `brand.test_mobile` repointed to `app.css`.
 - [x] Verification: `npm run build` byte-stable; staff+appointments+knowledge_base suites 392 OK; full `brand` suite unchanged (361 tests, only the 30 pre-existing stale failures — API auth, blog-status capability, DB indexes, query-count; none template-related); live smoke: all 16 public URLs 200 with `app.css`, `/admin-panel/` + `/library/` redirect to login.
 - [x] Repaired the 30 pre-existing stale `brand` tests (rewrote DRF-era API tests for the capability-gated JSON views, fixed the `manage_blog`-could-publish bug they exposed in `/api/posts/` create/update, replaced deleted-endpoint and removed-index assertions, relaxed exact query counts to bounds): `python manage.py test brand` 369 tests OK.
-- [ ] Deploy and spot-check light/dark in production; rebuild `app.css` (`npm run build` in `brandtechsolution/frontend/`) after any future template class change.
+- [x] Deploy and spot-check light/dark in production (2026-12-17: pre-deploy `pg_dump` backup `backups/pre-ui-rebuild-deploy-2026-12-17-1511.sql`, `origin`/`fork` `master` at `88c741e`, entrypoint applied `brand.0028`–`0030`, 239 static files collected, all 16 public URLs + `/llms.txt` + `app.css` 200 in the web container and on https://teklora.co.ke; `app.css` rebuilt byte-stable with `lg:pb-12` and without the stale `min-h-[80vh]`; public `/api/projects/` carries no GitHub/README fields). Rebuild `app.css` (`npm run build` in `brandtechsolution/frontend/`) after any future template class change.
 
 ---
 
